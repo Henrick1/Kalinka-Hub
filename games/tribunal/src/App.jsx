@@ -88,14 +88,15 @@ function ShoutBubble({ side }) {
   );
 }
 
-function Evidence({ side, photo, spinning, onZoom }) {
+// fate: "condemned" (o lado executado), "spared" (o outro) ou null
+function Evidence({ side, photo, spinning, fate, onZoom }) {
   return (
-    <section className={`evidence ${side.className}`}>
+    <section className={`evidence ${side.className} ${fate ? `evidence--${fate}` : ""}`}>
       <div className="evidence__tab">{side.proof}</div>
       <button
         className={`evidence__frame ${spinning ? "evidence__frame--spinning" : ""}`}
         onClick={() => onZoom(photo)}
-        disabled={!photo || spinning}
+        disabled={!photo || spinning || fate === "condemned"}
         aria-label={photo ? `Ampliar foto de ${photo.name}` : side.proof}
       >
         {photo ? (
@@ -118,7 +119,13 @@ function Evidence({ side, photo, spinning, onZoom }) {
         ) : (
           <span className="evidence__empty">?</span>
         )}
+        {fate === "condemned" && (
+          <span className="evidence__stamp" aria-hidden="true">
+            CULPADO
+          </span>
+        )}
       </button>
+      {fate === "condemned" && <div className="trapdoor" aria-hidden="true" />}
     </section>
   );
 }
@@ -138,6 +145,7 @@ export default function App() {
   const [shout, setShout] = useState(null); // { side, id }
   const [shake, setShake] = useState(false);
   const [zoom, setZoom] = useState(null);
+  const [verdict, setVerdict] = useState(null); // "left" | "right"
 
   const [dialogue, dialogueDone] = useTypewriter(message);
   const canSpin = PHOTOS.length >= 2 && phase !== "spinning";
@@ -184,6 +192,7 @@ export default function App() {
     if (!canSpin) return;
     sfx.gavel();
     setShout(null);
+    setVerdict(null);
     setPhase("spinning");
     setRound((r) => r + 1);
     say("Juiz", MSG.spinning);
@@ -199,7 +208,7 @@ export default function App() {
   };
 
   const protest = (key) => {
-    if (phase !== "debate") return;
+    if (phase !== "debate" || verdict) return;
     const next = { side: key, id: Date.now() };
     sfx.protest();
     setShout(next);
@@ -208,7 +217,20 @@ export default function App() {
     later(() => setShout((cur) => (cur === next ? null : cur)), 1400);
   };
 
-  // Atalhos: Espaço sorteia, Q e P dão protesto.
+  // Veredito: o lado escolhido é condenado e executado (cai pelo alçapão).
+  const condemn = (key) => {
+    if (phase !== "debate" || verdict) return;
+    setVerdict(key);
+    setShout(null);
+    setZoom(null);
+    setBoxVisible(false);
+    sfx.verdict();
+    setShake(true);
+    later(() => setShake(false), 500);
+    later(() => sfx.trapdoor(), 1100);
+  };
+
+  // Atalhos: Espaço sorteia, Q e P dão protesto, setas ← e → condenam um lado.
   useEffect(() => {
     const onKey = (e) => {
       if (e.repeat) return;
@@ -217,11 +239,19 @@ export default function App() {
         spin();
       } else if (e.key.toLowerCase() === "q") protest("left");
       else if (e.key.toLowerCase() === "p") protest("right");
+      else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        condemn("left");
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        condemn("right");
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  const fateOf = (key) => (!verdict ? null : verdict === key ? "condemned" : "spared");
   const lines = phase === "spinning" ? "neutral" : shout ? shout.side : null;
 
   return (
@@ -229,9 +259,10 @@ export default function App() {
       <div className={`stage ${shake ? "stage--shake" : ""}`} style={{ transform: `scale(${scale})` }}>
         <Courtroom />
         {lines && <div className={`speedlines speedlines--${lines}`} />}
+        {verdict && <div className="verdict-flash" key={verdict} />}
 
-        <Evidence side={SIDES.left} photo={photos.left} spinning={spinning.left} onZoom={setZoom} />
-        <Evidence side={SIDES.right} photo={photos.right} spinning={spinning.right} onZoom={setZoom} />
+        <Evidence side={SIDES.left} photo={photos.left} spinning={spinning.left} fate={fateOf("left")} onZoom={setZoom} />
+        <Evidence side={SIDES.right} photo={photos.right} spinning={spinning.right} fate={fateOf("right")} onZoom={setZoom} />
 
         <div className="judge">
           <button className="gavel" onClick={spin} disabled={!canSpin} aria-label={round === 0 ? "Sortear acusados" : "Nova rodada"}>

@@ -145,6 +145,34 @@ button:disabled { cursor: default; }
 .lightbox__name { font-size: 34px; font-weight: 700; color: var(--ink); line-height: 1; padding: 2px 0 4px; }
 .lightbox__frame img { max-width: 1160px; max-height: 556px; border: 3px solid var(--ink); border-radius: 6px; display: block; }
 
+/* ---------- veredito (setas ← e →): o lado condenado cai pelo alçapão ---------- */
+.verdict-flash { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: #fff; animation: flash .45s ease-out forwards; }
+.evidence__stamp {
+  position: absolute; left: 50%; top: 46%; z-index: 3; translate: -50% -50%;
+  padding: 10px 34px 6px; border: 9px solid #d4122f; border-radius: 14px;
+  font-family: "Archivo Black", sans-serif; font-size: 74px; line-height: 1; letter-spacing: 3px; color: #d4122f;
+  background: rgba(255, 240, 240, .18); text-shadow: 0 0 1px #d4122f;
+  animation: stamp .38s cubic-bezier(.3, 1.5, .5, 1) both;
+}
+@keyframes stamp {
+  0% { transform: scale(2.6) rotate(-4deg); opacity: 0; }
+  100% { transform: scale(1) rotate(-14deg); opacity: .95; }
+}
+.evidence--condemned .evidence__photo, .evidence--condemned .evidence__bg { filter: grayscale(1) contrast(1.1); transition: filter .5s .3s; }
+.evidence--condemned > :not(.trapdoor) { animation: wobble .3s .8s linear, fall .75s 1.15s cubic-bezier(.55, 0, .9, .45) forwards; }
+@keyframes wobble { 25% { rotate: -2deg; } 75% { rotate: 2deg; } }
+@keyframes fall { to { transform: translateY(820px) rotate(9deg) scale(.88); } }
+.trapdoor {
+  position: absolute; left: 30px; right: 30px; top: 560px; height: 150px; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, #000 60%, #1a0b03 85%, transparent);
+  transform: scaleY(0); animation: trapdoor .25s 1s ease-out forwards;
+}
+@keyframes trapdoor { to { transform: scaleY(1); } }
+.evidence--spared .evidence__frame { animation: spared 1.6s 1.6s ease-in-out infinite alternate; }
+@keyframes spared {
+  to { box-shadow: inset 0 0 0 7px #fff3b0, inset 0 0 0 10px var(--ink), 0 8px 0 rgba(42, 19, 6, .5), 0 0 40px 10px rgba(255, 214, 102, .65); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .stage--shake, .shout__svg, .shout__flash, .speedlines { animation: none; }
   .textbox { transition: none; }

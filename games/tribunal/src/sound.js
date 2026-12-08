@@ -32,3 +32,14 @@ export const protest = () => {
   tone(196, 0.6, { volume: 0.12, type: "square", slide: 98 });
 };
 export const blip = () => tone(1200, 0.025, { volume: 0.015, type: "square" });
+
+// Veredito: três batidas do martelo, o alçapão abrindo e o acusado caindo.
+export const verdict = () => {
+  [0, 0.16, 0.32].forEach((d) => tone(120, 0.22, { volume: 0.28, type: "triangle", slide: 50, delay: d }));
+  tone(98, 0.9, { volume: 0.1, type: "sawtooth", slide: 49, delay: 0.32 });
+};
+export const trapdoor = () => {
+  tone(220, 0.12, { volume: 0.18, type: "square", slide: 90 });
+  tone(1400, 0.9, { volume: 0.05, type: "sine", slide: 180, delay: 0.1 });
+  tone(70, 0.45, { volume: 0.3, type: "triangle", slide: 35, delay: 0.95 });
+};
