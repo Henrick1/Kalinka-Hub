@@ -16,7 +16,8 @@ const SIDES = {
 
 const MSG = {
   spinning: "Ordem no tribunal! Os acusados estão sendo sorteados...",
-  debate: "Os acusados foram trazidos ao tribunal! A bancada da esquerda defende o Acusado 1 e a da direita defende o Acusado 2.",
+  debate: (a, b) =>
+    `Os acusados foram trazidos ao tribunal! A bancada da esquerda defende ${a} e a da direita defende ${b}.`,
   empty: "Não há acusados suficientes. Coloque pelo menos 2 fotos na pasta games/tribunal/fotos/.",
 };
 
@@ -94,12 +95,13 @@ function Evidence({ side, photo, spinning, onZoom }) {
         className={`evidence__frame ${spinning ? "evidence__frame--spinning" : ""}`}
         onClick={() => onZoom(photo)}
         disabled={!photo || spinning}
-        aria-label={photo ? `Ampliar ${side.proof}` : side.proof}
+        aria-label={photo ? `Ampliar foto de ${photo.name}` : side.proof}
       >
         {photo ? (
           <>
-            <img className="evidence__blur" src={photo} alt="" />
-            <img className="evidence__photo" src={photo} alt={side.proof} />
+            <img className="evidence__blur" src={photo.url} alt="" />
+            <img className="evidence__photo" src={photo.url} alt={photo.name} />
+            {photo.name && <span className="evidence__name">{photo.name}</span>}
           </>
         ) : (
           <span className="evidence__empty">?</span>
@@ -177,7 +179,7 @@ export default function App() {
     spinSide("left", a, 20);
     spinSide("right", b, 27, () => {
       setPhase("debate");
-      say("Juiz", MSG.debate);
+      say("Juiz", MSG.debate(a.name, b.name));
     });
   };
 
@@ -239,7 +241,8 @@ export default function App() {
         {zoom && (
           <button className="lightbox" onClick={() => setZoom(null)} aria-label="Fechar foto ampliada">
             <div className="lightbox__frame">
-              <img src={zoom} alt="Acusado ampliado" />
+              <img src={zoom.url} alt={zoom.name} />
+              {zoom.name && <div className="lightbox__name">{zoom.name}</div>}
             </div>
           </button>
         )}

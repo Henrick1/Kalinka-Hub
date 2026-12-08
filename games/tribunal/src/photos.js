@@ -1,11 +1,23 @@
 // Todas as fotos da pasta games/tribunal/fotos/ entram no sorteio.
 // Para trocar as fotos, é só colocar ou apagar arquivos nessa pasta.
+// Cada foto deve ter como nome do arquivo o nome da pessoa.
 const files = import.meta.glob(
   "../fotos/*.{jpg,jpeg,png,webp,gif,avif,JPG,JPEG,PNG,WEBP,GIF}",
   { eager: true, query: "?url", import: "default" }
 );
 
-export const PHOTOS = Object.values(files);
+// O nome da pessoa vem do nome do arquivo: "Josef Stalin.png" vira "Josef Stalin".
+// Hífens e sublinhados viram espaços ("maria_clara.jpg" vira "maria clara").
+const nameFromPath = (path) =>
+  decodeURIComponent(path.split("/").pop())
+    .replace(/\.[^.]+$/, "")
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+export const PHOTOS = Object.entries(files)
+  .map(([path, url]) => ({ url, name: nameFromPath(path) }))
+  .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
 
 // "Saco" embaralhado: nenhuma foto se repete até todas terem saído.
 export function createBag(list) {
