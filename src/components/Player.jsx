@@ -2,13 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { CHERRY } from "./icons.jsx";
 
 const MIN_LOADING_MS = 1200;
+const LOADING_FADE_MS = 450;
 
 // Abre o jogo em tela cheia (numa camada por cima do hub) com a tela de
 // carregamento e o botão flutuante da cereja para voltar ao menu.
-export default function Player({ game, onClose }) {
+export default function Player({ game, onClose, closing }) {
   const [loaded, setLoaded] = useState(false);
   const [minDone, setMinDone] = useState(false);
   const frameRef = useRef(null);
+  const [loadingGone, setLoadingGone] = useState(false);
   const ready = loaded && minDone;
 
   useEffect(() => {
@@ -16,8 +18,12 @@ export default function Player({ game, onClose }) {
     return () => clearTimeout(id);
   }, []);
 
+  // Quando o jogo fica pronto, a tela de carregamento some aos poucos e o jogo aparece.
   useEffect(() => {
-    if (ready) frameRef.current?.focus();
+    if (!ready) return;
+    frameRef.current?.focus();
+    const id = setTimeout(() => setLoadingGone(true), LOADING_FADE_MS);
+    return () => clearTimeout(id);
   }, [ready]);
 
   // Esc dentro do jogo também volta ao menu.
@@ -33,18 +39,18 @@ export default function Player({ game, onClose }) {
   };
 
   return (
-    <div className="player">
+    <div className={`player ${closing ? "player--closing" : ""}`}>
       <iframe
         ref={frameRef}
-        className="player__frame"
+        className={`player__frame ${ready ? "player__frame--ready" : ""}`}
         src={game.url}
         title={game.title}
         onLoad={handleLoad}
         allow="fullscreen; autoplay"
       />
 
-      {!ready && (
-        <div className="loading" role="status">
+      {!loadingGone && (
+        <div className={`loading ${ready ? "loading--out" : ""}`} role="status">
           <img src={CHERRY} alt="" className="bg-cherry bg-cherry--tr loading__bg" />
           <img src={CHERRY} alt="" className="bg-cherry bg-cherry--bl loading__bg" />
           <img src={CHERRY} alt="" className="loading__cherry" />
@@ -59,7 +65,7 @@ export default function Player({ game, onClose }) {
         </div>
       )}
 
-      <button className="home-fab" aria-label="Voltar ao Menu Kalinka" title="Voltar ao Menu Kalinka (Esc)" onClick={onClose}>
+      <button className={`home-fab ${ready ? "home-fab--in" : ""}`} aria-label="Voltar ao Menu Kalinka" title="Voltar ao Menu Kalinka (Esc)" onClick={onClose}>
         <img src={CHERRY} alt="" />
       </button>
     </div>

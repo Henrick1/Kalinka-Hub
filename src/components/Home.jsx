@@ -6,7 +6,7 @@ import { CHERRY, Chevron, Gear } from "./icons.jsx";
 
 const COLS = 4;
 
-export default function Home({ page, setPage, onOpenGame, onOpenModal }) {
+export default function Home({ page, setPage, onOpenGame, onOpenModal, inactive }) {
   const pages = Math.max(1, Math.ceil(GAMES.length / SLOTS_PER_PAGE));
   const start = page * SLOTS_PER_PAGE;
   const slots = Array.from({ length: SLOTS_PER_PAGE }, (_, i) => GAMES[start + i] ?? null);
@@ -27,7 +27,7 @@ export default function Home({ page, setPage, onOpenGame, onOpenModal }) {
   const plural = GAMES.length === 1 ? "jogo" : "jogos";
 
   return (
-    <div className="home stripes">
+    <div className="home stripes" inert={inactive ? "" : undefined}>
       <img src={CHERRY} alt="" className="bg-cherry bg-cherry--tr" />
       <img src={CHERRY} alt="" className="bg-cherry bg-cherry--bl" />
 
@@ -42,22 +42,23 @@ export default function Home({ page, setPage, onOpenGame, onOpenModal }) {
         </div>
       </header>
 
-      <div className="grid" onKeyDown={onGridKeyDown}>
+      <div className="grid" key={page} onKeyDown={onGridKeyDown}>
         {slots.map((game, i) =>
           game ? (
             <button
               key={game.slug}
               ref={(el) => (tileRefs.current[i] = el)}
               className="tile tile--filled"
+              style={{ "--i": i }}
               aria-label={`Abrir ${game.title}`}
               onMouseEnter={playHover}
               onFocus={playHover}
-              onClick={() => onOpenGame(game)}
+              onClick={(e) => onOpenGame(game, e.currentTarget)}
             >
               <game.Tile />
             </button>
           ) : (
-            <div key={`empty-${i}`} className="tile tile--empty" aria-hidden="true">
+            <div key={`empty-${i}`} className="tile tile--empty" style={{ "--i": i }} aria-hidden="true">
               <img src={CHERRY} alt="" />
             </div>
           )

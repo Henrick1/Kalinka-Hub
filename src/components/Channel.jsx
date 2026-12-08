@@ -2,12 +2,12 @@ import { useEffect, useRef } from "react";
 import { playHover } from "../sound.js";
 import { Back, Play } from "./icons.jsx";
 
-export default function Channel({ game, onBack, onPlay }) {
+export default function Channel({ game, onBack, onPlay, closing, style }) {
   const playRef = useRef(null);
   useEffect(() => playRef.current?.focus(), []);
 
   return (
-    <div className="channel">
+    <div className={`channel ${style ? "channel--from-tile" : ""} ${closing ? "channel--closing" : ""}`} style={style}>
       <div className="channel__banner">
         <game.Banner game={game} />
       </div>

@@ -3,7 +3,7 @@ import { GAMES } from "../games.js";
 import { isSoundOn, setSoundOn } from "../sound.js";
 import { CHERRY } from "./icons.jsx";
 
-export default function Modal({ kind, onClose }) {
+export default function Modal({ kind, onClose, closing }) {
   const closeRef = useRef(null);
   const [sound, setSound] = useState(isSoundOn);
   const [fullscreen, setFullscreen] = useState(() => !!document.fullscreenElement);
@@ -29,7 +29,7 @@ export default function Modal({ kind, onClose }) {
   };
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
+    <div className={`modal-backdrop ${closing ? "modal-backdrop--closing" : ""}`} onClick={onClose}>
       <div
         className="modal"
         role="dialog"
