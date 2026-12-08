@@ -1,24 +1,71 @@
 import { useEffect, useRef, useState } from "react";
+import { playInsert, playPowerOn } from "../sound.js";
+import useStageScale from "../useStageScale.js";
 import { CHERRY } from "./icons.jsx";
 
-const MIN_LOADING_MS = 1200;
+const INSERT_MS = 1940; // quando o cartucho encaixa no console (88% da animação de 2,2 s)
+const MIN_LOADING_MS = 2800; // a animação inteira e um respiro com a luz acesa
 const LOADING_FADE_MS = 450;
 
-// Abre o jogo em tela cheia (numa camada por cima do hub) com a tela de
-// carregamento e o botão flutuante da cereja para voltar ao menu.
+// Cartucho 3D com a arte do jogo colada como adesivo na frente.
+function Cartridge({ game }) {
+  return (
+    <div className="cart" style={{ "--cart": game.cart ?? "#d7263d" }}>
+      <div className="cart__face cart__front">
+        <div className="cart__grip" />
+        <div className="cart__recess">
+          <div className="sticker">
+            <div className="sticker__art">
+              <div className="sticker__tile">
+                <game.Tile />
+              </div>
+            </div>
+            <div className="sticker__title">{game.title}</div>
+          </div>
+        </div>
+        <div className="cart__brand">
+          <img src={CHERRY} alt="" />
+          kalinka
+        </div>
+        <div className="cart__arrow" />
+        <div className="cart__pins" />
+      </div>
+      <div className="cart__face cart__back">
+        <span className="cart__screw" />
+        <span className="cart__screw" />
+      </div>
+      <div className="cart__face cart__side cart__side--left" />
+      <div className="cart__face cart__side cart__side--right" />
+      <div className="cart__face cart__cap cart__cap--top" />
+      <div className="cart__face cart__cap cart__cap--bottom" />
+    </div>
+  );
+}
+
+// Abre o jogo em tela cheia (numa camada por cima do hub). O carregamento é o
+// cartucho do jogo entrando no console; depois o jogo aparece por baixo.
 export default function Player({ game, onClose, closing }) {
+  const scale = useStageScale();
   const [loaded, setLoaded] = useState(false);
   const [minDone, setMinDone] = useState(false);
-  const frameRef = useRef(null);
+  const [inserted, setInserted] = useState(false);
   const [loadingGone, setLoadingGone] = useState(false);
+  const frameRef = useRef(null);
   const ready = loaded && minDone;
 
   useEffect(() => {
-    const id = setTimeout(() => setMinDone(true), MIN_LOADING_MS);
-    return () => clearTimeout(id);
+    const ids = [
+      setTimeout(() => {
+        setInserted(true);
+        playInsert();
+        playPowerOn();
+      }, INSERT_MS),
+      setTimeout(() => setMinDone(true), MIN_LOADING_MS),
+    ];
+    return () => ids.forEach(clearTimeout);
   }, []);
 
-  // Quando o jogo fica pronto, a tela de carregamento some aos poucos e o jogo aparece.
+  // Quando o jogo fica pronto, a tela do console some aos poucos e o jogo aparece.
   useEffect(() => {
     if (!ready) return;
     frameRef.current?.focus();
@@ -53,19 +100,42 @@ export default function Player({ game, onClose, closing }) {
         <div className={`loading ${ready ? "loading--out" : ""}`} role="status">
           <img src={CHERRY} alt="" className="bg-cherry bg-cherry--tr loading__bg" />
           <img src={CHERRY} alt="" className="bg-cherry bg-cherry--bl loading__bg" />
-          <img src={CHERRY} alt="" className="loading__cherry" />
-          <div className="loading__title">Abrindo {game.title}…</div>
-          <div className="loading__track"><div className="loading__bar" /></div>
-          <p className="loading__hint">
-            O jogo abre em tela cheia, já pronto para jogar. Para voltar, use o botão
-            flutuante com a cereja no canto da tela ou a tecla Esc.
-          </p>
-          <button className="loading__back" onClick={onClose}>Voltar ao Menu Kalinka</button>
+
+          <div className={`insert ${inserted ? "insert--on" : ""}`} style={{ transform: `scale(${scale})` }}>
+            <div className="insert__glow" />
+            <div className="console__top" />
+            <div className="console__slot" />
+            <div className="cart-clip">
+              <Cartridge game={game} />
+            </div>
+            <div className="console__front">
+              <div className="console__stripe" />
+              <div className="console__logo">
+                <img src={CHERRY} alt="" />
+                <span>kalinka</span>
+              </div>
+              <div className="console__power">
+                <span className="console__led" />
+                Power
+              </div>
+            </div>
+            <div className="console__shadow" />
+            <div className="insert__caption">
+              <div className="insert__title">{game.title}</div>
+              <div className="insert__status">{inserted ? "Ligando o jogo…" : "Inserindo cartucho…"}</div>
+            </div>
+          </div>
+
           <div className="loading__stripe" />
         </div>
       )}
 
-      <button className={`home-fab ${ready ? "home-fab--in" : ""}`} aria-label="Voltar ao Menu Kalinka" title="Voltar ao Menu Kalinka (Esc)" onClick={onClose}>
+      <button
+        className={`home-fab ${ready ? "home-fab--in" : ""}`}
+        aria-label="Voltar ao Menu Kalinka"
+        title="Voltar ao Menu Kalinka (Esc)"
+        onClick={onClose}
+      >
         <img src={CHERRY} alt="" />
       </button>
     </div>

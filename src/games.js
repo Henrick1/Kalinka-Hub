@@ -13,6 +13,7 @@ export const GAMES = [
     url: "./games/game-show/index.html",
     Tile: GameShowTile,
     Banner: GameShowBanner,
+    cart: "#4b2a7a", // cor do plástico do cartucho na tela de carregamento
   },
   {
     slug: "tribunal",
@@ -22,6 +23,7 @@ export const GAMES = [
     url: "./games/tribunal/index.html",
     Tile: TribunalTile,
     Banner: TribunalBanner,
+    cart: "#8e4f24",
   },
 ];
 

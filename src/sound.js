@@ -45,3 +45,16 @@ export const playSelect = () => {
   tone(1320, 0.14, 0.05, 0.08);
 };
 export const playBack = () => tone(520, 0.12);
+
+// Cartucho entrando no console: um "clack" grave e um clique.
+export const playInsert = () => {
+  tone(2600, 0.03, 0.03);
+  tone(150, 0.14, 0.09, 0.01);
+  tone(95, 0.2, 0.08, 0.05);
+};
+// Console ligando: três notas subindo.
+export const playPowerOn = () => {
+  tone(660, 0.16, 0.05, 0.05);
+  tone(990, 0.16, 0.05, 0.17);
+  tone(1320, 0.3, 0.05, 0.29);
+};

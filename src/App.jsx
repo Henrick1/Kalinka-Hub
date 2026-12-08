@@ -4,21 +4,7 @@ import Home from "./components/Home.jsx";
 import Modal from "./components/Modal.jsx";
 import Player from "./components/Player.jsx";
 import { playBack, playSelect } from "./sound.js";
-
-const STAGE_W = 1280;
-const STAGE_H = 720;
-
-// O menu é desenhado em 1280×720 (como uma TV) e escalado para caber na janela.
-function useStageScale() {
-  const calc = () => Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H);
-  const [scale, setScale] = useState(calc);
-  useEffect(() => {
-    const onResize = () => setScale(calc());
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-  return scale;
-}
+import useStageScale, { STAGE_H, STAGE_W } from "./useStageScale.js";
 
 // Duração das animações de saída (as de entrada ficam só no CSS).
 const OUT_MS = { channel: 340, player: 280, modal: 200 };
