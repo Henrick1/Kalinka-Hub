@@ -183,7 +183,9 @@ export default function Player({ game, onClose, closing }) {
             <div className="console__slot" />
             <CartridgeCase game={game} />
             <div className="cart-clip">
-              <Cartridge game={game} />
+              <div className="cart-mover">
+                <Cartridge game={game} />
+              </div>
             </div>
             <div className="case__front">
               <img src={CHERRY} alt="" />
