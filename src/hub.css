@@ -50,7 +50,7 @@ button:disabled { cursor: default; }
 
 .home__header {
   position: absolute; left: 80px; right: 80px; top: 16px; height: 44px;
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: center; justify-content: flex-end;
 }
 .logo-pill {
   display: flex; align-items: center; gap: 10px;
@@ -60,6 +60,15 @@ button:disabled { cursor: default; }
 .logo-pill img { width: 32px; height: 32px; }
 .logo-pill__kalinka { font-size: 22px; font-weight: 900; color: var(--cherry); letter-spacing: .5px; }
 .logo-pill__hub { font-size: 22px; font-weight: 700; color: var(--pink); }
+/* o card Kalinka Hub no centro da barra de baixo */
+.logo-pill--bar {
+  position: absolute; left: 50%; bottom: 62px; translate: -50% 0;
+  gap: 14px; padding: 12px 34px 12px 14px;
+  box-shadow: 0 0 0 3px var(--gray-line), 0 6px 16px rgba(150, 10, 40, .12);
+}
+.logo-pill--bar img { width: 58px; height: 58px; }
+.logo-pill--bar .logo-pill__kalinka { font-size: 44px; letter-spacing: 1px; }
+.logo-pill--bar .logo-pill__hub { font-size: 44px; }
 .count-pill {
   padding: 6px 16px; border-radius: 99px;
   background: var(--cherry); color: #fff; font-size: 16px; font-weight: 800;
@@ -99,16 +108,6 @@ button:disabled { cursor: default; }
 
 .bar { position: absolute; left: 0; bottom: 0; }
 
-.clock {
-  position: absolute; left: 0; right: 0; bottom: 56px;
-  display: flex; align-items: center; justify-content: center; gap: 26px;
-  text-align: center; line-height: 1;
-}
-.clock__time { font-size: 56px; font-weight: 900; color: var(--cherry-dark); letter-spacing: 2px; }
-.clock__date { font-size: 21px; font-weight: 800; color: var(--wine); margin-top: 10px; }
-.clock__cherry { width: 40px; height: 40px; }
-.clock__cherry--left { transform: rotate(-14deg); }
-.clock__cherry--right { transform: rotate(14deg) scaleX(-1); }
 
 .round {
   position: absolute; bottom: 26px; width: 108px; height: 108px; border-radius: 50%;
@@ -362,7 +361,7 @@ button:disabled { cursor: default; }
 .home__header { animation: drop-in .45s var(--zoom) both; }
 .tile { animation: pop-in .42s var(--pop) backwards; animation-delay: calc(var(--i, 0) * 35ms + 90ms); }
 .page-arrow { animation: fade-in .4s .4s backwards; }
-.bar, .clock { animation: rise-in .5s .15s var(--zoom) backwards; }
+.bar, .logo-pill--bar { animation: rise-in .5s .15s var(--zoom) backwards; }
 .round { animation: rise-in .5s .25s var(--pop) backwards; }
 .round--settings { animation-delay: .32s; }
 

@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { GAMES, SLOTS_PER_PAGE } from "../games.js";
 import { playHover } from "../sound.js";
-import Clock from "./Clock.jsx";
 import { CHERRY, Chevron, Gear } from "./icons.jsx";
 
 const COLS = 4;
@@ -32,11 +31,6 @@ export default function Home({ page, setPage, onOpenGame, onOpenModal, inactive 
       <img src={CHERRY} alt="" className="bg-cherry bg-cherry--bl" />
 
       <header className="home__header">
-        <div className="logo-pill">
-          <img src={CHERRY} alt="" />
-          <span className="logo-pill__kalinka">kalinka</span>
-          <span className="logo-pill__hub">hub</span>
-        </div>
         <div className="count-pill">
           {GAMES.length} {plural} do grupo
         </div>
@@ -88,7 +82,11 @@ export default function Home({ page, setPage, onOpenGame, onOpenModal, inactive 
         <path d="M0 52 H246 C292 52 296 12 360 12 H920 C984 12 988 52 1034 52 H1280" stroke="#ff8fab" strokeWidth="2" strokeDasharray="2 10" strokeLinecap="round" fill="none" />
       </svg>
 
-      <Clock />
+      <div className="logo-pill logo-pill--bar">
+        <img src={CHERRY} alt="" />
+        <span className="logo-pill__kalinka">kalinka</span>
+        <span className="logo-pill__hub">hub</span>
+      </div>
 
       <button className="round round--kalinka" aria-label="Menu Kalinka" onMouseEnter={playHover} onClick={() => onOpenModal("kalinka")}>
         <span className="round__cherry"><img src={CHERRY} alt="" /></span>
