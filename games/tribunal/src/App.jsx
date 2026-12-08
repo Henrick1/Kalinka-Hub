@@ -1,22 +1,24 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import cereja from "./assets/cereja.webp";
+import { useEffect, useRef, useState } from "react";
 import { PHOTOS, createBag, randomPhoto } from "./photos.js";
 import * as sfx from "./sound.js";
 
 const STAGE_W = 1280;
 const STAGE_H = 720;
-const TIME_OPTIONS = [30, 60, 90];
+const TALK_SECONDS = 60;
+
+// Palavra do grito de protesto (o "Objection!" do jogo).
+const SHOUT_WORD = "PROTESTO!";
 
 const SIDES = {
-  left: { key: "left", label: "Bancada Cereja", className: "side--cereja", proof: "Prova A", hotkey: "Q" },
-  right: { key: "right", label: "Bancada Folha", className: "side--folha", proof: "Prova B", hotkey: "P" },
+  left: { key: "left", label: "Bancada Cereja", proof: "Prova A", className: "side--left" },
+  right: { key: "right", label: "Bancada Folha", proof: "Prova B", className: "side--right" },
 };
 
 const MSG = {
-  idle: "O Tribunal Kalinka está em sessão! Bata o martelo para sortear as duas provas.",
-  spinning: "Ordem no tribunal! Sorteando as provas...",
-  timeUp: "Tempo esgotado! Passe a palavra para a outra bancada.",
-  empty: "Não há provas suficientes! Coloque pelo menos 2 fotos na pasta games/tribunal/fotos/.",
+  idle: "O Tribunal Kalinka está em sessão. Bata o martelo para sortear as provas.",
+  spinning: "Ordem no tribunal! As provas estão sendo sorteadas…",
+  timeUp: "Tempo esgotado. A palavra passa para a outra bancada.",
+  empty: "Não há provas suficientes. Coloque pelo menos 2 fotos na pasta games/tribunal/fotos/.",
 };
 
 function useStageScale() {
@@ -30,7 +32,7 @@ function useStageScale() {
   return scale;
 }
 
-// Texto do juiz aparecendo letra por letra.
+// Fala do juiz aparecendo letra por letra.
 function useTypewriter(text) {
   const [shown, setShown] = useState("");
   useEffect(() => {
@@ -41,7 +43,7 @@ function useTypewriter(text) {
       setShown(text.slice(0, i));
       if (i % 3 === 0) sfx.blip();
       if (i >= text.length) clearInterval(id);
-    }, 22);
+    }, 20);
     return () => clearInterval(id);
   }, [text]);
   return shown;
@@ -49,51 +51,50 @@ function useTypewriter(text) {
 
 const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-function Seal() {
+function GavelIcon({ size = 54 }) {
   return (
-    <div className="seal">
-      <svg aria-hidden="true" viewBox="0 0 100 100" width="96" height="96">
-        <defs>
-          <path id="seal-ring" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
-        </defs>
-        <circle cx="50" cy="50" r="48" fill="#f3e3bd" stroke="#c9a25b" strokeWidth="3" />
-        <circle cx="50" cy="50" r="29" fill="#fff8e8" stroke="#c9a25b" strokeWidth="2" />
-        <text fontSize="11" fontWeight="900" fill="#6b3f22" textLength="232" lengthAdjust="spacing">
-          <textPath href="#seal-ring">TRIBUNAL • KALINKA • TRIBUNAL • KALINKA •</textPath>
-        </text>
-      </svg>
-      <img src={cereja} alt="" />
-    </div>
-  );
-}
-
-function Gavel() {
-  return (
-    <svg aria-hidden="true" width="74" height="74" viewBox="0 0 64 64">
-      <g transform="rotate(-40 32 32)">
-        <rect x="14" y="10" width="36" height="16" rx="4" fill="#6b3f22" stroke="#2a1608" strokeWidth="2.5" />
-        <rect x="10" y="12" width="6" height="12" rx="2" fill="#c9a25b" stroke="#2a1608" strokeWidth="2" />
-        <rect x="48" y="12" width="6" height="12" rx="2" fill="#c9a25b" stroke="#2a1608" strokeWidth="2" />
-        <rect x="29" y="26" width="6" height="32" rx="3" fill="#8a5a33" stroke="#2a1608" strokeWidth="2.5" />
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+      <g transform="rotate(-45 30 26)">
+        <rect x="14" y="14" width="32" height="14" rx="3" />
+        <path d="M20 14v14M40 14v14" />
+        <path d="M30 28v26" />
       </g>
+      <path d="M34 56h22M38 50h14" />
     </svg>
   );
 }
 
-function Side({ side, name, setName, score, photo, spinning, onProtest, onZoom, winner }) {
+// Balão serrilhado do PROTESTO!, com o rabicho apontando para quem protestou.
+function ShoutBubble({ side }) {
+  const tail = side === "left" ? "95,330 40,420 170,318" : "665,330 720,420 590,318";
+  return (
+    <svg className="shout__svg" viewBox="0 0 760 430" aria-hidden="true">
+      <defs>
+        <linearGradient id="shout-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffe9a8" />
+          <stop offset=".45" stopColor="#ff9a3c" />
+          <stop offset="1" stopColor="#e0263f" />
+        </linearGradient>
+      </defs>
+      <polygon
+        className="shout__bubble"
+        points="60,70 150,38 170,8 250,40 330,4 380,36 470,6 520,42 610,20 640,60 730,58 700,130 750,180 700,232 742,300 650,300 620,340 520,318 440,352 380,320 290,350 230,318 140,340 110,300 20,300 56,236 8,180 60,128 22,70"
+      />
+      <polygon className="shout__bubble" points={tail} />
+      <text x="380" y="222" textAnchor="middle" textLength="610" lengthAdjust="spacingAndGlyphs" className="shout__word" transform="skewX(-8) translate(32 0)">
+        {SHOUT_WORD}
+      </text>
+    </svg>
+  );
+}
+
+function Side({ side, name, setName, score, photo, spinning, phase, winner, onProtest, onVictory, onZoom }) {
+  const debating = phase === "debate";
   return (
     <section className={`side ${side.className} ${winner ? "side--winner" : ""}`}>
-      <header className="side__header">
-        <label className="side__name">
-          <span className="visually-hidden">Nome da {side.label}</span>
-          <input value={name} onChange={(e) => setName(e.target.value)} maxLength={22} placeholder={side.label} />
-        </label>
-        <div className="side__score" aria-label={`Pontos: ${score}`}>{score}</div>
-      </header>
-
       <button
         className={`frame ${spinning ? "frame--spinning" : ""}`}
-        onClick={() => photo && !spinning && onZoom(photo)}
+        onClick={() => onZoom(photo)}
         disabled={!photo || spinning}
         aria-label={photo ? `Ampliar ${side.proof}` : side.proof}
       >
@@ -103,14 +104,28 @@ function Side({ side, name, setName, score, photo, spinning, onProtest, onZoom, 
             <img className="frame__photo" src={photo} alt={side.proof} />
           </>
         ) : (
-          <span className="frame__empty">?</span>
+          <span className="frame__empty">{side.proof}</span>
         )}
-        <span className="frame__tag">{side.proof}</span>
       </button>
 
-      <button className="protest-btn" onClick={onProtest}>
-        PROTESTO! <kbd>{side.hotkey}</kbd>
-      </button>
+      <div className="side__meta">
+        <span className="side__dot" aria-hidden="true" />
+        <label className="side__name">
+          <span className="visually-hidden">Nome da {side.label}</span>
+          <input value={name} onChange={(e) => setName(e.target.value)} maxLength={24} placeholder={side.label} />
+        </label>
+        <span className="side__proof">{side.proof}</span>
+        <span className="side__score" aria-label={`${score} pontos`}>{score}</span>
+      </div>
+
+      <div className={`side__actions ${debating ? "" : "side__actions--hidden"}`}>
+        <button className="btn btn--protest" onClick={onProtest} tabIndex={debating ? 0 : -1}>
+          Protesto!
+        </button>
+        <button className="btn btn--ghost" onClick={onVictory} tabIndex={debating ? 0 : -1}>
+          Vitória
+        </button>
+      </div>
     </section>
   );
 }
@@ -127,28 +142,19 @@ export default function App() {
   const [phase, setPhase] = useState("idle"); // idle | spinning | debate | verdict
   const [round, setRound] = useState(0);
   const [message, setMessage] = useState(PHOTOS.length < 2 ? MSG.empty : MSG.idle);
-  const [shout, setShout] = useState(null); // { kind, side, text }
+  const [shout, setShout] = useState(null); // { side, id }
+  const [verdictBand, setVerdictBand] = useState(null); // { side, id }
   const [shake, setShake] = useState(false);
   const [zoom, setZoom] = useState(null);
   const [winner, setWinner] = useState(null);
-  const [duration, setDuration] = useState(60);
-  const [remaining, setRemaining] = useState(60);
+  const [remaining, setRemaining] = useState(TALK_SECONDS);
   const [running, setRunning] = useState(false);
 
   const dialogue = useTypewriter(message);
   const canSpin = PHOTOS.length >= 2 && phase !== "spinning";
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
-
   const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
-
-  const showShout = useCallback((s) => {
-    const next = { ...s, id: Date.now() };
-    setShout(next);
-    setShake(true);
-    later(() => setShake(false), 450);
-    later(() => setShout((cur) => (cur === next ? null : cur)), 1300);
-  }, []);
 
   const spinSide = (key, final, steps, onDone) => {
     let i = 0;
@@ -173,9 +179,10 @@ export default function App() {
     if (!canSpin) return;
     sfx.gavel();
     setShout(null);
+    setVerdictBand(null);
     setWinner(null);
     setRunning(false);
-    setRemaining(duration);
+    setRemaining(TALK_SECONDS);
     setPhase("spinning");
     setRound((r) => r + 1);
     setMessage(MSG.spinning);
@@ -186,30 +193,35 @@ export default function App() {
     spinSide("left", a, 20);
     spinSide("right", b, 27, () => {
       setPhase("debate");
-      setMessage(
-        `Provas sorteadas! ${names.left} defende a foto da esquerda e ${names.right} a da direita. Iniciem a defesa!`
-      );
+      setMessage(`Provas apresentadas. ${names.left} defende a prova A e ${names.right} a prova B. A palavra está com as bancadas.`);
     });
   };
 
   const protest = (key) => {
+    if (phase !== "debate") return;
+    const next = { side: key, id: Date.now() };
     sfx.protest();
-    showShout({ kind: "protest", side: key, text: "PROTESTO!" });
-    setMessage(`${names[key]}: PROTESTO!`);
+    setShout(next);
+    setShake(true);
+    later(() => setShake(false), 500);
+    later(() => setShout((cur) => (cur === next ? null : cur)), 1400);
+    setMessage(`${names[key]}: Protesto!`);
   };
 
-  const verdict = (key) => {
+  const victory = (key) => {
     if (phase !== "debate") return;
     sfx.gavel();
     setRunning(false);
+    setShout(null);
     setScores((s) => ({ ...s, [key]: s[key] + 1 }));
     setWinner(key);
     setPhase("verdict");
-    showShout({ kind: "verdict", side: key, text: "VEREDITO!" });
-    setMessage(`Veredito: vitória de ${names[key]}! Bata o martelo para a próxima rodada.`);
+    const next = { side: key, id: Date.now() };
+    setVerdictBand(next);
+    later(() => setVerdictBand((cur) => (cur === next ? null : cur)), 2200);
+    setMessage(`O tribunal decide a favor de ${names[key]}. Bata o martelo para a próxima rodada.`);
   };
 
-  // Cronômetro da fala.
   useEffect(() => {
     if (!running) return;
     const id = setInterval(() => {
@@ -227,13 +239,12 @@ export default function App() {
   }, [running]);
 
   const toggleTimer = () => {
-    if (remaining === 0) setRemaining(duration);
+    if (remaining === 0) setRemaining(TALK_SECONDS);
     setRunning((r) => !r);
   };
-  const pickDuration = (s) => {
-    setDuration(s);
-    setRemaining(s);
+  const resetTimer = () => {
     setRunning(false);
+    setRemaining(TALK_SECONDS);
   };
 
   // Atalhos: Espaço sorteia, Q e P dão protesto.
@@ -257,62 +268,51 @@ export default function App() {
     score: scores[key],
     photo: photos[key],
     spinning: spinning[key],
-    onProtest: () => protest(key),
-    onZoom: setZoom,
+    phase,
     winner: winner === key,
+    onProtest: () => protest(key),
+    onVictory: () => victory(key),
+    onZoom: setZoom,
   });
+
+  const debating = phase === "debate";
+  const timerHot = running && remaining <= 10;
 
   return (
     <div className="viewport">
       <div className={`stage ${shake ? "stage--shake" : ""}`} style={{ transform: `scale(${scale})` }}>
-        <div className="wall" />
-        <div className="floor" />
+        <div className="room" />
 
-        <header className="topbar">
-          <div className="logo">
-            <span className="logo__main">PROTESTO!</span>
-            <span className="logo__sub">Tribunal Kalinka</span>
+        <header className="title">
+          <span className="title__rule" />
+          <div>
+            <h1 className="title__name">Tribunal Kalinka</h1>
+            <div className="title__round">{round === 0 ? "Sessão aberta" : `Rodada ${round}`}</div>
           </div>
-          <div className="round-pill">{round === 0 ? "Sessão aberta" : `Rodada ${round}`}</div>
+          <span className="title__rule" />
         </header>
 
         <Side {...sideProps("left")} />
         <Side {...sideProps("right")} />
 
         <section className="bench" aria-label="Mesa do juiz">
-          <Seal />
-          <button className="gavel-btn" onClick={spin} disabled={!canSpin}>
-            <Gavel />
-            <span>{round === 0 ? "Sortear" : "Nova rodada"}</span>
+          <button className="gavel" onClick={spin} disabled={!canSpin} aria-label={round === 0 ? "Sortear provas" : "Nova rodada"}>
+            <GavelIcon />
           </button>
+          <div className="gavel__label">{round === 0 ? "Sortear" : "Nova rodada"}</div>
 
-          <div className="timer">
-            <div className={`timer__time ${remaining <= 10 && remaining > 0 && running ? "timer__time--hot" : ""}`}>
-              {fmt(remaining)}
-            </div>
-            <div className="timer__row">
-              <button className="chip chip--main" onClick={toggleTimer}>
-                {running ? "Pausar" : "Falar"}
+          <div className={`timer ${debating ? "" : "timer--hidden"}`}>
+            <div className={`timer__time ${timerHot ? "timer__time--hot" : ""}`}>{fmt(remaining)}</div>
+            <div className="timer__controls">
+              <button className="icon-btn" onClick={toggleTimer} aria-label={running ? "Pausar cronômetro" : "Iniciar cronômetro"} tabIndex={debating ? 0 : -1}>
+                {running ? (
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="4" height="12" rx="1" /><rect x="9" y="2" width="4" height="12" rx="1" /></svg>
+                ) : (
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z" /></svg>
+                )}
               </button>
-              <button className="chip" onClick={() => pickDuration(duration)} aria-label="Reiniciar cronômetro">↺</button>
-            </div>
-            <div className="timer__row">
-              {TIME_OPTIONS.map((s) => (
-                <button key={s} className={`chip chip--small ${duration === s ? "chip--on" : ""}`} onClick={() => pickDuration(s)}>
-                  {s}s
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="verdict">
-            <div className="verdict__label">Veredito</div>
-            <div className="timer__row">
-              <button className="chip chip--cereja" onClick={() => verdict("left")} disabled={phase !== "debate"}>
-                ◀ Vence
-              </button>
-              <button className="chip chip--folha" onClick={() => verdict("right")} disabled={phase !== "debate"}>
-                Vence ▶
+              <button className="icon-btn" onClick={resetTimer} aria-label="Reiniciar cronômetro" tabIndex={debating ? 0 : -1}>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3 8a5 5 0 1 0 1.6-3.7" /><path d="M3 2v3h3" /></svg>
               </button>
             </div>
           </div>
@@ -321,18 +321,26 @@ export default function App() {
         <div className="dialogue" aria-live="polite">
           <div className="dialogue__name">Juiz</div>
           <p className="dialogue__text">{dialogue}</p>
-          <div className="dialogue__keys">Espaço: sortear · Q / P: protesto</div>
         </div>
 
         {shout && (
-          <div className={`shout shout--${shout.side} shout--${shout.kind}`} key={shout.id}>
-            <div className="shout__bubble">{shout.text}</div>
-            {shout.kind === "verdict" && <div className="shout__name">{names[shout.side]}</div>}
+          <div className={`shout shout--${shout.side}`} key={shout.id}>
+            <div className="shout__flash" />
+            <ShoutBubble side={shout.side} />
+          </div>
+        )}
+
+        {verdictBand && (
+          <div className="verdict" key={verdictBand.id}>
+            <div className="verdict__band">
+              <div className="verdict__kicker">Veredito</div>
+              <div className="verdict__name">{names[verdictBand.side]}</div>
+            </div>
           </div>
         )}
 
         {zoom && (
-          <button className="lightbox" onClick={() => setZoom(null)} aria-label="Fechar foto ampliada">
+          <button className="lightbox" onClick={() => setZoom(null)} aria-label="Fechar prova ampliada">
             <img src={zoom} alt="Prova ampliada" />
           </button>
         )}
