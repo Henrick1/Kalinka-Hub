@@ -32,4 +32,3 @@ export const protest = () => {
   tone(196, 0.6, { volume: 0.12, type: "square", slide: 98 });
 };
 export const blip = () => tone(1200, 0.025, { volume: 0.015, type: "square" });
-export const alarm = () => [0, 0.18, 0.36].forEach((d) => tone(880, 0.14, { volume: 0.08, type: "square", delay: d }));

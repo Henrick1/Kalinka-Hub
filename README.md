@@ -37,9 +37,8 @@ defender a sua foto.
   (jpg, png, webp, gif). Apague as fotos de exemplo e coloque as do grupo.
   Nenhuma foto se repete até todas terem saído.
 - **Martelo (Espaço):** sorteia as duas provas com animação de roleta.
-- **Protesto! (Q / P):** o grande momento do jogo, com balão, flash, tela tremendo e som.
+- **Protesto! (Q / P):** o grande momento do jogo, com balão, flash, linhas de velocidade, tela tremendo e som.
 - **Vitória:** dá o veredito para a bancada e soma 1 ponto.
-- **Cronômetro:** 60 segundos de fala, com alarme no fim.
 - Clique no nome da bancada para trocar pelo nome dos jogadores; clique na foto para ampliar.
 
 ## Adicionar um jogo novo
