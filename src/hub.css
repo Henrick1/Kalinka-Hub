@@ -217,7 +217,6 @@ button:disabled { cursor: default; }
 
 .insert__caption { position: absolute; left: 0; right: 0; top: 650px; text-align: center; line-height: 1.2; }
 .insert__title { font-size: 28px; font-weight: 900; }
-.insert__status { font-size: 17px; font-weight: 700; color: #ffb3c6; }
 
 /* o cartucho: caixa 3D de 300 × 360 × 46 */
 .cart {

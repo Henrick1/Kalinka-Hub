@@ -165,7 +165,6 @@ export default function Player({ game, onClose, closing }) {
             <div className="console__shadow" />
             <div className="insert__caption">
               <div className="insert__title">{game.title}</div>
-              <div className="insert__status">{inserted ? "Ligando o jogo…" : "Inserindo cartucho…"}</div>
             </div>
           </div>
 
