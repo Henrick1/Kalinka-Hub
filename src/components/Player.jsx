@@ -7,6 +7,7 @@ const INSERT_MS = 1940; // quando o cartucho encaixa no console (88% da animaç�
 const MIN_LOADING_MS = 2800; // a animação inteira e um respiro com a luz acesa
 const LOADING_FADE_MS = 450;
 const EXIT_HOLD_MS = 4000; // segurar Esc por 4 s volta ao hub
+const RING_DELAY_MS = 1500; // depois de 1,5 s segurando, o círculo de saída aparece no canto
 
 // Cartucho 3D com a arte do jogo colada como adesivo na frente.
 function Cartridge({ game }) {
@@ -53,6 +54,8 @@ export default function Player({ game, onClose, closing }) {
   const [loadingGone, setLoadingGone] = useState(false);
   const frameRef = useRef(null);
   const holdTimer = useRef(null);
+  const ringTimer = useRef(null);
+  const [holding, setHolding] = useState(false);
   const ready = loaded && minDone;
 
   // Segurar Esc por 4 segundos (no hub ou dentro do jogo) volta ao menu.
@@ -66,13 +69,16 @@ export default function Player({ game, onClose, closing }) {
         holdTimer.current = null;
         onClose_.current();
       }, EXIT_HOLD_MS);
+      ringTimer.current = setTimeout(() => setHolding(true), RING_DELAY_MS);
     },
     up: (e) => {
       if (e.key === "Escape") holdKeys.current.cancel();
     },
     cancel: () => {
       clearTimeout(holdTimer.current);
+      clearTimeout(ringTimer.current);
       holdTimer.current = null;
+      setHolding(false);
     },
   };
   const listen = (win) => {
@@ -165,6 +171,13 @@ export default function Player({ game, onClose, closing }) {
 
           <div className="loading__stripe" />
         </div>
+      )}
+
+      {holding && (
+        <svg className="exit-ring" viewBox="0 0 64 64" aria-hidden="true">
+          <circle className="exit-ring__track" cx="32" cy="32" r="26" />
+          <circle className="exit-ring__fill" cx="32" cy="32" r="26" pathLength="100" />
+        </svg>
       )}
 
     </div>
