@@ -27,19 +27,7 @@ button:disabled { cursor: default; }
 }
 
 /* ---------- sala do tribunal ---------- */
-.court {
-  position: absolute; inset: 0;
-  background:
-    linear-gradient(180deg, var(--wood-dark) 0 14px, var(--gold) 14px 18px, transparent 18px),
-    linear-gradient(180deg, transparent 0 330px, var(--wood-dark) 330px 336px, var(--wood) 336px 100%),
-    repeating-linear-gradient(90deg, transparent 0 124px, rgba(120, 72, 30, .35) 124px 128px),
-    repeating-linear-gradient(90deg, transparent 0 8px, rgba(255, 255, 255, .06) 8px 10px, transparent 10px 128px),
-    linear-gradient(180deg, #e6c99c, var(--wall) 60%, #c9a575);
-}
-.court::after {
-  content: ""; position: absolute; left: 0; right: 0; top: 336px; bottom: 0;
-  background: repeating-linear-gradient(90deg, transparent 0 158px, rgba(0, 0, 0, .18) 158px 160px);
-}
+.court { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
 /* linhas de velocidade do sorteio e do protesto */
 .speedlines {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { PHOTOS, createBag, randomPhoto } from "./photos.js";
 import * as sfx from "./sound.js";
+import Courtroom from "./Courtroom.jsx";
 
 const STAGE_W = 1280;
 const STAGE_H = 720;
@@ -212,7 +213,7 @@ export default function App() {
   return (
     <div className="viewport">
       <div className={`stage ${shake ? "stage--shake" : ""}`} style={{ transform: `scale(${scale})` }}>
-        <div className="court" />
+        <Courtroom />
         {lines && <div className={`speedlines speedlines--${lines}`} />}
 
         <Evidence side={SIDES.left} photo={photos.left} spinning={spinning.left} onZoom={setZoom} />
