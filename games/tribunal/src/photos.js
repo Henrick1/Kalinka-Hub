@@ -43,3 +43,66 @@ export function createBag(list) {
 }
 
 export const randomPhoto = () => PHOTOS[Math.floor(Math.random() * PHOTOS.length)];
+
+// Prepara versões leves de cada foto para o sorteio não travar:
+// - show: a foto reduzida ao tamanho do quadro (fotos grandes demoram para decodificar)
+// - bg: uma miniatura já desfocada para o fundo do quadro (sem filtro de blur pesado no CSS)
+// A foto original continua sendo usada na hora de ampliar.
+const SHOW_W = 1000;
+const SHOW_H = 1228;
+const toUrl = (canvas, type) =>
+  new Promise((ok) => canvas.toBlob((b) => ok(b ? URL.createObjectURL(b) : null), type, 0.9));
+
+async function prepare(photo) {
+  const img = new Image();
+  img.src = photo.url;
+  await img.decode();
+  const w = img.naturalWidth;
+  const h = img.naturalHeight;
+
+  const k = Math.min(1, SHOW_W / w, SHOW_H / h);
+  if (k < 1) {
+    const c = document.createElement("canvas");
+    c.width = Math.round(w * k);
+    c.height = Math.round(h * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    photo.show = await toUrl(c, "image/webp");
+  }
+
+  const t = document.createElement("canvas");
+  t.width = 52;
+  t.height = 64;
+  const ctx = t.getContext("2d");
+  if ("filter" in ctx) ctx.filter = "blur(2px)";
+  const cover = Math.max(t.width / w, t.height / h);
+  const dw = w * cover;
+  const dh = h * cover;
+  ctx.drawImage(img, (t.width - dw) / 2, (t.height - dh) / 2, dw, dh);
+  ctx.filter = "none";
+  ctx.fillStyle = "rgba(0, 0, 0, .5)";
+  ctx.fillRect(0, 0, t.width, t.height);
+  photo.bg = await toUrl(t, "image/png");
+
+  // mantém a versão de exibição já decodificada na memória
+  if (photo.show) {
+    const s = new Image();
+    s.src = photo.show;
+    await s.decode().catch(() => {});
+    photo.keep = s;
+  } else {
+    photo.keep = img;
+  }
+}
+
+let started = false;
+export async function preparePhotos() {
+  if (started) return;
+  started = true;
+  for (const p of PHOTOS) {
+    try {
+      await prepare(p);
+    } catch {
+      /* se falhar, a foto original é usada */
+    }
+  }
+}

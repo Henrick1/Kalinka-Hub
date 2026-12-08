@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { PHOTOS, createBag, randomPhoto } from "./photos.js";
+import { PHOTOS, createBag, preparePhotos, randomPhoto } from "./photos.js";
 import * as sfx from "./sound.js";
 import Courtroom from "./Courtroom.jsx";
 
@@ -100,8 +100,19 @@ function Evidence({ side, photo, spinning, onZoom }) {
       >
         {photo ? (
           <>
-            <img className="evidence__blur" src={photo.url} alt="" />
-            <img className="evidence__photo" src={photo.url} alt={photo.name} />
+            {photo.bg ? (
+              <img className="evidence__bg" src={photo.bg} alt="" onError={(e) => (e.currentTarget.style.display = "none")} />
+            ) : (
+              <img className="evidence__blur" src={photo.show || photo.url} alt="" />
+            )}
+            <img
+              className="evidence__photo"
+              src={photo.show || photo.url}
+              alt={photo.name}
+              onError={(e) => {
+                if (e.currentTarget.src !== photo.url) e.currentTarget.src = photo.url;
+              }}
+            />
             {photo.name && <span className="evidence__name">{photo.name}</span>}
           </>
         ) : (
@@ -132,6 +143,9 @@ export default function App() {
   const canSpin = PHOTOS.length >= 2 && phase !== "spinning";
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  useEffect(() => {
+    preparePhotos();
+  }, []);
   const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
 
   const say = (who, text) => {
