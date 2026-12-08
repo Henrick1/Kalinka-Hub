@@ -2,8 +2,23 @@
 let ctx;
 const KEY = "kalinka-hub:sound";
 
-export const isSoundOn = () => localStorage.getItem(KEY) !== "off";
-export const setSoundOn = (on) => localStorage.setItem(KEY, on ? "on" : "off");
+// localStorage pode não existir (navegação privada, páginas embutidas): o som fica ligado.
+let memory = "on";
+export const isSoundOn = () => {
+  try {
+    return (localStorage.getItem(KEY) ?? memory) !== "off";
+  } catch {
+    return memory !== "off";
+  }
+};
+export const setSoundOn = (on) => {
+  memory = on ? "on" : "off";
+  try {
+    localStorage.setItem(KEY, memory);
+  } catch {
+    /* sem armazenamento: vale só nesta sessão */
+  }
+};
 
 function tone(freq, duration, volume = 0.05, delay = 0) {
   if (!isSoundOn()) return;

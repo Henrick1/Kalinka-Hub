@@ -20,8 +20,12 @@ export default function Modal({ kind, onClose }) {
     setSound(!sound);
   };
   const toggleFullscreen = () => {
-    if (document.fullscreenElement) document.exitFullscreen();
-    else document.documentElement.requestFullscreen?.();
+    const request = document.fullscreenElement
+      ? document.exitFullscreen()
+      : document.documentElement.requestFullscreen?.();
+    request?.catch?.(() => {
+      /* tela cheia bloqueada pelo navegador ou pela página */
+    });
   };
 
   return (

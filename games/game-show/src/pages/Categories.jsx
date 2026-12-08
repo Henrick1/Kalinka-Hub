@@ -2,12 +2,37 @@ import "../App.css";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 
+// localStorage pode estar bloqueado (navegação privada, páginas embutidas).
+const storage = {
+  get(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  },
+  set(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      /* sem armazenamento: vale só nesta sessão */
+    }
+  },
+  remove(key) {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      /* sem armazenamento */
+    }
+  },
+};
+
 export default function Categories() {
   const questions = [1, 2, 3, 4, 5, 6, 7];
 
   // Estado para armazenar perguntas visitadas
   const [visited, setVisited] = useState(() => {
-    const storedData = localStorage.getItem("visitedQuestions");
+    const storedData = storage.get("visitedQuestions");
     return storedData ? JSON.parse(storedData) : [];
   });
 
@@ -15,7 +40,7 @@ export default function Categories() {
   const handleClick = (category) => {
     const updatedVisited = [...new Set([...visited, category])];
     setVisited(updatedVisited);
-    localStorage.setItem("visitedQuestions", JSON.stringify(updatedVisited));
+    storage.set("visitedQuestions", JSON.stringify(updatedVisited));
   };
 
   return (
@@ -163,7 +188,7 @@ export default function Categories() {
       </div>
       <button
         onClick={() => {
-          localStorage.removeItem("visitedQuestions");
+          storage.remove("visitedQuestions");
           setVisited([]);
         }}
         className="fixed bottom-4 right-4 p-3 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 transition"
