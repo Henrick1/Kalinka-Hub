@@ -177,6 +177,7 @@ export default function Player({ game, onClose, closing }) {
           <img src={CHERRY} alt="" className="bg-cherry bg-cherry--bl loading__bg" />
 
           <div className={`insert ${inserted ? "insert--on" : ""}`} style={{ transform: `scale(${scale})` }}>
+            <div className="scene">
             <div className="insert__glow" />
             <div className="console__top" />
             <div className="console__slot" />
@@ -200,6 +201,7 @@ export default function Player({ game, onClose, closing }) {
               </div>
             </div>
             <div className="console__shadow" />
+            </div>
             <div className="insert__caption">
               <div className="insert__title">{game.title}</div>
             </div>
