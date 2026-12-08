@@ -17,7 +17,7 @@ export const GAMES = [
   {
     slug: "tribunal",
     title: "Tribunal Kalinka",
-    edition: "Debate presencial · 2 bancadas · provas sorteadas",
+    edition: "Debate presencial · 2 bancadas · acusados sorteados",
     tags: ["Debate em grupo", "Fotos do grupo"],
     url: "./games/tribunal/index.html",
     Tile: TribunalTile,

@@ -13,8 +13,8 @@ export function TribunalTile() {
 export function TribunalBanner({ game }) {
   return (
     <div className="tb-banner">
-      <div className="tb-banner__frame tb-banner__frame--left"><em>Prova A</em>?</div>
-      <div className="tb-banner__frame tb-banner__frame--right"><em>Prova B</em>?</div>
+      <div className="tb-banner__frame tb-banner__frame--left"><em>Acusado 1</em>?</div>
+      <div className="tb-banner__frame tb-banner__frame--right"><em>Acusado 2</em>?</div>
       <div className="tb-banner__crest"><img src={CHERRY} alt="" /></div>
       <div className="tb-banner__plate">Tribunal Kalinka</div>
       <div className="tb-banner__edition">{game.edition}</div>

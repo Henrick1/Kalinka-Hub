@@ -10,14 +10,14 @@ const DIALOGUE_HOLD_MS = 3500; // quanto tempo a fala fica na tela depois de ter
 const SHOUT_WORD = "PROTESTO!";
 
 const SIDES = {
-  left: { key: "left", proof: "Prova A", className: "side--left" },
-  right: { key: "right", proof: "Prova B", className: "side--right" },
+  left: { key: "left", proof: "Acusado 1", className: "side--left" },
+  right: { key: "right", proof: "Acusado 2", className: "side--right" },
 };
 
 const MSG = {
-  spinning: "Ordem no tribunal! As provas estão sendo sorteadas...",
-  debate: "As provas foram apresentadas! A bancada da esquerda defende a Prova A e a da direita defende a Prova B.",
-  empty: "Não há provas suficientes. Coloque pelo menos 2 fotos na pasta games/tribunal/fotos/.",
+  spinning: "Ordem no tribunal! Os acusados estão sendo sorteados...",
+  debate: "Os acusados foram trazidos ao tribunal! A bancada da esquerda defende o Acusado 1 e a da direita defende o Acusado 2.",
+  empty: "Não há acusados suficientes. Coloque pelo menos 2 fotos na pasta games/tribunal/fotos/.",
 };
 
 function useStageScale() {
@@ -217,7 +217,7 @@ export default function App() {
         <Evidence side={SIDES.right} photo={photos.right} spinning={spinning.right} onZoom={setZoom} />
 
         <div className="judge">
-          <button className="gavel" onClick={spin} disabled={!canSpin} aria-label={round === 0 ? "Sortear provas" : "Nova rodada"}>
+          <button className="gavel" onClick={spin} disabled={!canSpin} aria-label={round === 0 ? "Sortear acusados" : "Nova rodada"}>
             <GavelIcon />
           </button>
           <div className="judge__label">{round === 0 ? "Sortear" : "Nova rodada"}</div>
@@ -237,9 +237,9 @@ export default function App() {
         )}
 
         {zoom && (
-          <button className="lightbox" onClick={() => setZoom(null)} aria-label="Fechar prova ampliada">
+          <button className="lightbox" onClick={() => setZoom(null)} aria-label="Fechar foto ampliada">
             <div className="lightbox__frame">
-              <img src={zoom} alt="Prova ampliada" />
+              <img src={zoom} alt="Acusado ampliado" />
             </div>
           </button>
         )}

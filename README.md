@@ -36,7 +36,7 @@ defender a sua foto.
 - **Fotos:** tudo o que estiver em `games/tribunal/fotos/` entra no sorteio
   (jpg, png, webp, gif). Apague as fotos de exemplo e coloque as do grupo.
   Nenhuma foto se repete até todas terem saído.
-- **Martelo (Espaço):** sorteia as duas provas com animação de roleta. A fala do
+- **Martelo (Espaço):** sorteia os dois acusados (fotos) com animação de roleta. A fala do
   juiz aparece por cima da tela e some sozinha depois.
 - **Protesto! (Q / P):** atalho de teclado para o grande momento do jogo, com balão,
   flash, linhas de velocidade, tela tremendo e som.
