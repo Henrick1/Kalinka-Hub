@@ -406,14 +406,24 @@ button:disabled { cursor: default; }
 }
 
 /* arte do Tribunal Kalinka */
-.tb-cover { position: absolute; inset: 0; overflow: hidden; background: #5a0d18; }
-.tb-cover__rays {
-  position: absolute; inset: -20%;
+.tb-cover { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(160deg, #081443 0%, #17378f 52%, #081443 100%); }
+/* linhas de ação diagonais, como numa cena de virada no tribunal */
+.tb-cover__lines {
+  position: absolute; inset: 0;
   background:
-    radial-gradient(circle at 40% 50%, rgba(255, 220, 150, .55) 0, transparent 22%),
-    radial-gradient(circle at 50% 50%, transparent 45%, rgba(40, 0, 8, .65) 85%),
-    repeating-conic-gradient(from 0deg at 40% 50%, #c41e35 0 7deg, #e8394f 7deg 14deg);
+    repeating-linear-gradient(-30deg, transparent 0 18px, rgba(255, 255, 255, .16) 18px 22px, transparent 22px 47px, rgba(255, 255, 255, .07) 47px 49px, transparent 49px 70px);
 }
+.tb-cover__glow { position: absolute; inset: 0; background: radial-gradient(ellipse 45% 70% at 24% 55%, rgba(170, 210, 255, .55), transparent 70%); }
+.tb-cover__floor { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: linear-gradient(180deg, #6b3a18, #3c1e0b); border-top: 4px solid #e8c46a; }
+.tb-figure { position: absolute; bottom: 0; object-fit: contain; object-position: bottom center; }
+.tb-figure--empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px;
+  border: 3px dashed rgba(255, 255, 255, .5); border-bottom: 0; border-radius: 18px 18px 0 0;
+  background: rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .75);
+  font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+}
+.tb-figure--empty svg { width: 70%; fill: rgba(255, 255, 255, .28); }
+.tb-figure--empty span { position: absolute; top: 12%; }
 .tb-title { position: absolute; display: flex; flex-direction: column; align-items: center; line-height: .9; transform: skewX(-8deg) rotate(-4deg); }
 .tb-title__top, .tb-title__main {
   font-family: "Archivo Black", Impact, sans-serif; text-transform: uppercase; letter-spacing: 1px;
@@ -422,20 +432,22 @@ button:disabled { cursor: default; }
 .tb-title__top { font-size: var(--top); color: #fff; }
 .tb-title__main {
   font-size: var(--main);
-  background: linear-gradient(180deg, #fff6c8 0%, #f6cf5a 45%, #c98a1e 100%);
+  background: linear-gradient(180deg, #ffe1e6 0%, #ff5c74 40%, #b5122b 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 var(--drop) 0 #1a0a10);
 }
 
 /* slot do menu */
-.tb-tile__hand { position: absolute; left: -44px; bottom: 10px; width: 130px; transform: rotate(-12deg); transform-origin: 0 50%; }
-.tb-tile__title { right: 12px; top: 22px; --top: 17px; --main: 31px; --stroke: 3px; --drop: 2px; }
+.tb-tile__figure { left: 4px; width: 112px; height: 128px; }
+.tb-tile__figure.tb-figure--empty { font-size: 0; border-width: 2px; }
+.tb-tile__title { right: 10px; top: 34px; --top: 17px; --main: 31px; --stroke: 3px; --drop: 2px; }
 
 /* tela do jogo */
-.tb-banner__hand { position: absolute; left: -110px; bottom: 120px; width: 660px; transform: rotate(-10deg); transform-origin: 0 50%; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .45)); }
-.tb-banner__shout { position: absolute; left: 60px; top: 330px; width: 360px; transform: rotate(-5deg); filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .35)); }
+.tb-banner__figure { left: 50px; width: 460px; height: 530px; filter: drop-shadow(0 0 3px #fff) drop-shadow(0 12px 18px rgba(0, 0, 0, .45)); }
+.tb-banner__figure.tb-figure--empty { filter: none; font-size: 18px; }
+.tb-banner__shout { position: absolute; left: 430px; top: 36px; width: 330px; transform: rotate(-6deg); z-index: 1; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .35)); }
 .tb-shout__word { font-family: "Archivo Black", Impact, sans-serif; font-size: 78px; fill: url(#tb-shout); stroke: #1a0a10; stroke-width: 9; stroke-linejoin: round; paint-order: stroke fill; }
-.tb-banner__lockup { position: absolute; right: 70px; top: 170px; width: 520px; display: flex; flex-direction: column; align-items: center; }
+.tb-banner__lockup { position: absolute; right: 60px; top: 190px; width: 520px; display: flex; flex-direction: column; align-items: center; }
 .tb-banner__title { position: relative; --top: 70px; --main: 122px; --stroke: 14px; --drop: 8px; }
 .tb-banner__edition {
   margin-top: 34px; padding: 8px 18px; border-radius: 99px; background: rgba(26, 10, 16, .7);

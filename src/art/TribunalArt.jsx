@@ -1,22 +1,24 @@
-// Capa do Tribunal Kalinka no slot e na tela do jogo: raios vermelhos,
-// a mão de terno apontando, o balão PROTESTO! e o título em dourado.
+// Capa do Tribunal Kalinka no slot e na tela do jogo: fundo azul com linhas de ação,
+// o personagem da capa (imagem), o balão PROTESTO! e o título.
 
-function PointingHand({ className }) {
+// Imagem do personagem da capa: a primeira imagem da pasta tribunal-capa/.
+const COVER_IMAGES = import.meta.glob("./tribunal-capa/*.{png,webp,jpg,jpeg}", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const COVER = Object.values(COVER_IMAGES)[0];
+
+function CoverFigure({ className }) {
+  if (COVER) return <img className={`tb-figure ${className}`} src={COVER} alt="" />;
   return (
-    <svg className={className} viewBox="0 0 270 120" aria-hidden="true">
-      <g stroke="#1a0a10" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round">
-        {/* manga do terno, botões e punho da camisa */}
-        <path d="M-20 28 H118 V104 H-20 Z" fill="#7d1220" />
-        <path d="M-20 44 H112" stroke="#b51f33" strokeWidth="6" />
-        <circle cx="92" cy="86" r="5" fill="#e8c46a" strokeWidth="3" />
-        <path d="M114 24 H138 V108 H114 Z" fill="#fff" />
-        {/* mão fechada com o indicador esticado */}
-        <rect x="136" y="34" width="62" height="70" rx="20" fill="#f3c9a3" />
-        <rect x="178" y="40" width="86" height="22" rx="11" fill="#f3c9a3" />
-        <rect x="146" y="22" width="46" height="20" rx="10" fill="#f3c9a3" />
-        <path d="M156 70 H192 M156 86 H190" fill="none" strokeWidth="4" />
-      </g>
-    </svg>
+    <div className={`tb-figure tb-figure--empty ${className}`}>
+      <svg viewBox="0 0 100 120" aria-hidden="true">
+        <circle cx="50" cy="34" r="20" />
+        <path d="M12 120 C12 82 28 66 50 66 C72 66 88 82 88 120 Z" />
+      </svg>
+      <span>Imagem da capa</span>
+    </div>
   );
 }
 
@@ -54,8 +56,9 @@ function Title({ className }) {
 export function TribunalTile() {
   return (
     <div className="tb-cover tb-tile">
-      <div className="tb-cover__rays" />
-      <PointingHand className="tb-tile__hand" />
+      <div className="tb-cover__lines" />
+      <div className="tb-cover__glow" />
+      <CoverFigure className="tb-tile__figure" />
       <Title className="tb-title tb-tile__title" />
     </div>
   );
@@ -64,8 +67,10 @@ export function TribunalTile() {
 export function TribunalBanner({ game }) {
   return (
     <div className="tb-cover tb-banner">
-      <div className="tb-cover__rays" />
-      <PointingHand className="tb-banner__hand" />
+      <div className="tb-cover__lines" />
+      <div className="tb-cover__glow" />
+      <div className="tb-cover__floor" />
+      <CoverFigure className="tb-banner__figure" />
       <ShoutBubble className="tb-banner__shout" />
       <div className="tb-banner__lockup">
         <Title className="tb-title tb-banner__title" />
