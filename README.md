@@ -36,10 +36,11 @@ defender a sua foto.
 - **Fotos:** tudo o que estiver em `games/tribunal/fotos/` entra no sorteio
   (jpg, png, webp, gif). Apague as fotos de exemplo e coloque as do grupo.
   Nenhuma foto se repete até todas terem saído.
-- **Martelo (Espaço):** sorteia as duas provas com animação de roleta.
-- **Protesto! (Q / P):** o grande momento do jogo, com balão, flash, linhas de velocidade, tela tremendo e som.
-- **Vitória:** dá o veredito para a bancada e soma 1 ponto.
-- Clique no nome da bancada para trocar pelo nome dos jogadores; clique na foto para ampliar.
+- **Martelo (Espaço):** sorteia as duas provas com animação de roleta. A fala do
+  juiz aparece por cima da tela e some sozinha depois.
+- **Protesto! (Q / P):** atalho de teclado para o grande momento do jogo, com balão,
+  flash, linhas de velocidade, tela tremendo e som.
+- Clique na foto para ampliar.
 
 ## Adicionar um jogo novo
 
