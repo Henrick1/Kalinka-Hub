@@ -406,51 +406,40 @@ button:disabled { cursor: default; }
 }
 
 /* arte do Tribunal Kalinka */
-.tb-tile, .tb-banner {
-  position: absolute; inset: 0; color: #2a1306;
+.tb-cover { position: absolute; inset: 0; overflow: hidden; background: #5a0d18; }
+.tb-cover__rays {
+  position: absolute; inset: -20%;
   background:
-    linear-gradient(180deg, #5c2f12 0 8px, #e8c46a 8px 11px, transparent 11px),
-    linear-gradient(180deg, transparent 0 62%, #5c2f12 62% calc(62% + 4px), #8e4f24 calc(62% + 4px)),
-    repeating-linear-gradient(90deg, transparent 0 60px, rgba(120, 72, 30, .35) 60px 63px),
-    linear-gradient(180deg, #e6c99c, #dcbd8d 60%, #c9a575);
+    radial-gradient(circle at 40% 50%, rgba(255, 220, 150, .55) 0, transparent 22%),
+    radial-gradient(circle at 50% 50%, transparent 45%, rgba(40, 0, 8, .65) 85%),
+    repeating-conic-gradient(from 0deg at 40% 50%, #c41e35 0 7deg, #e8394f 7deg 14deg);
 }
-.tb-tile__crest {
-  position: absolute; left: 50%; top: 16px; width: 58px; height: 58px; margin-left: -29px; border-radius: 50%;
-  background: #fff6dc; border: 4px solid #e8c46a; box-shadow: 0 0 0 2px #2a1306;
-  display: flex; align-items: center; justify-content: center;
+.tb-title { position: absolute; display: flex; flex-direction: column; align-items: center; line-height: .9; transform: skewX(-8deg) rotate(-4deg); }
+.tb-title__top, .tb-title__main {
+  font-family: "Archivo Black", Impact, sans-serif; text-transform: uppercase; letter-spacing: 1px;
+  paint-order: stroke fill; -webkit-text-stroke: var(--stroke) #1a0a10;
 }
-.tb-tile__crest img { width: 36px; height: 36px; }
-.tb-tile__plate, .tb-banner__plate {
-  position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap;
-  background: linear-gradient(180deg, #f6dc8f, #e8c46a 55%, #c99a3a); border: 3px solid #2a1306; border-radius: 8px;
-  font-family: "Archivo Black", Nunito, sans-serif; text-transform: uppercase; letter-spacing: 1px;
+.tb-title__top { font-size: var(--top); color: #fff; }
+.tb-title__main {
+  font-size: var(--main);
+  background: linear-gradient(180deg, #fff6c8 0%, #f6cf5a 45%, #c98a1e 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 var(--drop) 0 #1a0a10);
 }
-.tb-tile__plate { bottom: 14px; padding: 3px 12px; font-size: 16px; }
 
-.tb-banner__crest {
-  position: absolute; left: 50%; top: 40px; width: 130px; height: 130px; margin-left: -65px; border-radius: 50%;
-  background: #fff6dc; border: 7px solid #e8c46a; box-shadow: 0 0 0 3px #2a1306, 0 0 0 10px #5c2f12, 0 0 0 13px #2a1306;
-  display: flex; align-items: center; justify-content: center;
-}
-.tb-banner__crest img { width: 80px; height: 80px; }
-.tb-banner__plate { top: 210px; padding: 8px 26px; font-size: 44px; box-shadow: 0 5px 0 #5c2f12; }
+/* slot do menu */
+.tb-tile__hand { position: absolute; left: -44px; bottom: 10px; width: 130px; transform: rotate(-12deg); transform-origin: 0 50%; }
+.tb-tile__title { right: 12px; top: 22px; --top: 17px; --main: 31px; --stroke: 3px; --drop: 2px; }
+
+/* tela do jogo */
+.tb-banner__hand { position: absolute; left: -110px; bottom: 120px; width: 660px; transform: rotate(-10deg); transform-origin: 0 50%; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .45)); }
+.tb-banner__shout { position: absolute; left: 60px; top: 330px; width: 360px; transform: rotate(-5deg); filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .35)); }
+.tb-shout__word { font-family: "Archivo Black", Impact, sans-serif; font-size: 78px; fill: url(#tb-shout); stroke: #1a0a10; stroke-width: 9; stroke-linejoin: round; paint-order: stroke fill; }
+.tb-banner__lockup { position: absolute; right: 70px; top: 170px; width: 520px; display: flex; flex-direction: column; align-items: center; }
+.tb-banner__title { position: relative; --top: 70px; --main: 122px; --stroke: 14px; --drop: 8px; }
 .tb-banner__edition {
-  position: absolute; left: 0; right: 0; top: 300px; text-align: center;
-  font-size: 18px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #fff3df; text-shadow: 0 2px 0 #2a1306;
+  margin-top: 34px; padding: 8px 18px; border-radius: 99px; background: rgba(26, 10, 16, .7);
+  font-size: 18px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #ffe3a3;
 }
-.tb-banner__frame {
-  position: absolute; top: 90px; width: 250px; height: 180px; border-radius: 10px;
-  background: #241307; border: 3px solid #2a1306; box-shadow: inset 0 0 0 6px #e8c46a, inset 0 0 0 9px #2a1306;
-  display: flex; align-items: center; justify-content: center;
-  font-family: "Archivo Black", sans-serif; font-size: 90px; color: rgba(232, 196, 106, .35);
-}
-.tb-banner__frame--left { left: 60px; }
-.tb-banner__frame--right { right: 60px; }
-.tb-banner__frame em {
-  position: absolute; left: 12px; top: -30px; font-style: normal; padding: 2px 14px; border-radius: 8px 8px 0 0;
-  border: 3px solid #2a1306; border-bottom: 0; font-family: Nunito, sans-serif; font-size: 15px; font-weight: 800; color: #fff;
-}
-.tb-banner__frame--left em { background: #d7263d; }
-.tb-banner__frame--right em { background: #2f8a3e; }
 .tb-banner__tags { position: absolute; left: 24px; top: 20px; display: flex; gap: 10px; }
-.tb-banner__tags span { padding: 6px 14px; border-radius: 99px; background: rgba(42, 19, 6, .75); color: #fff; font-size: 15px; font-weight: 700; }
+.tb-banner__tags span { padding: 6px 14px; border-radius: 99px; background: rgba(26, 10, 16, .7); color: #fff; font-size: 15px; font-weight: 700; }
