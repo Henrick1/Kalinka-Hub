@@ -25,6 +25,22 @@ npm run build
 | Slot | Jogo | Pasta |
 | ---- | ---- | ----- |
 | 1 | Kalinka Game Show (Halloween) | `games/game-show/` |
+| 2 | Protesto! Tribunal Kalinka | `games/tribunal/` |
+
+## Protesto! Tribunal Kalinka
+
+Jogo de debate presencial. O juiz (quem está no computador) bate o martelo no
+meio da tela e duas fotos são sorteadas, uma para cada bancada. Cada lado tem que
+defender a sua foto.
+
+- **Fotos:** tudo o que estiver em `games/tribunal/fotos/` entra no sorteio
+  (jpg, png, webp, gif). Apague as fotos de exemplo e coloque as do grupo.
+  Nenhuma foto se repete até todas terem saído.
+- **Martelo (Espaço):** sorteia as duas fotos com animação de roleta.
+- **PROTESTO! (Q / P):** balão na tela com tremida e som, um para cada bancada.
+- **Cronômetro:** 30, 60 ou 90 segundos de fala, com alarme no fim.
+- **Veredito:** o juiz escolhe a bancada vencedora, que ganha 1 ponto.
+- Clique no nome da bancada para trocar pelo nome dos jogadores; clique na foto para ampliar.
 
 ## Adicionar um jogo novo
 

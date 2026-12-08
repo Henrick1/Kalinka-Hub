@@ -14,6 +14,7 @@ export default defineConfig({
       input: {
         hub: resolve(__dirname, "index.html"),
         "game-show": resolve(__dirname, "games/game-show/index.html"),
+        tribunal: resolve(__dirname, "games/tribunal/index.html"),
       },
     },
   },
