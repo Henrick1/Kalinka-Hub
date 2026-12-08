@@ -56,7 +56,7 @@ button:disabled { cursor: default; }
 .stage > *:not(.court):not(.speedlines) { z-index: 2; }
 
 /* ---------- provas ---------- */
-.evidence { position: absolute; top: 22px; width: 556px; }
+.evidence { position: absolute; top: 22px; width: 520px; }
 .side--left { left: 24px; --side: var(--cereja); }
 .side--right { right: 24px; --side: var(--folha); }
 .evidence__tab {
@@ -65,7 +65,7 @@ button:disabled { cursor: default; }
   font-size: 20px; font-weight: 700; color: #fff;
 }
 .evidence__frame {
-  position: relative; display: block; width: 556px; height: 634px; padding: 0; overflow: hidden;
+  position: relative; display: block; width: 520px; height: 634px; padding: 0; overflow: hidden;
   background: #241307; border: 3px solid var(--ink); border-radius: 12px;
   box-shadow: inset 0 0 0 7px var(--gold), inset 0 0 0 10px var(--ink), 0 8px 0 rgba(42, 19, 6, .5);
 }
@@ -76,21 +76,25 @@ button:disabled { cursor: default; }
 .evidence__empty { font-family: "Archivo Black", sans-serif; font-size: 180px; color: rgba(232, 196, 106, .35); }
 
 /* ---------- martelo do juiz ---------- */
-.judge { position: absolute; left: 584px; width: 112px; top: 300px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.judge { position: absolute; left: 560px; width: 160px; top: 290px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .gavel {
-  width: 104px; height: 104px; border-radius: 50%; padding: 0;
-  background: radial-gradient(circle at 40% 35%, #fff2c7, var(--gold) 55%, #b88a2e);
-  border: 4px solid var(--ink); box-shadow: 0 6px 0 var(--wood-dark), 0 12px 20px rgba(0, 0, 0, .35);
+  width: 92px; height: 92px; border-radius: 50%; padding: 0;
+  background: radial-gradient(circle at 50% 30%, #f9e3a1, var(--gold) 60%, #c99a3a);
+  border: 3px solid var(--ink);
+  box-shadow: inset 0 0 0 4px rgba(255, 246, 214, .7), 0 0 0 6px rgba(42, 19, 6, .25), 0 10px 18px rgba(0, 0, 0, .3);
   display: flex; align-items: center; justify-content: center;
-  transition: transform .1s ease, box-shadow .15s ease;
+  transition: transform .12s ease, box-shadow .15s ease;
 }
-.gavel:not(:disabled):hover, .gavel:focus-visible { outline: none; transform: scale(1.06) rotate(-4deg); box-shadow: 0 6px 0 var(--wood-dark), 0 0 0 6px #fff; }
-.gavel:not(:disabled):active { transform: translateY(4px); box-shadow: 0 2px 0 var(--wood-dark); }
+.gavel svg { width: 46px; height: 46px; }
+.gavel:not(:disabled):hover, .gavel:focus-visible {
+  outline: none; transform: scale(1.06);
+  box-shadow: inset 0 0 0 4px rgba(255, 246, 214, .7), 0 0 0 6px rgba(255, 255, 255, .85), 0 10px 18px rgba(0, 0, 0, .3);
+}
+.gavel:not(:disabled):active { transform: scale(.96); }
 .gavel:disabled { filter: saturate(.4) brightness(.85); }
 .judge__label {
-  padding: 3px 10px; border-radius: 6px; white-space: nowrap; text-align: center;
-  background: linear-gradient(180deg, #f6dc8f, var(--gold)); border: 2px solid var(--ink);
-  font-size: 16px; font-weight: 700; color: var(--ink);
+  font-size: 17px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #fff8e6;
+  text-shadow: 0 2px 0 var(--ink), 0 0 8px rgba(42, 19, 6, .6);
 }
 
 /* ---------- caixa de texto ---------- */
