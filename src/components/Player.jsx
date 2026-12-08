@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { GAMES } from "../games.js";
 import { playInsert, playPowerOn } from "../sound.js";
 import useStageScale from "../useStageScale.js";
 import { CHERRY } from "./icons.jsx";
 
-const INSERT_MS = 1940; // quando o cartucho encaixa no console (88% da animação de 2,2 s)
-const MIN_LOADING_MS = 2800; // a animação inteira e um respiro com a luz acesa
+const INSERT_MS = 2520; // quando o cartucho encaixa no console (90% da animação de 2,8 s)
+const MIN_LOADING_MS = 3400; // a animação inteira e um respiro com a luz acesa
+const CASE_SLOTS = 5; // cartuchos na caixinha (os jogos do hub e cartuchos sem jogo)
 const LOADING_FADE_MS = 450;
 const EXIT_HOLD_MS = 4000; // segurar Esc por 4 s volta ao hub
 const RING_DELAY_MS = 1500; // depois de 1,5 s segurando, o círculo de saída aparece no canto
@@ -41,6 +43,36 @@ function Cartridge({ game }) {
       <div className="cart__face cart__cap cart__cap--top" />
       <div className="cart__face cart__cap cart__cap--bottom" />
     </div>
+  );
+}
+
+// Cartucho parado na caixinha (só a parte de cima aparece acima da borda).
+function CaseCartridge({ game, index }) {
+  return (
+    <div className="case-cart" style={{ "--k": index, "--cart": game?.cart ?? "#3a3a44" }}>
+      <div className="case-cart__grip" />
+      <div className="case-cart__sticker">
+        {game && (
+          <div className="sticker__tile">
+            <game.Tile />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// Caixinha de cartuchos: o do jogo escolhido fica na frente e sai voando para o console.
+function CartridgeCase({ game }) {
+  const others = GAMES.filter((g) => g.slug !== game.slug);
+  const back = Array.from({ length: CASE_SLOTS - 1 }, (_, i) => others[i] ?? null);
+  return (
+    <>
+      <div className="case__back" />
+      {back
+        .map((g, i) => <CaseCartridge key={i} game={g} index={i + 1} />)
+        .reverse()}
+    </>
   );
 }
 
@@ -148,8 +180,13 @@ export default function Player({ game, onClose, closing }) {
             <div className="insert__glow" />
             <div className="console__top" />
             <div className="console__slot" />
+            <CartridgeCase game={game} />
             <div className="cart-clip">
               <Cartridge game={game} />
+            </div>
+            <div className="case__front">
+              <img src={CHERRY} alt="" />
+              <span>kalinka</span>
             </div>
             <div className="console__front">
               <div className="console__stripe" />
@@ -165,7 +202,6 @@ export default function Player({ game, onClose, closing }) {
             <div className="console__shadow" />
             <div className="insert__caption">
               <div className="insert__title">{game.title}</div>
-              <div className="insert__status">{inserted ? "Ligando o jogo…" : "Inserindo cartucho…"}</div>
             </div>
           </div>
 
