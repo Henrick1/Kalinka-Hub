@@ -75,8 +75,8 @@ export default function App() {
     const onKey = (e) => {
       if (e.key !== "Escape") return;
       if (modal) closeModal();
-      else if (screen === "player") closePlayer();
       else if (screen === "channel") backHome();
+      // dentro do jogo o Esc só volta se for segurado (ver Player.jsx)
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

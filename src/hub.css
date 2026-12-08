@@ -296,16 +296,6 @@ button:disabled { cursor: default; }
   100% { transform: translate3d(0, 112px, 0) rotateY(0deg) rotateX(4deg); }
 }
 
-.home-fab {
-  position: absolute; right: 24px; bottom: 24px; z-index: 2;
-  width: 64px; height: 64px; border-radius: 50%; padding: 0;
-  border: 3px solid var(--cherry); background: rgba(255, 255, 255, .94);
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .4); opacity: .75;
-  transition: transform .12s ease, opacity .12s ease;
-}
-.home-fab:hover, .home-fab:focus-visible { opacity: 1; transform: scale(1.08); outline: none; box-shadow: 0 0 0 4px var(--pink); }
-.home-fab img { width: 38px; height: 38px; }
 
 @keyframes kspin {
   0%, 100% { transform: rotate(-12deg) scale(1); }
@@ -388,9 +378,6 @@ button:disabled { cursor: default; }
 .loading--out { opacity: 0; scale: 1.06; pointer-events: none; }
 .player__frame { opacity: 0; scale: .97; transition: opacity .5s ease, scale .5s var(--zoom); }
 .player__frame--ready { opacity: 1; scale: 1; }
-.home-fab { animation: pop-in .4s .3s var(--pop) backwards; }
-.home-fab--in { animation: fab-hello .6s var(--pop); }
-@keyframes fab-hello { 40% { scale: 1.25; } }
 
 /* janelas Kalinka e Ajustes: fundo escurece e a janela salta */
 .modal-backdrop { animation: fade-in .2s ease both; }

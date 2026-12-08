@@ -6,6 +6,7 @@ import { CHERRY } from "./icons.jsx";
 const INSERT_MS = 1940; // quando o cartucho encaixa no console (88% da animação de 2,2 s)
 const MIN_LOADING_MS = 2800; // a animação inteira e um respiro com a luz acesa
 const LOADING_FADE_MS = 450;
+const EXIT_HOLD_MS = 4000; // segurar Esc por 4 s volta ao hub
 
 // Cartucho 3D com a arte do jogo colada como adesivo na frente.
 function Cartridge({ game }) {
@@ -51,7 +52,46 @@ export default function Player({ game, onClose, closing }) {
   const [inserted, setInserted] = useState(false);
   const [loadingGone, setLoadingGone] = useState(false);
   const frameRef = useRef(null);
+  const holdTimer = useRef(null);
   const ready = loaded && minDone;
+
+  // Segurar Esc por 4 segundos (no hub ou dentro do jogo) volta ao menu.
+  const onClose_ = useRef(onClose);
+  onClose_.current = onClose;
+  const holdKeys = useRef(null);
+  holdKeys.current ??= {
+    down: (e) => {
+      if (e.key !== "Escape" || e.repeat || holdTimer.current) return;
+      holdTimer.current = setTimeout(() => {
+        holdTimer.current = null;
+        onClose_.current();
+      }, EXIT_HOLD_MS);
+    },
+    up: (e) => {
+      if (e.key === "Escape") holdKeys.current.cancel();
+    },
+    cancel: () => {
+      clearTimeout(holdTimer.current);
+      holdTimer.current = null;
+    },
+  };
+  const listen = (win) => {
+    const { down, up, cancel } = holdKeys.current;
+    win.addEventListener("keydown", down);
+    win.addEventListener("keyup", up);
+    win.addEventListener("blur", cancel);
+  };
+
+  useEffect(() => {
+    const { down, up, cancel } = holdKeys.current;
+    listen(window);
+    return () => {
+      cancel();
+      window.removeEventListener("keydown", down);
+      window.removeEventListener("keyup", up);
+      window.removeEventListener("blur", cancel);
+    };
+  }, []);
 
   useEffect(() => {
     const ids = [
@@ -73,15 +113,12 @@ export default function Player({ game, onClose, closing }) {
     return () => clearTimeout(id);
   }, [ready]);
 
-  // Esc dentro do jogo também volta ao menu.
   const handleLoad = () => {
     setLoaded(true);
     try {
-      frameRef.current.contentWindow.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") onClose();
-      });
+      listen(frameRef.current.contentWindow);
     } catch {
-      /* jogo de outra origem: só o botão flutuante funciona */
+      /* jogo de outra origem: o Esc só funciona com o foco fora do jogo */
     }
   };
 
@@ -130,14 +167,6 @@ export default function Player({ game, onClose, closing }) {
         </div>
       )}
 
-      <button
-        className={`home-fab ${ready ? "home-fab--in" : ""}`}
-        aria-label="Voltar ao Menu Kalinka"
-        title="Voltar ao Menu Kalinka (Esc)"
-        onClick={onClose}
-      >
-        <img src={CHERRY} alt="" />
-      </button>
     </div>
   );
 }

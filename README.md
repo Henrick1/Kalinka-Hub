@@ -12,7 +12,7 @@ npm run dev
 
 Abra o endereço que aparecer no terminal (normalmente http://localhost:5173).
 Clique no jogo, depois em **Jogar**: ele abre em tela cheia, já pronto.
-Para voltar ao menu, use o botão da cereja no canto da tela ou a tecla **Esc**.
+Para voltar ao menu de dentro de um jogo, segure **Esc** por 4 segundos (não há botão nem aviso na tela).
 
 Para gerar a versão final (pasta `dist/`, pode ser publicada no GitHub Pages):
 
