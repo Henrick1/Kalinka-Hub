@@ -1,5 +1,5 @@
 // Fundo da sala do tribunal (desenho próprio): sanefa vermelha, painéis de madeira,
-// janela em arco com luz entre duas colunas, brasão com a balança e a cereja,
+// janela em arco com luz entre duas colunas,
 // a bancada do juiz embaixo do martelo e o piso.
 export default function Courtroom() {
   return (
@@ -80,19 +80,6 @@ export default function Courtroom() {
         </g>
       ))}
 
-      {/* brasão: balança da justiça com a cereja */}
-      <g transform="translate(640 132)">
-        <circle r="56" fill="url(#goldG)" stroke="#2a1306" strokeWidth="5" />
-        <circle r="44" fill="#7d0f1f" stroke="#fbe7a6" strokeWidth="3" />
-        <g stroke="#fbe7a6" strokeWidth="4" strokeLinecap="round" fill="none">
-          <path d="M0 -26 V24 M-14 26 H14 M-28 -14 H28" />
-          <path d="M-28 -14 L-36 6 M-28 -14 L-20 6 M28 -14 L20 6 M28 -14 L36 6" strokeWidth="2.5" />
-          <path d="M-38 6 Q-28 16 -18 6 Z M18 6 Q28 16 38 6 Z" fill="#fbe7a6" />
-        </g>
-        <circle cx="-6" cy="-30" r="7" fill="#e0263f" stroke="#2a1306" strokeWidth="2" />
-        <circle cx="6" cy="-28" r="7" fill="#e0263f" stroke="#2a1306" strokeWidth="2" />
-        <path d="M-6 -37 Q0 -50 8 -46 M6 -35 Q4 -44 8 -46" stroke="#2a1306" strokeWidth="2" fill="none" />
-      </g>
 
       {/* bancada do juiz */}
       <path d="M534 450 H746 V720 H534 Z" fill="url(#bench)" stroke="#2a1306" strokeWidth="4" />
