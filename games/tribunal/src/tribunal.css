@@ -146,7 +146,7 @@ button:disabled { cursor: default; }
 .lightbox__frame img { max-width: 1160px; max-height: 556px; border: 3px solid var(--ink); border-radius: 6px; display: block; }
 
 /* ---------- veredito (setas ← e →): o lado condenado cai pelo alçapão ---------- */
-.verdict-flash { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: #fff; animation: flash .45s ease-out forwards; }
+.verdict-flash { position: absolute; inset: 0; z-index: 6 !important; pointer-events: none; background: #fff; animation: flash .45s ease-out forwards; }
 .evidence__stamp {
   position: absolute; left: 50%; top: 46%; z-index: 3; translate: -50% -50%;
   padding: 10px 34px 6px; border: 9px solid #d4122f; border-radius: 14px;
@@ -177,3 +177,31 @@ button:disabled { cursor: default; }
   .stage--shake, .shout__svg, .shout__flash, .speedlines { animation: none; }
   .textbox { transition: none; }
 }
+
+/* ---------- gaveta de comandos (seta ↑) ---------- */
+.drawer {
+  position: absolute; left: 50%; bottom: 0; z-index: 8 !important; width: 620px; translate: -50% 0;
+  padding: 14px 34px 30px; border: 4px solid var(--ink); border-bottom: 0; border-radius: 22px 22px 0 0;
+  background: linear-gradient(180deg, #8a4a22, #5a2a0d);
+  box-shadow: inset 0 0 0 4px #e8c46a, inset 0 3px 0 6px rgba(255, 255, 255, .12), 0 -10px 30px rgba(0, 0, 0, .45);
+  transform: translateY(105%); visibility: hidden;
+  transition: transform .35s cubic-bezier(.3, 1.2, .5, 1), visibility 0s .35s;
+}
+.drawer--open { transform: translateY(0); visibility: visible; transition: transform .35s cubic-bezier(.3, 1.2, .5, 1), visibility 0s; }
+.drawer__handle { width: 90px; height: 10px; margin: 0 auto 10px; border-radius: 6px; background: #e8c46a; border: 2px solid var(--ink); }
+.drawer__title {
+  margin: 0 0 14px; text-align: center; font-family: "Archivo Black", sans-serif; font-size: 30px; letter-spacing: 2px;
+  color: #fbe7a6; text-shadow: 0 3px 0 var(--ink);
+}
+.drawer__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.drawer__item {
+  display: flex; align-items: center; gap: 18px; padding: 8px 14px; border-radius: 10px;
+  background: rgba(42, 19, 6, .45); border: 2px solid rgba(232, 196, 106, .35);
+}
+.drawer__keys { display: flex; gap: 6px; min-width: 120px; justify-content: flex-end; }
+.drawer__key {
+  min-width: 42px; padding: 5px 10px 3px; border-radius: 8px; text-align: center;
+  font-family: inherit; font-size: 20px; font-weight: 700; color: var(--ink);
+  background: linear-gradient(180deg, #fff6d6, #e8c46a); border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink);
+}
+.drawer__label { font-size: 22px; color: #fff3d6; }

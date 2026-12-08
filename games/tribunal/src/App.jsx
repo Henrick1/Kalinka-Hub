@@ -88,6 +88,40 @@ function ShoutBubble({ side }) {
   );
 }
 
+// Comandos do jogo (aparecem só na gaveta aberta com a seta ↑).
+const COMMANDS = [
+  { keys: ["Espaço"], label: "Nova rodada" },
+  { keys: ["←"], label: "Condenar o acusado 1" },
+  { keys: ["→"], label: "Condenar o acusado 2" },
+  { keys: ["Q"], label: "Protesto! do acusado 1" },
+  { keys: ["P"], label: "Protesto! do acusado 2" },
+  { keys: ["Clique"], label: "Ampliar a foto" },
+  { keys: ["↑"], label: "Abrir / fechar os comandos" },
+];
+
+function CommandDrawer({ open }) {
+  return (
+    <aside className={`drawer ${open ? "drawer--open" : ""}`} aria-hidden={!open}>
+      <div className="drawer__handle" />
+      <h2 className="drawer__title">Comandos</h2>
+      <ul className="drawer__list">
+        {COMMANDS.map((c) => (
+          <li key={c.label} className="drawer__item">
+            <span className="drawer__keys">
+              {c.keys.map((k) => (
+                <kbd key={k} className="drawer__key">
+                  {k}
+                </kbd>
+              ))}
+            </span>
+            <span className="drawer__label">{c.label}</span>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  );
+}
+
 // fate: "condemned" (o lado executado), "spared" (o outro) ou null
 function Evidence({ side, photo, spinning, fate, onZoom }) {
   return (
@@ -146,6 +180,7 @@ export default function App() {
   const [shake, setShake] = useState(false);
   const [zoom, setZoom] = useState(null);
   const [verdict, setVerdict] = useState(null); // "left" | "right"
+  const [drawer, setDrawer] = useState(false);
 
   const [dialogue, dialogueDone] = useTypewriter(message);
   const canSpin = PHOTOS.length >= 2 && phase !== "spinning";
@@ -193,6 +228,7 @@ export default function App() {
     sfx.gavel();
     setShout(null);
     setVerdict(null);
+    setZoom(null);
     setPhase("spinning");
     setRound((r) => r + 1);
     say("Juiz", MSG.spinning);
@@ -233,10 +269,19 @@ export default function App() {
   // Atalhos: Espaço sorteia, Q e P dão protesto, setas ← e → condenam um lado.
   useEffect(() => {
     const onKey = (e) => {
+      if (e.code === "Space" || e.key.startsWith("Arrow")) e.preventDefault();
       if (e.repeat) return;
       if (e.code === "Space") {
         e.preventDefault();
+        // tira o foco de botões para o Espaço não "clicar" neles também
+        if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
         spin();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setDrawer((d) => !d);
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setDrawer(false);
       } else if (e.key.toLowerCase() === "q") protest("left");
       else if (e.key.toLowerCase() === "p") protest("right");
       else if (e.key === "ArrowLeft") {
@@ -283,6 +328,8 @@ export default function App() {
             <ShoutBubble side={shout.side} />
           </div>
         )}
+
+        <CommandDrawer open={drawer} />
 
         {zoom && (
           <button className="lightbox" onClick={() => setZoom(null)} aria-label="Fechar foto ampliada">
