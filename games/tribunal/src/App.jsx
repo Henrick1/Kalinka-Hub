@@ -2,13 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { PHOTOS, createBag, preparePhotos, randomPhoto } from "./photos.js";
 import * as sfx from "./sound.js";
 import Courtroom from "./Courtroom.jsx";
+import ObjectionBurst from "../../../src/art/Objection.jsx";
 
 const STAGE_W = 1280;
 const STAGE_H = 720;
 const DIALOGUE_HOLD_MS = 3500; // quanto tempo a fala fica na tela depois de terminar
 
-// Palavra do grito de protesto (o "Objection!" do jogo). Teclas Q e P.
-const SHOUT_WORD = "PROTESTO!";
 
 const SIDES = {
   left: { key: "left", proof: "Acusado 1", className: "side--left" },
@@ -97,37 +96,13 @@ function GavelIcon({ size = 54 }) {
   );
 }
 
-// Balão serrilhado do PROTESTO!, com o rabicho apontando para quem protestou.
-function ShoutBubble({ side }) {
-  const tail = side === "left" ? "95,330 40,420 170,318" : "665,330 720,420 590,318";
-  return (
-    <svg className="shout__svg" viewBox="0 0 760 430" aria-hidden="true">
-      <defs>
-        <linearGradient id="shout-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff3b0" />
-          <stop offset=".45" stopColor="#ff9a3c" />
-          <stop offset="1" stopColor="#e0263f" />
-        </linearGradient>
-      </defs>
-      <polygon
-        className="shout__bubble"
-        points="60,70 150,38 170,8 250,40 330,4 380,36 470,6 520,42 610,20 640,60 730,58 700,130 750,180 700,232 742,300 650,300 620,340 520,318 440,352 380,320 290,350 230,318 140,340 110,300 20,300 56,236 8,180 60,128 22,70"
-      />
-      <polygon className="shout__bubble" points={tail} />
-      <text x="380" y="222" textAnchor="middle" textLength="610" lengthAdjust="spacingAndGlyphs" className="shout__word" transform="skewX(-8) translate(32 0)">
-        {SHOUT_WORD}
-      </text>
-    </svg>
-  );
-}
-
 // Comandos do jogo (aparecem só na gaveta aberta com a seta ↑).
 const COMMANDS = [
   { keys: ["Espaço"], label: "Nova rodada" },
   { keys: ["←"], label: "Condenar o acusado 1" },
   { keys: ["→"], label: "Condenar o acusado 2" },
-  { keys: ["Q"], label: "Protesto! do acusado 1" },
-  { keys: ["P"], label: "Protesto! do acusado 2" },
+  { keys: ["Q"], label: "Objection! do acusado 1" },
+  { keys: ["P"], label: "Objection! do acusado 2" },
   { keys: ["Clique"], label: "Ampliar a foto" },
   { keys: ["↑"], label: "Abrir / fechar os comandos" },
 ];
@@ -358,7 +333,7 @@ export default function App() {
         {shout && (
           <div className={`shout shout--${shout.side}`} key={shout.id}>
             <div className="shout__flash" />
-            <ShoutBubble side={shout.side} />
+            <ObjectionBurst className="shout__svg" tail={shout.side} />
           </div>
         )}
 

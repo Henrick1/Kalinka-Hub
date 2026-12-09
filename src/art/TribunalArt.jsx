@@ -1,7 +1,8 @@
 import { useId } from "react";
+import ObjectionBurst from "./Objection.jsx";
 
 // Capa do Tribunal Kalinka no slot e na tela do jogo: fundo azul com linhas de ação,
-// o personagem da capa (imagem), o balão PROTESTO! e o título.
+// o personagem da capa (imagem), o balão Objection! e o título.
 
 // Imagem do personagem da capa: a primeira imagem da pasta tribunal-capa/.
 const COVER_IMAGES = import.meta.glob("./tribunal-capa/*.{png,webp,jpg,jpeg}", {
@@ -21,28 +22,6 @@ function CoverFigure({ className }) {
       </svg>
       <span>Imagem da capa</span>
     </div>
-  );
-}
-
-function ShoutBubble({ className }) {
-  return (
-    <svg className={className} viewBox="0 0 400 200" aria-hidden="true">
-      <defs>
-        <linearGradient id="tb-shout" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff3b0" />
-          <stop offset=".45" stopColor="#ff9a3c" />
-          <stop offset="1" stopColor="#e0263f" />
-        </linearGradient>
-      </defs>
-      <polygon
-        points="30,40 80,22 92,4 136,24 178,2 204,22 252,4 278,26 326,12 342,36 392,36 374,78 398,104 372,130 392,170 340,168 322,192 270,178 226,198 196,178 146,196 116,176 66,190 52,166 6,166 26,132 2,104 28,76 10,40"
-        fill="#fff" stroke="#1a0a10" strokeWidth="6" strokeLinejoin="round"
-      />
-      <text x="200" y="124" textAnchor="middle" textLength="320" lengthAdjust="spacingAndGlyphs"
-        className="tb-shout__word" transform="skewX(-8) translate(16 0)">
-        PROTESTO!
-      </text>
-    </svg>
   );
 }
 
@@ -132,7 +111,7 @@ export function TribunalBanner({ game }) {
       <div className="tb-cover__glow" />
       <div className="tb-cover__floor" />
       <CoverFigure className="tb-banner__figure" />
-      <ShoutBubble className="tb-banner__shout" />
+      <ObjectionBurst className="tb-banner__shout" />
       <div className="tb-banner__lockup">
         <Title className="tb-title tb-banner__title" />
         <div className="tb-banner__edition">{game.edition}</div>

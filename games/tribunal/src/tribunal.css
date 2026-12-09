@@ -121,18 +121,13 @@ button:disabled { cursor: default; }
 .textbox--hidden { opacity: 0; transform: translateY(24px); pointer-events: none; }
 @keyframes blink { 50% { opacity: 0; } }
 
-/* ---------- PROTESTO! ---------- */
+/* ---------- Objection! ---------- */
 .shout { position: absolute; inset: 0; z-index: 5 !important; pointer-events: none; display: flex; align-items: center; justify-content: center; }
 .shout__flash { position: absolute; inset: 0; background: #fff; animation: flash .35s ease-out forwards; }
 @keyframes flash { from { opacity: .95; } to { opacity: 0; } }
-.shout__svg { width: 900px; height: 509px; margin-top: -40px; overflow: visible; animation: shout-in .3s cubic-bezier(.2, 1.5, .4, 1) both, shout-out .25s ease-in 1.15s forwards; }
+.shout__svg { width: 900px; height: auto; margin-top: -40px; overflow: visible; animation: shout-in .3s cubic-bezier(.2, 1.5, .4, 1) both, shout-out .25s ease-in 1.15s forwards; }
 .shout--left .shout__svg { margin-left: -120px; }
 .shout--right .shout__svg { margin-right: -120px; }
-.shout__bubble { fill: #fff; stroke: var(--ink); stroke-width: 8; stroke-linejoin: round; }
-.shout__word {
-  font-family: "Archivo Black", Impact, sans-serif; font-size: 128px; letter-spacing: 2px;
-  fill: url(#shout-fill); stroke: var(--ink); stroke-width: 12; stroke-linejoin: round; paint-order: stroke fill;
-}
 @keyframes shout-in { 0% { transform: scale(1.6) rotate(-6deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
 @keyframes shout-out { to { transform: scale(.94); opacity: 0; } }
 
