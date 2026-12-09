@@ -46,6 +46,17 @@ function ShoutBubble({ className }) {
   );
 }
 
+// Estrela de 4 pontas em X: pontas compridas nas diagonais, cintura fina entre elas.
+function starPoints(long, short) {
+  const pts = [];
+  for (let i = 0; i < 8; i++) {
+    const r = i % 2 === 0 ? long : short;
+    const a = ((45 + i * 45) * Math.PI) / 180;
+    pts.push(`${(Math.cos(a) * r).toFixed(1)},${(Math.sin(a) * r).toFixed(1)}`);
+  }
+  return pts.join(" ");
+}
+
 // Logo: letras serifadas grossas em degradê azul, contorno branco e preto,
 // com um brilho em estrela atrás do "T".
 function Title({ className }) {
@@ -63,21 +74,26 @@ function Title({ className }) {
             <stop offset=".5" stopColor="#0e62c2" />
             <stop offset="1" stopColor="#06215f" />
           </linearGradient>
-          <radialGradient id={`${id}-core`}>
-            <stop offset="0" stopColor="#fffbd0" />
-            <stop offset=".45" stopColor="#ffe600" />
-            <stop offset="1" stopColor="#ff9d00" />
+          <radialGradient id={`${id}-spark`} gradientUnits="userSpaceOnUse" r="98">
+            <stop offset="0" stopColor="#fff36b" />
+            <stop offset=".35" stopColor="#ffc21a" />
+            <stop offset="1" stopColor="#f08a12" />
+          </radialGradient>
+          <radialGradient id={`${id}-glow`}>
+            <stop offset="0" stopColor="#ffffff" />
+            <stop offset=".5" stopColor="#fff200" />
+            <stop offset="1" stopColor="#fff200" stopOpacity="0" />
           </radialGradient>
         </defs>
 
-        {/* brilho em estrela */}
-        <g transform="translate(96 84) scale(1.15)">
-          <path d="M-92 -78 L-10 -12 L76 -90 L12 4 L78 70 L-6 12 L-100 96 L-14 -4 Z" fill="#0a0a0a" />
-          <circle r="62" fill="#0a0a0a" />
-          <path d="M-46 44 A58 58 0 1 1 46 40" fill="none" stroke="#f39a1d" strokeWidth="6" strokeLinecap="round" />
-          <path d="M-58 -50 L-6 -6 L48 -54 L6 4 L54 50 L-4 8 L-64 64 L-8 -2 Z" fill="#f7a823" />
-          <path d="M0 -30 L7 -7 L30 0 L7 7 L0 30 L-7 7 L-30 0 L-7 -7 Z" fill={`url(#${id}-core)`} />
-          <circle r="11" fill="#fff36b" />
+        {/* brilho em estrela: X preto comprido, disco preto, anel laranja e estrela amarela */}
+        <g transform="translate(92 58)">
+          <polygon points={starPoints(150, 13)} fill="#0a0a0a" />
+          <circle r="80" fill="#0a0a0a" />
+          <circle r="66" fill="none" stroke="#f39a1d" strokeWidth="5" strokeDasharray="300 115" transform="rotate(150)" />
+          <polygon points={starPoints(98, 10)} fill={`url(#${id}-spark)`} />
+          <circle r="22" fill={`url(#${id}-glow)`} />
+          <circle r="11" fill="#fff8a8" />
         </g>
 
         {words.map((w) => (
