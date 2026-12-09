@@ -48,10 +48,6 @@ button:disabled { cursor: default; }
 .bg-cherry--tr { right: -60px; top: -50px; width: 260px; height: 260px; opacity: .07; transform: rotate(18deg); }
 .bg-cherry--bl { left: -70px; top: 330px; width: 220px; height: 220px; opacity: .06; transform: rotate(-20deg); }
 
-.home__header {
-  position: absolute; left: 80px; right: 80px; top: 16px; height: 44px;
-  display: flex; align-items: center; justify-content: flex-end;
-}
 .logo-pill {
   display: flex; align-items: center; gap: 10px;
   padding: 6px 18px 6px 8px; border-radius: 99px;
@@ -69,10 +65,6 @@ button:disabled { cursor: default; }
 .logo-pill--bar img { width: 58px; height: 58px; }
 .logo-pill--bar .logo-pill__kalinka { font-size: 44px; letter-spacing: 1px; }
 .logo-pill--bar .logo-pill__hub { font-size: 44px; }
-.count-pill {
-  padding: 6px 16px; border-radius: 99px;
-  background: var(--cherry); color: #fff; font-size: 16px; font-weight: 800;
-}
 
 .grid {
   position: absolute; left: 80px; top: 76px; width: 1120px;
@@ -357,7 +349,6 @@ button:disabled { cursor: default; }
 @keyframes rise-small { from { translate: 0 24px; opacity: 0; } }
 
 /* menu: cabeçalho desce, cards entram um a um, barra de baixo sobe */
-.home__header { animation: drop-in .45s var(--zoom) both; }
 .tile { animation: pop-in .42s var(--pop) backwards; animation-delay: calc(var(--i, 0) * 35ms + 90ms); }
 .page-arrow { animation: fade-in .4s .4s backwards; }
 .bar, .logo-pill--bar { animation: rise-in .5s .15s var(--zoom) backwards; }

@@ -23,18 +23,11 @@ export default function Home({ page, setPage, onOpenGame, onOpenModal, inactive 
     }
   };
 
-  const plural = GAMES.length === 1 ? "jogo" : "jogos";
 
   return (
     <div className="home stripes" inert={inactive ? "" : undefined}>
       <img src={CHERRY} alt="" className="bg-cherry bg-cherry--tr" />
       <img src={CHERRY} alt="" className="bg-cherry bg-cherry--bl" />
-
-      <header className="home__header">
-        <div className="count-pill">
-          {GAMES.length} {plural} do grupo
-        </div>
-      </header>
 
       <div className="grid" key={page} onKeyDown={onGridKeyDown}>
         {slots.map((game, i) =>
