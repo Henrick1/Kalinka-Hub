@@ -15,11 +15,44 @@ const SIDES = {
   right: { key: "right", proof: "Acusado 2", className: "side--right" },
 };
 
+// Falas do juiz: cada rodada sorteia uma frase diferente (sem repetir a anterior).
+// a = acusado da esquerda, b = acusado da direita.
+const LINES = {
+  spinning: [
+    "Ordem no tribunal! Alguém aqui vai sair condenado e eu já tô torcendo.",
+    "Silêncio! Estou sorteando os réus com toda a imparcialidade de um juiz que não dormiu.",
+    "Tragam os acusados! E alguém traz um café pra mim também.",
+    "Rodando a roleta da justiça... que Deus tenha piedade, porque eu não vou ter.",
+    "Sorteando os réus. Quem tiver culpa no cartório, pode ir confessando.",
+    "Atenção! A justiça é cega, mas o sorteio tá de olho em vocês.",
+    "Embaralhando os suspeitos... ninguém sai até eu terminar meu lanche.",
+  ],
+  debate: [
+    (a, b) => `${a} contra ${b}! Esquerda defende ${a}, direita defende ${b}. Sem chorar depois.`,
+    (a, b) => `Hoje no banco dos réus: ${a} e ${b}. Esquerda fica com ${a}, direita com ${b}. Que vença o menos pior.`,
+    (a, b) => `${a} na esquerda, ${b} na direita. Eu sinceramente não confio em nenhum dos dois.`,
+    (a, b) => `Esquerda defende ${a}, direita defende ${b}. Advogado bom é advogado que grita, então gritem!`,
+    (a, b) => `O tribunal chama ${a} e ${b}! Esquerda com ${a}, direita com ${b}. Mintam com convicção.`,
+    (a, b) => `${a} versus ${b}. Esquerda defende ${a}, direita defende ${b}. Eu já decidi, mas finjam que não.`,
+    (a, b) => `Que caso! Esquerda defende ${a}, direita defende ${b}. Quem perder lava a louça do tribunal.`,
+    (a, b) => `${a} e ${b} se apresentam ao tribunal. Esquerda com ${a}, direita com ${b}. Provas? Pra quê provas?`,
+  ],
+  empty: "Cadê os réus?! Coloque pelo menos 2 fotos em games/tribunal/fotos/ ou eu condeno o tribunal inteiro.",
+};
+
+const lastLine = {};
+function pickLine(kind) {
+  const list = LINES[kind];
+  let i = Math.floor(Math.random() * list.length);
+  if (list.length > 1 && i === lastLine[kind]) i = (i + 1) % list.length;
+  lastLine[kind] = i;
+  return list[i];
+}
+
 const MSG = {
-  spinning: "Ordem no tribunal! Os acusados estão sendo sorteados...",
-  debate: (a, b) =>
-    `Os acusados foram trazidos ao tribunal! A bancada da esquerda defende ${a} e a da direita defende ${b}.`,
-  empty: "Não há acusados suficientes. Coloque pelo menos 2 fotos na pasta games/tribunal/fotos/.",
+  spinning: () => pickLine("spinning"),
+  debate: (a, b) => pickLine("debate")(a, b),
+  empty: LINES.empty,
 };
 
 function useStageScale() {
@@ -231,7 +264,7 @@ export default function App() {
     setZoom(null);
     setPhase("spinning");
     setRound((r) => r + 1);
-    say("Juiz", MSG.spinning);
+    say("Juiz", MSG.spinning());
     setSpinning({ left: true, right: true });
 
     const a = bag.current.draw();
