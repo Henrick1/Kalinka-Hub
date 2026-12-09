@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 // Capa do Tribunal Kalinka no slot e na tela do jogo: fundo azul com linhas de ação,
 // o personagem da capa (imagem), o balão PROTESTO! e o título.
 
@@ -44,11 +46,54 @@ function ShoutBubble({ className }) {
   );
 }
 
+// Logo: letras serifadas grossas em degradê azul, contorno branco e preto,
+// com um brilho em estrela atrás do "T".
 function Title({ className }) {
+  const id = useId().replace(/:/g, "");
+  const words = [
+    { text: "Tribunal", x: 64, y: 176, size: 96, length: 420 },
+    { text: "Kalinka", x: 150, y: 298, size: 124, length: 452 },
+  ];
   return (
     <div className={className}>
-      <span className="tb-title__top">Tribunal</span>
-      <span className="tb-title__main">Kalinka</span>
+      <svg className="tb-logo" viewBox="0 0 620 326" aria-label="Tribunal Kalinka" role="img">
+        <defs>
+          <linearGradient id={`${id}-blue`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#36a6f0" />
+            <stop offset=".5" stopColor="#0e62c2" />
+            <stop offset="1" stopColor="#06215f" />
+          </linearGradient>
+          <radialGradient id={`${id}-core`}>
+            <stop offset="0" stopColor="#fffbd0" />
+            <stop offset=".45" stopColor="#ffe600" />
+            <stop offset="1" stopColor="#ff9d00" />
+          </radialGradient>
+        </defs>
+
+        {/* brilho em estrela */}
+        <g transform="translate(96 84) scale(1.15)">
+          <path d="M-92 -78 L-10 -12 L76 -90 L12 4 L78 70 L-6 12 L-100 96 L-14 -4 Z" fill="#0a0a0a" />
+          <circle r="62" fill="#0a0a0a" />
+          <path d="M-46 44 A58 58 0 1 1 46 40" fill="none" stroke="#f39a1d" strokeWidth="6" strokeLinecap="round" />
+          <path d="M-58 -50 L-6 -6 L48 -54 L6 4 L54 50 L-4 8 L-64 64 L-8 -2 Z" fill="#f7a823" />
+          <path d="M0 -30 L7 -7 L30 0 L7 7 L0 30 L-7 7 L-30 0 L-7 -7 Z" fill={`url(#${id}-core)`} />
+          <circle r="11" fill="#fff36b" />
+        </g>
+
+        {words.map((w) => (
+          <g key={w.text} className="tb-logo__word" fontSize={w.size}>
+            <text x={w.x} y={w.y} textLength={w.length} lengthAdjust="spacingAndGlyphs" className="tb-logo__outer">
+              {w.text}
+            </text>
+            <text x={w.x} y={w.y} textLength={w.length} lengthAdjust="spacingAndGlyphs" className="tb-logo__inner">
+              {w.text}
+            </text>
+            <text x={w.x} y={w.y} textLength={w.length} lengthAdjust="spacingAndGlyphs" fill={`url(#${id}-blue)`}>
+              {w.text}
+            </text>
+          </g>
+        ))}
+      </svg>
     </div>
   );
 }
