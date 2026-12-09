@@ -1,5 +1,13 @@
 // Balão "Objection!": estouro branco cheio de pontas, contorno fino,
 // e a palavra em vermelho com profundidade 3D. Usado na capa e no grito do jogo.
+// Se houver uma imagem na pasta objection-img/, ela é usada no lugar do desenho.
+const IMAGES = import.meta.glob("./objection-img/*.{png,webp,jpg,jpeg,gif}", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const IMAGE = Object.values(IMAGES)[0];
+
 const W = 400;
 const H = 280;
 const CX = 200;
@@ -31,6 +39,7 @@ const WORD = "Objection!";
 const DEPTH = 8;
 
 export default function ObjectionBurst({ className, tail }) {
+  if (IMAGE) return <img className={className} src={IMAGE} alt={WORD} draggable="false" />;
   return (
     <svg className={className} viewBox={`0 0 ${W} ${H}`} aria-label={WORD} role="img" overflow="visible">
       {tail && <polygon points={TAILS[tail]} fill="#fff" stroke="#111" strokeWidth="2.5" strokeLinejoin="round" />}
