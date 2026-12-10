@@ -30,7 +30,9 @@ def emblem(star_on=True, mono=None, only_star=False):
         s.append(f'<circle cx="{cx}" cy="{cy}" r="196" fill="none" stroke="#0a0a0a" stroke-width="26"/>')
         s.append(f'<circle cx="{cx}" cy="{cy}" r="196" fill="none" stroke="url(#ring)" stroke-width="10"/>')
         s.append(f'<polygon points="{star(xx,xy,242,26,LONGER)}" fill="url(#spark)"/>')
-        s.append(f'<circle cx="{xx}" cy="{xy}" r="83" fill="url(#glow)"/>')
+        # o brilho fica só sobre o laranja das pontas (sem manchar o contorno preto)
+        s.append(f'<clipPath id="xfill"><polygon points="{star(xx,xy,242,26,LONGER)}"/></clipPath>')
+        s.append(f'<circle cx="{xx}" cy="{xy}" r="83" fill="url(#glow)" clip-path="url(#xfill)"/>')
         s.append(f'<circle cx="{xx}" cy="{xy}" r="57.5" fill="#fffde8"/>')
     if only_star:
         return "".join(s)
