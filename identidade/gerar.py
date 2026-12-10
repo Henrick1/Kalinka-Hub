@@ -19,15 +19,14 @@ STEMS = '<path d="M196 248 C 220 180, 262 140, 300 138 M326 276 C 320 210, 306 1
 def emblem(star_on=True, mono=None):
     s=[]
     if star_on:
-        cx,cy=168,190
-        fill = mono or "#0a0a0a"
-        s.append(f'<polygon points="{star(cx,cy,170,16)}" fill="{fill}"/>')
-        s.append(f'<circle cx="{cx}" cy="{cy}" r="96" fill="{fill}"/>')
-        if not mono:
-            s.append(f'<circle cx="{cx}" cy="{cy}" r="80" fill="none" stroke="#f39a1d" stroke-width="6" stroke-dasharray="360 143" transform="rotate(150 {cx} {cy})"/>')
-            s.append(f'<polygon points="{star(cx,cy,118,12)}" fill="url(#spark)"/>')
-            s.append(f'<circle cx="{cx}" cy="{cy}" r="28" fill="url(#glow)"/>')
-            s.append(f'<circle cx="{cx}" cy="{cy}" r="13" fill="#fff8a8"/>')
+        cx,cy=250,212
+        # X com contorno preto, anel preto com filete laranja e centro brilhante
+        s.append(f'<polygon points="{star(cx,cy,262,40)}" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="10" stroke-linejoin="round"/>')
+        s.append(f'<circle cx="{cx}" cy="{cy}" r="196" fill="none" stroke="#0a0a0a" stroke-width="26"/>')
+        s.append(f'<circle cx="{cx}" cy="{cy}" r="196" fill="none" stroke="url(#ring)" stroke-width="10"/>')
+        s.append(f'<polygon points="{star(cx,cy,242,26)}" fill="url(#spark)"/>')
+        s.append(f'<circle cx="{cx}" cy="{cy}" r="44" fill="url(#glow)"/>')
+        s.append(f'<circle cx="{cx}" cy="{cy}" r="22" fill="#fffde8"/>')
     shapes = CL+CR+LEAF
     if mono:
         # vão entre as duas cerejas recortado com máscara (funciona com fundo transparente)
@@ -47,7 +46,7 @@ def emblem(star_on=True, mono=None):
     s.append(f'<g fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round">{LEAF}</g>')
     s.append(f'<g stroke="url(#stem)" stroke-width="14">{STEMS}</g>')
     s.append('<g fill="url(#leaf)">'+LEAF+'</g>')
-    s.append('<path d="M310 138 C 360 112, 410 92, 455 78" fill="none" stroke="#7cc7ff" stroke-width="6" stroke-linecap="round" opacity=".8"/>')
+    s.append('<path d="M310 138 C 360 112, 410 92, 455 78" fill="none" stroke="#c9f5a8" stroke-width="6" stroke-linecap="round" opacity=".8"/>')
     # cereja da esquerda, depois a da direita por cima com contorno próprio
     layered(CL, "url(#red)")
     s.append('<ellipse cx="150" cy="300" rx="30" ry="20" transform="rotate(-35 150 300)" fill="#fff" opacity=".9"/>')
@@ -59,10 +58,11 @@ def emblem(star_on=True, mono=None):
 
 DEFS='''<defs>
 <radialGradient id="red" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8a98"/><stop offset=".35" stop-color="#ec1c3a"/><stop offset="1" stop-color="#7e0a1c"/></radialGradient>
-<linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36a6f0"/><stop offset=".5" stop-color="#0e62c2"/><stop offset="1" stop-color="#06215f"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe36a"/><stop offset=".5" stop-color="#34a547"/><stop offset="1" stop-color="#155c2a"/></linearGradient>
 <linearGradient id="stem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7a6"/><stop offset="1" stop-color="#c99a3a"/></linearGradient>
-<radialGradient id="spark" gradientUnits="userSpaceOnUse" cx="168" cy="190" r="118"><stop offset="0" stop-color="#fff36b"/><stop offset=".35" stop-color="#ffc21a"/><stop offset="1" stop-color="#f08a12"/></radialGradient>
-<radialGradient id="glow"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff200"/><stop offset="1" stop-color="#fff200" stop-opacity="0"/></radialGradient>
+<radialGradient id="spark" gradientUnits="userSpaceOnUse" cx="250" cy="212" r="242"><stop offset="0" stop-color="#fff9a0"/><stop offset=".3" stop-color="#ffd21f"/><stop offset=".7" stop-color="#f58a0c"/><stop offset="1" stop-color="#c94f06"/></radialGradient>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#d9590a"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff6a0"/><stop offset="1" stop-color="#ffe14d" stop-opacity="0"/></radialGradient>
 </defs>'''
 
 def svg(body, bg=None):
