@@ -1,0 +1,79 @@
+import math, sys
+# Uso: python3 gerar.py identidade   (gera os SVGs na pasta indicada)
+out = sys.argv[1]
+
+def star(cx, cy, long, short):
+    pts=[]
+    for i in range(8):
+        r = long if i%2==0 else short
+        a = math.radians(45+i*45)
+        pts.append(f"{cx+math.cos(a)*r:.1f},{cy+math.sin(a)*r:.1f}")
+    return " ".join(pts)
+
+# formas da cereja (viewBox 512)
+CL = '<circle cx="186" cy="344" r="104"/>'
+CR = '<circle cx="334" cy="366" r="98"/>'
+LEAF = '<path d="M300 140 C 330 70, 420 50, 470 72 C 450 130, 380 176, 300 140 Z"/>'
+STEMS = '<path d="M196 248 C 220 180, 262 140, 300 138 M326 276 C 320 210, 306 170, 300 138" fill="none" stroke-linecap="round"/>'
+
+def emblem(star_on=True, mono=None):
+    s=[]
+    if star_on:
+        cx,cy=168,190
+        fill = mono or "#0a0a0a"
+        s.append(f'<polygon points="{star(cx,cy,170,16)}" fill="{fill}"/>')
+        s.append(f'<circle cx="{cx}" cy="{cy}" r="96" fill="{fill}"/>')
+        if not mono:
+            s.append(f'<circle cx="{cx}" cy="{cy}" r="80" fill="none" stroke="#f39a1d" stroke-width="6" stroke-dasharray="360 143" transform="rotate(150 {cx} {cy})"/>')
+            s.append(f'<polygon points="{star(cx,cy,118,12)}" fill="url(#spark)"/>')
+            s.append(f'<circle cx="{cx}" cy="{cy}" r="28" fill="url(#glow)"/>')
+            s.append(f'<circle cx="{cx}" cy="{cy}" r="13" fill="#fff8a8"/>')
+    shapes = CL+CR+LEAF
+    if mono:
+        # vão entre as duas cerejas recortado com máscara (funciona com fundo transparente)
+        s.append('<mask id="gap" maskUnits="userSpaceOnUse" x="-20" y="-20" width="560" height="560"><rect x="-20" y="-20" width="560" height="560" fill="#fff"/><circle cx="334" cy="366" r="124" fill="#000"/><ellipse cx="150" cy="300" rx="30" ry="20" transform="rotate(-35 150 300)" fill="#000"/></mask>')
+        s.append(f'<g mask="url(#gap)"><g fill="{mono}" stroke="{mono}" stroke-width="30" stroke-linejoin="round">{CL}{LEAF}</g><g stroke="{mono}" stroke-width="44">{STEMS}</g></g>')
+        s.append('<mask id="hl" maskUnits="userSpaceOnUse" x="-20" y="-20" width="560" height="560"><rect x="-20" y="-20" width="560" height="560" fill="#fff"/><ellipse cx="300" cy="324" rx="28" ry="18" transform="rotate(-35 300 324)" fill="#000"/></mask>')
+        s.append(f'<g fill="{mono}" stroke="{mono}" stroke-width="30" mask="url(#hl)">{CR}</g>')
+        return "".join(s)
+    def layered(shape, fill, stroke_w=30):
+        s.append(f'<g fill="#0a0a0a" stroke="#0a0a0a" stroke-width="{stroke_w}" stroke-linejoin="round">{shape}</g>')
+        s.append(f'<g fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round">{shape}</g>')
+        s.append(f'<g fill="{fill}">{shape}</g>')
+    # cabinho e folha (atrás das cerejas)
+    s.append(f'<g stroke="#0a0a0a" stroke-width="44">{STEMS}</g>')
+    s.append(f'<g fill="#0a0a0a" stroke="#0a0a0a" stroke-width="30" stroke-linejoin="round">{LEAF}</g>')
+    s.append(f'<g stroke="#fff" stroke-width="28">{STEMS}</g>')
+    s.append(f'<g fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round">{LEAF}</g>')
+    s.append(f'<g stroke="url(#stem)" stroke-width="14">{STEMS}</g>')
+    s.append('<g fill="url(#leaf)">'+LEAF+'</g>')
+    s.append('<path d="M310 138 C 360 112, 410 92, 455 78" fill="none" stroke="#7cc7ff" stroke-width="6" stroke-linecap="round" opacity=".8"/>')
+    # cereja da esquerda, depois a da direita por cima com contorno próprio
+    layered(CL, "url(#red)")
+    s.append('<ellipse cx="150" cy="300" rx="30" ry="20" transform="rotate(-35 150 300)" fill="#fff" opacity=".9"/>')
+    s.append('<circle cx="128" cy="336" r="9" fill="#fff" opacity=".8"/>')
+    layered(CR, "url(#red)")
+    s.append('<ellipse cx="300" cy="324" rx="28" ry="18" transform="rotate(-35 300 324)" fill="#fff" opacity=".9"/>')
+    s.append('<circle cx="279" cy="358" r="8" fill="#fff" opacity=".8"/>')
+    return "".join(s)
+
+DEFS='''<defs>
+<radialGradient id="red" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8a98"/><stop offset=".35" stop-color="#ec1c3a"/><stop offset="1" stop-color="#7e0a1c"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36a6f0"/><stop offset=".5" stop-color="#0e62c2"/><stop offset="1" stop-color="#06215f"/></linearGradient>
+<linearGradient id="stem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7a6"/><stop offset="1" stop-color="#c99a3a"/></linearGradient>
+<radialGradient id="spark" gradientUnits="userSpaceOnUse" cx="168" cy="190" r="118"><stop offset="0" stop-color="#fff36b"/><stop offset=".35" stop-color="#ffc21a"/><stop offset="1" stop-color="#f08a12"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff200"/><stop offset="1" stop-color="#fff200" stop-opacity="0"/></radialGradient>
+</defs>'''
+
+def svg(body, bg=None):
+    b = f'<rect width="512" height="512" fill="{bg}"/>' if bg else ""
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 532 532" width="512" height="512">{DEFS}{b}{body}</svg>\n'
+
+files = {
+  "cereja-tribunal.svg": svg(emblem(True)),
+  "cereja-tribunal-sem-estrela.svg": svg(emblem(False)),
+  "cereja-tribunal-mono-preto.svg": svg(emblem(False, "#0a0a0a")),
+  "cereja-tribunal-mono-branco.svg": svg(emblem(False, "#ffffff")),
+}
+for n,c in files.items(): open(f"{out}/{n}","w").write(c)
+print("ok")
