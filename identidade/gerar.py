@@ -20,7 +20,7 @@ def emblem(star_on=True, mono=None, only_star=False):
     s=[]
     if star_on:
         cx,cy=250,212
-        xx,xy=cx-26,cy-26  # cruzamento do X um pouco para cima/esquerda; o anel fica em cx,cy
+        xx,xy=cx-50,cy-26  # cruzamento do X um pouco para cima/esquerda; o anel fica em cx,cy
         # X com contorno preto, anel preto com filete laranja e centro brilhante
         s.append(f'<polygon points="{star(xx,xy,262,40)}" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="10" stroke-linejoin="round"/>')
         s.append(f'<circle cx="{cx}" cy="{cy}" r="196" fill="none" stroke="#0a0a0a" stroke-width="26"/>')
@@ -63,7 +63,7 @@ DEFS='''<defs>
 <radialGradient id="red" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8a98"/><stop offset=".35" stop-color="#ec1c3a"/><stop offset="1" stop-color="#7e0a1c"/></radialGradient>
 <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe36a"/><stop offset=".5" stop-color="#34a547"/><stop offset="1" stop-color="#155c2a"/></linearGradient>
 <linearGradient id="stem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7a6"/><stop offset="1" stop-color="#c99a3a"/></linearGradient>
-<radialGradient id="spark" gradientUnits="userSpaceOnUse" cx="224" cy="186" r="242"><stop offset="0" stop-color="#fff9a0"/><stop offset=".3" stop-color="#ffd21f"/><stop offset=".7" stop-color="#f58a0c"/><stop offset="1" stop-color="#c94f06"/></radialGradient>
+<radialGradient id="spark" gradientUnits="userSpaceOnUse" cx="200" cy="186" r="242"><stop offset="0" stop-color="#fff9a0"/><stop offset=".3" stop-color="#ffd21f"/><stop offset=".7" stop-color="#f58a0c"/><stop offset="1" stop-color="#c94f06"/></radialGradient>
 <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#d9590a"/></linearGradient>
 <radialGradient id="glow"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff6a0"/><stop offset="1" stop-color="#ffe14d" stop-opacity="0"/></radialGradient>
 </defs>'''
