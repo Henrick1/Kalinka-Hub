@@ -30,8 +30,8 @@ def emblem(star_on=True, mono=None, only_star=False):
         s.append(f'<circle cx="{cx}" cy="{cy}" r="196" fill="none" stroke="#0a0a0a" stroke-width="26"/>')
         s.append(f'<circle cx="{cx}" cy="{cy}" r="196" fill="none" stroke="url(#ring)" stroke-width="10"/>')
         s.append(f'<polygon points="{star(xx,xy,242,26,LONGER)}" fill="url(#spark)"/>')
-        s.append(f'<circle cx="{xx}" cy="{xy}" r="44" fill="url(#glow)"/>')
-        s.append(f'<circle cx="{xx}" cy="{xy}" r="32" fill="#fffde8"/>')
+        s.append(f'<circle cx="{xx}" cy="{xy}" r="72" fill="url(#glow)"/>')
+        s.append(f'<circle cx="{xx}" cy="{xy}" r="50" fill="#fffde8"/>')
     if only_star:
         return "".join(s)
     shapes = CL+CR+LEAF
