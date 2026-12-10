@@ -36,7 +36,7 @@ def emblem(star_on=True, mono=None, only_star=False):
         # contorno preto da bola só onde ela sai da estrela (não por cima do laranja das pontas)
         s.append(f'<mask id="fora" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1000" height="1000"><rect x="-200" y="-200" width="1000" height="1000" fill="#fff"/><polygon points="{star(xx,xy,242,26,LONGER)}" fill="#000"/></mask>')
         s.append(f'<circle cx="{xx}" cy="{xy}" r="69" fill="#0a0a0a" mask="url(#fora)"/>')
-        s.append(f'<circle cx="{xx}" cy="{xy}" r="57.5" fill="#fffde8"/>')
+        s.append(f'<circle cx="{xx}" cy="{xy}" r="57.5" fill="url(#core)"/>')
     if only_star:
         return "".join(s)
     shapes = CL+CR+LEAF
@@ -74,6 +74,7 @@ DEFS='''<defs>
 <linearGradient id="stem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe7a6"/><stop offset="1" stop-color="#c99a3a"/></linearGradient>
 <radialGradient id="spark" gradientUnits="userSpaceOnUse" cx="212" cy="162" r="242"><stop offset="0" stop-color="#fff9a0"/><stop offset=".3" stop-color="#ffd21f"/><stop offset=".7" stop-color="#f58a0c"/><stop offset="1" stop-color="#c94f06"/></radialGradient>
 <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb02e"/><stop offset="1" stop-color="#d9590a"/></linearGradient>
+<radialGradient id="core"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#fffbd2"/><stop offset=".8" stop-color="#ffec7a"/><stop offset="1" stop-color="#ffe04a"/></radialGradient>
 <radialGradient id="glow"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff6a0"/><stop offset="1" stop-color="#ffe14d" stop-opacity="0"/></radialGradient>
 </defs>'''
 
