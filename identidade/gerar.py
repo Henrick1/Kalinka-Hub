@@ -2,10 +2,12 @@ import math, sys
 # Uso: python3 gerar.py identidade   (gera os SVGs na pasta indicada)
 out = sys.argv[1]
 
-def star(cx, cy, long, short):
+# Pontas: i=0 baixo-direita (3), i=2 baixo-esquerda (4), i=4 cima-esquerda (1), i=6 cima-direita (2)
+def star(cx, cy, long, short, extra=None):
+    extra = extra or {}
     pts=[]
     for i in range(8):
-        r = long if i%2==0 else short
+        r = long + extra.get(i, 0) if i%2==0 else short
         a = math.radians(45+i*45)
         pts.append(f"{cx+math.cos(a)*r:.1f},{cy+math.sin(a)*r:.1f}")
     return " ".join(pts)
@@ -16,16 +18,18 @@ CR = '<circle cx="334" cy="366" r="98"/>'
 LEAF = '<path d="M300 140 C 330 70, 420 50, 470 72 C 450 130, 380 176, 300 140 Z"/>'
 STEMS = '<path d="M196 248 C 220 180, 262 140, 300 138 M326 276 C 320 210, 306 170, 300 138" fill="none" stroke-linecap="round"/>'
 
+LONGER = {4: 60, 0: 60}  # alonga as pontas 1 (cima-esquerda) e 3 (baixo-direita)
+
 def emblem(star_on=True, mono=None, only_star=False):
     s=[]
     if star_on:
         cx,cy=250,212
         xx,xy=cx-38,cy-50  # cruzamento do X um pouco para cima/esquerda; o anel fica em cx,cy
         # X com contorno preto, anel preto com filete laranja e centro brilhante
-        s.append(f'<polygon points="{star(xx,xy,262,40)}" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="10" stroke-linejoin="round"/>')
+        s.append(f'<polygon points="{star(xx,xy,262,40,LONGER)}" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="10" stroke-linejoin="round"/>')
         s.append(f'<circle cx="{cx}" cy="{cy}" r="196" fill="none" stroke="#0a0a0a" stroke-width="26"/>')
         s.append(f'<circle cx="{cx}" cy="{cy}" r="196" fill="none" stroke="url(#ring)" stroke-width="10"/>')
-        s.append(f'<polygon points="{star(xx,xy,242,26)}" fill="url(#spark)"/>')
+        s.append(f'<polygon points="{star(xx,xy,242,26,LONGER)}" fill="url(#spark)"/>')
         s.append(f'<circle cx="{xx}" cy="{xy}" r="44" fill="url(#glow)"/>')
         s.append(f'<circle cx="{xx}" cy="{xy}" r="22" fill="#fffde8"/>')
     if only_star:
@@ -73,8 +77,8 @@ def svg(body, bg=None, vb="-10 -10 532 532"):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="512" height="512">{DEFS}{b}{body}</svg>\n'
 
 files = {
-  "cereja-tribunal.svg": svg(emblem(True), vb="-40 -40 592 592"),
-  "estrela.svg": svg(emblem(True, only_star=True), vb="-40 -40 532 532"),
+  "cereja-tribunal.svg": svg(emblem(True), vb="-70 -85 620 620"),
+  "estrela.svg": svg(emblem(True, only_star=True), vb="-45 -95 530 530"),
   "cereja-tribunal-sem-estrela.svg": svg(emblem(False)),
   "cereja-tribunal-mono-preto.svg": svg(emblem(False, "#0a0a0a")),
   "cereja-tribunal-mono-branco.svg": svg(emblem(False, "#ffffff")),
