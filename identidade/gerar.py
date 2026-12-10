@@ -87,7 +87,7 @@ def svg(body, bg=None, vb="-10 -10 532 532"):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="512" height="512">{DEFS}{b}{body}</svg>\n'
 
 files = {
-  "cereja-tribunal.svg": svg(emblem(True, star_tf="translate(150 150) scale(.55) translate(-250 -212)"), vb="-20 -20 552 552"),
+  "cereja-tribunal.svg": svg(emblem(True, star_tf="translate(150 185) scale(.55) translate(-250 -212)"), vb="-20 -20 552 552"),
   "estrela.svg": svg(emblem(True, only_star=True), vb="-45 -95 530 530"),
   "cereja-tribunal-sem-estrela.svg": svg(emblem(False)),
   "cereja-tribunal-mono-preto.svg": svg(emblem(False, "#0a0a0a")),
