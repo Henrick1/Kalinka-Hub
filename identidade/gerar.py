@@ -20,8 +20,10 @@ STEMS = '<path d="M196 248 C 220 180, 262 140, 300 138 M326 276 C 320 210, 306 1
 
 LONGER = {4: 60, 0: 60}  # alonga as pontas 1 (cima-esquerda) e 3 (baixo-direita)
 
-def emblem(star_on=True, mono=None, only_star=False):
+def emblem(star_on=True, mono=None, only_star=False, star_tf=None):
     s=[]
+    if star_on and star_tf:
+        s.append(f'<g transform="{star_tf}">')
     if star_on:
         cx,cy=250,212
         xx,xy=cx-38,cy-50  # cruzamento do X um pouco para cima/esquerda; o anel fica em cx,cy
@@ -37,6 +39,8 @@ def emblem(star_on=True, mono=None, only_star=False):
         s.append(f'<mask id="fora" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1000" height="1000"><rect x="-200" y="-200" width="1000" height="1000" fill="#fff"/><polygon points="{star(xx,xy,242,26,LONGER)}" fill="#000"/></mask>')
         s.append(f'<circle cx="{xx}" cy="{xy}" r="69" fill="#0a0a0a" mask="url(#fora)"/>')
         s.append(f'<circle cx="{xx}" cy="{xy}" r="57.5" fill="url(#core)"/>')
+    if star_on and star_tf:
+        s.append('</g>')
     if only_star:
         return "".join(s)
     shapes = CL+CR+LEAF
@@ -83,7 +87,7 @@ def svg(body, bg=None, vb="-10 -10 532 532"):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="512" height="512">{DEFS}{b}{body}</svg>\n'
 
 files = {
-  "cereja-tribunal.svg": svg(emblem(True), vb="-70 -85 620 620"),
+  "cereja-tribunal.svg": svg(emblem(True, star_tf="translate(150 150) scale(.55) translate(-250 -212)"), vb="-20 -20 552 552"),
   "estrela.svg": svg(emblem(True, only_star=True), vb="-45 -95 530 530"),
   "cereja-tribunal-sem-estrela.svg": svg(emblem(False)),
   "cereja-tribunal-mono-preto.svg": svg(emblem(False, "#0a0a0a")),
