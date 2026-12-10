@@ -33,6 +33,7 @@ def emblem(star_on=True, mono=None, only_star=False):
         # o brilho fica só sobre o laranja das pontas (sem manchar o contorno preto)
         s.append(f'<clipPath id="xfill"><polygon points="{star(xx,xy,242,26,LONGER)}"/></clipPath>')
         s.append(f'<circle cx="{xx}" cy="{xy}" r="83" fill="url(#glow)" clip-path="url(#xfill)"/>')
+        s.append(f'<circle cx="{xx}" cy="{xy}" r="69" fill="#0a0a0a"/>')  # contorno preto da bola
         s.append(f'<circle cx="{xx}" cy="{xy}" r="57.5" fill="#fffde8"/>')
     if only_star:
         return "".join(s)
