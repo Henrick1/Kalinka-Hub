@@ -16,7 +16,7 @@ CR = '<circle cx="334" cy="366" r="98"/>'
 LEAF = '<path d="M300 140 C 330 70, 420 50, 470 72 C 450 130, 380 176, 300 140 Z"/>'
 STEMS = '<path d="M196 248 C 220 180, 262 140, 300 138 M326 276 C 320 210, 306 170, 300 138" fill="none" stroke-linecap="round"/>'
 
-def emblem(star_on=True, mono=None):
+def emblem(star_on=True, mono=None, only_star=False):
     s=[]
     if star_on:
         cx,cy=250,212
@@ -27,6 +27,8 @@ def emblem(star_on=True, mono=None):
         s.append(f'<polygon points="{star(cx,cy,242,26)}" fill="url(#spark)"/>')
         s.append(f'<circle cx="{cx}" cy="{cy}" r="44" fill="url(#glow)"/>')
         s.append(f'<circle cx="{cx}" cy="{cy}" r="22" fill="#fffde8"/>')
+    if only_star:
+        return "".join(s)
     shapes = CL+CR+LEAF
     if mono:
         # vão entre as duas cerejas recortado com máscara (funciona com fundo transparente)
@@ -71,6 +73,7 @@ def svg(body, bg=None):
 
 files = {
   "cereja-tribunal.svg": svg(emblem(True)),
+  "estrela.svg": svg(emblem(True, only_star=True)),
   "cereja-tribunal-sem-estrela.svg": svg(emblem(False)),
   "cereja-tribunal-mono-preto.svg": svg(emblem(False, "#0a0a0a")),
   "cereja-tribunal-mono-branco.svg": svg(emblem(False, "#ffffff")),
