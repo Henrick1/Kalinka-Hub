@@ -3,6 +3,7 @@ import { PHOTOS, createBag, preparePhotos, randomPhoto } from "./photos.js";
 import * as sfx from "./sound.js";
 import Courtroom from "./Courtroom.jsx";
 import ObjectionBurst from "../../../src/art/Objection.jsx";
+import LOGO from "../../../src/art/court-kalinka-logo.webp";
 
 const STAGE_W = 1280;
 const STAGE_H = 720;
@@ -130,6 +131,21 @@ function CommandDrawer({ open }) {
   );
 }
 
+// Tela inicial: fundo azul da capa com raios girando, linhas de ação e o logo do jogo.
+function TitleScreen({ leaving, onStart }) {
+  return (
+    <button className={`title ${leaving ? "title--leaving" : ""}`} onClick={onStart} aria-label="Começar">
+      <span className="title__rays" />
+      <span className="title__lines" />
+      <span className="title__glow" />
+      <span className="title__drape" />
+      <span className="title__floor" />
+      <img className="title__logo" src={LOGO} alt="Court Kalinka" draggable="false" />
+      <span className="title__press">Pressione Espaço</span>
+    </button>
+  );
+}
+
 // fate: "condemned" (o lado executado), "spared" (o outro) ou null
 function Evidence({ side, photo, spinning, fate, onZoom }) {
   return (
@@ -189,6 +205,7 @@ export default function App() {
   const [zoom, setZoom] = useState(null);
   const [verdict, setVerdict] = useState(null); // "left" | "right"
   const [drawer, setDrawer] = useState(false);
+  const [screen, setScreen] = useState("title"); // title | leaving | game
 
   const [dialogue, dialogueDone] = useTypewriter(message);
   const canSpin = PHOTOS.length >= 2 && phase !== "spinning";
@@ -274,11 +291,26 @@ export default function App() {
     later(() => sfx.trapdoor(), 1100);
   };
 
+  // Sai da tela inicial e já começa a primeira rodada.
+  const start = () => {
+    if (screen !== "title") return;
+    sfx.verdict();
+    setScreen("leaving");
+    later(() => {
+      setScreen("game");
+      if (PHOTOS.length >= 2) spin();
+    }, 650);
+  };
+
   // Atalhos: Espaço sorteia, Q e P dão protesto, setas ← e → condenam um lado.
   useEffect(() => {
     const onKey = (e) => {
       if (e.code === "Space" || e.key.startsWith("Arrow")) e.preventDefault();
       if (e.repeat) return;
+      if (screen !== "game") {
+        if (e.code === "Space" || e.key === "Enter") start();
+        return;
+      }
       if (e.code === "Space") {
         e.preventDefault();
         // tira o foco de botões para o Espaço não "clicar" neles também
@@ -338,6 +370,8 @@ export default function App() {
         )}
 
         <CommandDrawer open={drawer} />
+
+        {screen !== "game" && <TitleScreen leaving={screen === "leaving"} onStart={start} />}
 
         {zoom && (
           <button className="lightbox" onClick={() => setZoom(null)} aria-label="Fechar foto ampliada">

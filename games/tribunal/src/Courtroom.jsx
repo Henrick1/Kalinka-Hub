@@ -1,4 +1,4 @@
-// Fundo da sala do tribunal (desenho próprio): sanefa vermelha, painéis de madeira,
+// Fundo da sala do tribunal (desenho próprio), no azul da capa: sanefa vermelha, parede azul com linhas de ação,
 // janela em arco com luz entre duas colunas,
 // a bancada do juiz embaixo do martelo e o piso.
 export default function Courtroom() {
@@ -6,28 +6,29 @@ export default function Courtroom() {
     <svg className="court" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f1dbb3" />
-          <stop offset="1" stopColor="#d3ad78" />
+          <stop offset="0" stopColor="#081443" />
+          <stop offset=".55" stopColor="#17378f" />
+          <stop offset="1" stopColor="#0d2266" />
         </linearGradient>
         <linearGradient id="upper" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ecd2a6" />
-          <stop offset="1" stopColor="#dcb986" />
+          <stop offset="0" stopColor="#2552bd" stopOpacity=".55" />
+          <stop offset="1" stopColor="#163a9c" stopOpacity=".35" />
         </linearGradient>
         <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#9a5a2b" />
-          <stop offset="1" stopColor="#6e3916" />
+          <stop offset="0" stopColor="#1f45a8" />
+          <stop offset="1" stopColor="#102a74" />
         </linearGradient>
         <linearGradient id="wainscot" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#7d4420" />
-          <stop offset="1" stopColor="#4e260c" />
+          <stop offset="0" stopColor="#0f2463" />
+          <stop offset="1" stopColor="#08133d" />
         </linearGradient>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#bfe0ff" />
-          <stop offset="1" stopColor="#fff6dc" />
+          <stop offset="0" stopColor="#9fd0ff" />
+          <stop offset="1" stopColor="#eaf6ff" />
         </linearGradient>
         <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff8e0" stopOpacity=".7" />
-          <stop offset="1" stopColor="#fff8e0" stopOpacity="0" />
+          <stop offset="0" stopColor="#cfe6ff" stopOpacity=".7" />
+          <stop offset="1" stopColor="#cfe6ff" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="column" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#d9c3a0" />
@@ -47,20 +48,30 @@ export default function Courtroom() {
           <stop offset="0" stopColor="#7d0f1f" />
           <stop offset="1" stopColor="#c41e35" />
         </linearGradient>
+        <radialGradient id="glow" cx="50%" cy="32%" r="55%">
+          <stop offset="0" stopColor="#aad2ff" stopOpacity=".55" />
+          <stop offset="1" stopColor="#aad2ff" stopOpacity="0" />
+        </radialGradient>
+        <pattern id="action" width="70" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+          <rect x="18" width="4" height="70" fill="#fff" fillOpacity=".13" />
+          <rect x="47" width="2" height="70" fill="#fff" fillOpacity=".06" />
+        </pattern>
         <radialGradient id="vignette" cx="50%" cy="45%" r="75%">
           <stop offset=".6" stopColor="#000" stopOpacity="0" />
-          <stop offset="1" stopColor="#1a0a02" stopOpacity=".45" />
+          <stop offset="1" stopColor="#030a26" stopOpacity=".55" />
         </radialGradient>
       </defs>
 
       {/* parede, faixas e painéis */}
       <rect width="1280" height="720" fill="url(#wall)" />
-      <rect x="14" y="112" width="132" height="190" rx="6" fill="url(#upper)" stroke="#a9774a" strokeOpacity=".55" strokeWidth="2" /><rect x="174" y="112" width="132" height="190" rx="6" fill="url(#upper)" stroke="#a9774a" strokeOpacity=".55" strokeWidth="2" /><rect x="334" y="112" width="132" height="190" rx="6" fill="url(#upper)" stroke="#a9774a" strokeOpacity=".55" strokeWidth="2" /><rect x="494" y="112" width="132" height="190" rx="6" fill="url(#upper)" stroke="#a9774a" strokeOpacity=".55" strokeWidth="2" /><rect x="654" y="112" width="132" height="190" rx="6" fill="url(#upper)" stroke="#a9774a" strokeOpacity=".55" strokeWidth="2" /><rect x="814" y="112" width="132" height="190" rx="6" fill="url(#upper)" stroke="#a9774a" strokeOpacity=".55" strokeWidth="2" /><rect x="974" y="112" width="132" height="190" rx="6" fill="url(#upper)" stroke="#a9774a" strokeOpacity=".55" strokeWidth="2" /><rect x="1134" y="112" width="132" height="190" rx="6" fill="url(#upper)" stroke="#a9774a" strokeOpacity=".55" strokeWidth="2" />
+      <rect width="1280" height="330" fill="url(#action)" />
+      <rect width="1280" height="720" fill="url(#glow)" />
+      <rect x="14" y="112" width="132" height="190" rx="6" fill="url(#upper)" stroke="#7fa8ff" strokeOpacity=".35" strokeWidth="2" /><rect x="174" y="112" width="132" height="190" rx="6" fill="url(#upper)" stroke="#7fa8ff" strokeOpacity=".35" strokeWidth="2" /><rect x="334" y="112" width="132" height="190" rx="6" fill="url(#upper)" stroke="#7fa8ff" strokeOpacity=".35" strokeWidth="2" /><rect x="494" y="112" width="132" height="190" rx="6" fill="url(#upper)" stroke="#7fa8ff" strokeOpacity=".35" strokeWidth="2" /><rect x="654" y="112" width="132" height="190" rx="6" fill="url(#upper)" stroke="#7fa8ff" strokeOpacity=".35" strokeWidth="2" /><rect x="814" y="112" width="132" height="190" rx="6" fill="url(#upper)" stroke="#7fa8ff" strokeOpacity=".35" strokeWidth="2" /><rect x="974" y="112" width="132" height="190" rx="6" fill="url(#upper)" stroke="#7fa8ff" strokeOpacity=".35" strokeWidth="2" /><rect x="1134" y="112" width="132" height="190" rx="6" fill="url(#upper)" stroke="#7fa8ff" strokeOpacity=".35" strokeWidth="2" />
       <rect y="330" width="1280" height="320" fill="url(#wainscot)" />
-      <rect y="322" width="1280" height="14" fill="#5c2f12" />
+      <rect y="322" width="1280" height="14" fill="#0a1a50" />
       <rect y="320" width="1280" height="4" fill="#e8c46a" />
-      <rect x="14" y="372" width="132" height="230" rx="6" fill="url(#panel)" stroke="#3d1d09" strokeWidth="3" /><rect x="26" y="384" width="108" height="206" rx="4" fill="none" stroke="#c48a4e" strokeOpacity=".45" strokeWidth="2" /><rect x="174" y="372" width="132" height="230" rx="6" fill="url(#panel)" stroke="#3d1d09" strokeWidth="3" /><rect x="186" y="384" width="108" height="206" rx="4" fill="none" stroke="#c48a4e" strokeOpacity=".45" strokeWidth="2" /><rect x="334" y="372" width="132" height="230" rx="6" fill="url(#panel)" stroke="#3d1d09" strokeWidth="3" /><rect x="346" y="384" width="108" height="206" rx="4" fill="none" stroke="#c48a4e" strokeOpacity=".45" strokeWidth="2" /><rect x="494" y="372" width="132" height="230" rx="6" fill="url(#panel)" stroke="#3d1d09" strokeWidth="3" /><rect x="506" y="384" width="108" height="206" rx="4" fill="none" stroke="#c48a4e" strokeOpacity=".45" strokeWidth="2" /><rect x="654" y="372" width="132" height="230" rx="6" fill="url(#panel)" stroke="#3d1d09" strokeWidth="3" /><rect x="666" y="384" width="108" height="206" rx="4" fill="none" stroke="#c48a4e" strokeOpacity=".45" strokeWidth="2" /><rect x="814" y="372" width="132" height="230" rx="6" fill="url(#panel)" stroke="#3d1d09" strokeWidth="3" /><rect x="826" y="384" width="108" height="206" rx="4" fill="none" stroke="#c48a4e" strokeOpacity=".45" strokeWidth="2" /><rect x="974" y="372" width="132" height="230" rx="6" fill="url(#panel)" stroke="#3d1d09" strokeWidth="3" /><rect x="986" y="384" width="108" height="206" rx="4" fill="none" stroke="#c48a4e" strokeOpacity=".45" strokeWidth="2" /><rect x="1134" y="372" width="132" height="230" rx="6" fill="url(#panel)" stroke="#3d1d09" strokeWidth="3" /><rect x="1146" y="384" width="108" height="206" rx="4" fill="none" stroke="#c48a4e" strokeOpacity=".45" strokeWidth="2" />
-      <rect y="640" width="1280" height="80" fill="#3a1d0a" />
+      <rect x="14" y="372" width="132" height="230" rx="6" fill="url(#panel)" stroke="#050d2e" strokeWidth="3" /><rect x="26" y="384" width="108" height="206" rx="4" fill="none" stroke="#e8c46a" strokeOpacity=".4" strokeWidth="2" /><rect x="174" y="372" width="132" height="230" rx="6" fill="url(#panel)" stroke="#050d2e" strokeWidth="3" /><rect x="186" y="384" width="108" height="206" rx="4" fill="none" stroke="#e8c46a" strokeOpacity=".4" strokeWidth="2" /><rect x="334" y="372" width="132" height="230" rx="6" fill="url(#panel)" stroke="#050d2e" strokeWidth="3" /><rect x="346" y="384" width="108" height="206" rx="4" fill="none" stroke="#e8c46a" strokeOpacity=".4" strokeWidth="2" /><rect x="494" y="372" width="132" height="230" rx="6" fill="url(#panel)" stroke="#050d2e" strokeWidth="3" /><rect x="506" y="384" width="108" height="206" rx="4" fill="none" stroke="#e8c46a" strokeOpacity=".4" strokeWidth="2" /><rect x="654" y="372" width="132" height="230" rx="6" fill="url(#panel)" stroke="#050d2e" strokeWidth="3" /><rect x="666" y="384" width="108" height="206" rx="4" fill="none" stroke="#e8c46a" strokeOpacity=".4" strokeWidth="2" /><rect x="814" y="372" width="132" height="230" rx="6" fill="url(#panel)" stroke="#050d2e" strokeWidth="3" /><rect x="826" y="384" width="108" height="206" rx="4" fill="none" stroke="#e8c46a" strokeOpacity=".4" strokeWidth="2" /><rect x="974" y="372" width="132" height="230" rx="6" fill="url(#panel)" stroke="#050d2e" strokeWidth="3" /><rect x="986" y="384" width="108" height="206" rx="4" fill="none" stroke="#e8c46a" strokeOpacity=".4" strokeWidth="2" /><rect x="1134" y="372" width="132" height="230" rx="6" fill="url(#panel)" stroke="#050d2e" strokeWidth="3" /><rect x="1146" y="384" width="108" height="206" rx="4" fill="none" stroke="#e8c46a" strokeOpacity=".4" strokeWidth="2" />
+      <rect y="640" width="1280" height="80" fill="#4f2a10" />
       <path d="M0 640 H1280" stroke="#e8c46a" strokeWidth="3" />
       <path d="M0 668 H1280 M0 694 H1280" stroke="#2a1306" strokeWidth="2" opacity=".6" />
 
