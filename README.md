@@ -34,11 +34,12 @@ meio da tela e duas fotos são sorteadas, uma para cada bancada. Cada lado tem q
 defender a sua foto.
 
 - **Fotos:** tudo o que estiver em `games/tribunal/fotos/` entra no sorteio
-- **Primeira rodada:** depois da tela inicial, a primeira rodada sempre traz `Exemplo 1` (esquerda) e `Exemplo 2` (direita). Da segunda em diante o sorteio é normal
   (jpg, png, webp, gif). Apague as fotos de exemplo e coloque as do grupo.
   O nome do arquivo é o nome que aparece na plaquinha da foto: `Josef Stalin.png`
   aparece como "Josef Stalin" (hífens e sublinhados viram espaços).
   Nenhuma foto se repete até todas terem saído.
+- **Primeira rodada:** depois da tela inicial, a primeira rodada sempre traz `Exemplo 1` (esquerda)
+  e `Exemplo 2` (direita), se esses arquivos existirem. Da segunda em diante o sorteio é normal.
 - **Martelo (Espaço):** sorteia os dois acusados (fotos) com animação de roleta. A fala do
   juiz aparece por cima da tela e some sozinha depois.
 - **Objection! (Q / P):** atalho de teclado para o grande momento do jogo, com balão,
