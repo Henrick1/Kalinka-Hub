@@ -30,6 +30,11 @@ export function createBag(list) {
     }
   };
   return {
+    // tira estas fotos do saco atual (para não repetirem logo em seguida)
+    skip(...photos) {
+      if (bag.length === 0) refill();
+      bag = bag.filter((p) => !photos.includes(p));
+    },
     draw(exclude) {
       if (bag.length === 0) refill();
       let idx = bag.findIndex((p) => p !== exclude);
@@ -41,6 +46,9 @@ export function createBag(list) {
     },
   };
 }
+
+// Foto pelo nome da pessoa (sem diferenciar maiúsculas), ou undefined se não existir.
+export const findPhoto = (name) => PHOTOS.find((p) => p.name.toLowerCase() === name.toLowerCase());
 
 export const randomPhoto = () => PHOTOS[Math.floor(Math.random() * PHOTOS.length)];
 

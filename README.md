@@ -34,6 +34,7 @@ meio da tela e duas fotos são sorteadas, uma para cada bancada. Cada lado tem q
 defender a sua foto.
 
 - **Fotos:** tudo o que estiver em `games/tribunal/fotos/` entra no sorteio
+- **Primeira rodada:** depois da tela inicial, a primeira rodada sempre traz `Exemplo 1` (esquerda) e `Exemplo 2` (direita). Da segunda em diante o sorteio é normal
   (jpg, png, webp, gif). Apague as fotos de exemplo e coloque as do grupo.
   O nome do arquivo é o nome que aparece na plaquinha da foto: `Josef Stalin.png`
   aparece como "Josef Stalin" (hífens e sublinhados viram espaços).

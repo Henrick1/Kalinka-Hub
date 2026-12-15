@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { PHOTOS, createBag, preparePhotos, randomPhoto } from "./photos.js";
+import { PHOTOS, createBag, findPhoto, preparePhotos, randomPhoto } from "./photos.js";
 import * as sfx from "./sound.js";
 import Courtroom from "./Courtroom.jsx";
 import ObjectionBurst from "../../../src/art/Objection.jsx";
@@ -9,6 +9,9 @@ const STAGE_W = 1280;
 const STAGE_H = 720;
 const DIALOGUE_HOLD_MS = 3500; // quanto tempo a fala fica na tela depois de terminar
 
+
+// A primeira rodada é sempre o exemplo: cai "Exemplo 1" na esquerda e "Exemplo 2" na direita.
+const FIRST_ROUND = ["Exemplo 1", "Exemplo 2"];
 
 const SIDES = {
   left: { key: "left", proof: "Acusado 1", className: "side--left" },
@@ -141,7 +144,6 @@ function TitleScreen({ leaving, onStart }) {
       <span className="title__drape" />
       <span className="title__floor" />
       <img className="title__logo" src={LOGO} alt="Court Kalinka" draggable="false" />
-      <span className="title__press">Pressione Espaço</span>
     </button>
   );
 }
@@ -259,8 +261,16 @@ export default function App() {
     say("Juiz", MSG.spinning());
     setSpinning({ left: true, right: true });
 
-    const a = bag.current.draw();
-    const b = bag.current.draw(a);
+    const [ex1, ex2] = FIRST_ROUND.map(findPhoto);
+    let a, b;
+    if (round === 0 && ex1 && ex2) {
+      a = ex1;
+      b = ex2;
+      bag.current.skip(a, b);
+    } else {
+      a = bag.current.draw();
+      b = bag.current.draw(a);
+    }
     spinSide("left", a, 20);
     spinSide("right", b, 27, () => {
       setPhase("debate");
