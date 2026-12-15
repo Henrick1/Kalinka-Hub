@@ -25,9 +25,9 @@ npm run build
 | Slot | Jogo | Pasta |
 | ---- | ---- | ----- |
 | 1 | Kalinka Game Show (Halloween) | `games/game-show/` |
-| 2 | Tribunal Kalinka | `games/tribunal/` |
+| 2 | Court Kalinka | `games/tribunal/` |
 
-## Tribunal Kalinka
+## Court Kalinka
 
 Jogo de debate presencial. O juiz (quem está no computador) bate o martelo no
 meio da tela e duas fotos são sorteadas, uma para cada bancada. Cada lado tem que
@@ -40,9 +40,12 @@ defender a sua foto.
   Nenhuma foto se repete até todas terem saído.
 - **Martelo (Espaço):** sorteia os dois acusados (fotos) com animação de roleta. A fala do
   juiz aparece por cima da tela e some sozinha depois.
-- **Protesto! (Q / P):** atalho de teclado para o grande momento do jogo, com balão,
+- **Objection! (Q / P):** atalho de teclado para o grande momento do jogo, com balão,
   flash, linhas de velocidade, tela tremendo e som.
+- **Veredito (← / →):** condena o acusado da esquerda ou da direita, que cai pelo alçapão.
+- **Comandos (↑):** abre e fecha a gaveta com a lista de comandos.
 - Clique na foto para ampliar.
+- **Logo:** `src/art/court-kalinka-logo.webp` (fundo transparente), usado no card e na capa.
 
 ## Adicionar um jogo novo
 
