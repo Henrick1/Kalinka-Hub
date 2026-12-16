@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { cleanCode, cleanName, newId, openRoom } from "../net/room.js";
 import { PHOTOS } from "../photos.js";
-import LOGO from "../../../../src/art/court-kalinka-logo.webp";
+import EMBLEM from "../../../../src/art/cereja-tribunal.svg";
 
 const store = {
   get: (k) => {
@@ -239,7 +239,7 @@ export default function Phone() {
   return (
     <main className="phone">
       <header className="phone__head">
-        <img className="phone__logo" src={LOGO} alt="Court Kalinka" />
+        <img className="phone__logo" src={EMBLEM} alt="Court Kalinka" />
       </header>
 
       {me && (

@@ -29,7 +29,7 @@ button { cursor: pointer; color: inherit; }
   display: flex; flex-direction: column; gap: 14px;
 }
 .phone__head { display: flex; justify-content: center; }
-.phone__logo { width: min(78%, 330px); height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
+.phone__logo { width: 150px; height: 150px; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
 .phone__body { display: flex; flex-direction: column; }
 .phone__foot { margin-top: auto; text-align: center; font-size: 15px; letter-spacing: 2px; color: #9fb4e6; }
 
