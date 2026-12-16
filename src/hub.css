@@ -413,3 +413,24 @@ button:disabled { cursor: default; }
 }
 .tb-banner__tags { position: absolute; left: 24px; top: 20px; display: flex; gap: 10px; }
 .tb-banner__tags span { padding: 6px 14px; border-radius: 99px; background: rgba(26, 10, 16, .7); color: #fff; font-size: 15px; font-weight: 700; }
+
+/* jogo trancado: cadeado no lugar da capa até apertar 9 seis vezes (src/lock.js) */
+.tile--locked {
+  background: repeating-linear-gradient(135deg, #2b2f3a 0 14px, #252832 14px 28px);
+  border-color: #4a4f5c;
+}
+.tile--locked:hover, .tile--locked:focus-visible { border-color: #8a90a0; }
+.tile__lock { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.padlock { width: 54px; height: 61px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .45)); }
+.padlock__shackle { stroke: #c9ced8; }
+.padlock__body { fill: #f2c94c; stroke: #b8902a; stroke-width: 2; }
+.padlock__hole { fill: #5c4610; }
+.tile--shake { animation: tile-shake .4s ease; }
+@keyframes tile-shake {
+  20% { translate: -7px 0; } 40% { translate: 6px 0; } 60% { translate: -4px 0; } 80% { translate: 2px 0; }
+}
+/* liberado: o cadeado abre e some por cima da capa */
+.tile--opened .tile__lock { animation: lock-fade .5s .55s ease-in forwards; }
+.tile--opened .padlock__shackle { animation: shackle-open .45s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+@keyframes shackle-open { to { transform: translateY(-9px); } }
+@keyframes lock-fade { to { opacity: 0; scale: 1.4; } }

@@ -3,7 +3,8 @@ import Channel from "./components/Channel.jsx";
 import Home from "./components/Home.jsx";
 import Modal from "./components/Modal.jsx";
 import Player from "./components/Player.jsx";
-import { playBack, playSelect } from "./sound.js";
+import { isUnlocked, unlock, UNLOCK_KEY, UNLOCK_PRESSES } from "./lock.js";
+import { playBack, playSelect, playUnlock } from "./sound.js";
 import useStageScale, { STAGE_H, STAGE_W } from "./useStageScale.js";
 
 // Duração das animações de saída (as de entrada ficam só no CSS).
@@ -20,6 +21,8 @@ export default function App() {
   const [modal, setModal] = useState(null); // null | "kalinka" | "settings"
   const [closing, setClosing] = useState(null); // null | "channel" | "player" | "modal"
   const [origin, setOrigin] = useState(null); // de onde a tela do jogo cresce (o card clicado)
+  const [unlocked, setUnlocked] = useState(isUnlocked); // jogos com cadeado liberados nesta aba ("fresh" = acabou de abrir)
+  const presses = useRef(0);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -73,6 +76,16 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (e) => {
+      // 9 apertado seis vezes seguidas libera os jogos trancados (só nesta aba)
+      if (!unlocked && !e.repeat) {
+        presses.current = e.key === UNLOCK_KEY ? presses.current + 1 : 0;
+        if (presses.current >= UNLOCK_PRESSES) {
+          presses.current = 0;
+          unlock();
+          setUnlocked("fresh");
+          playUnlock();
+        }
+      }
       if (e.key !== "Escape") return;
       if (modal) closeModal();
       else if (screen === "channel") backHome();
@@ -98,6 +111,7 @@ export default function App() {
             setPage={setPage}
             onOpenGame={openGame}
             onOpenModal={openModal}
+            unlocked={unlocked}
             inactive={screen !== "home" || !!modal}
           />
           {screen !== "home" && game && (

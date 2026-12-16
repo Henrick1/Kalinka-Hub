@@ -44,6 +44,15 @@ export const playSelect = () => {
   tone(880, 0.1);
   tone(1320, 0.14, 0.05, 0.08);
 };
+export const playLocked = () => {
+  tone(180, 0.09, 0.05);
+  setTimeout(() => tone(150, 0.12, 0.05), 90);
+};
+export const playUnlock = () => {
+  tone(880, 0.07);
+  setTimeout(() => tone(1320, 0.1), 80);
+  setTimeout(() => tone(1760, 0.16), 170);
+};
 export const playBack = () => tone(520, 0.12);
 
 // Cartucho entrando no console: um "clack" grave e um clique.

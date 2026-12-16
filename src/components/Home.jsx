@@ -1,11 +1,11 @@
 import { useRef } from "react";
 import { GAMES, SLOTS_PER_PAGE } from "../games.js";
-import { playHover } from "../sound.js";
+import { playHover, playLocked } from "../sound.js";
 import { CHERRY, Chevron, Gear } from "./icons.jsx";
 
 const COLS = 4;
 
-export default function Home({ page, setPage, onOpenGame, onOpenModal, inactive }) {
+export default function Home({ page, setPage, onOpenGame, onOpenModal, inactive, unlocked }) {
   const pages = Math.max(1, Math.ceil(GAMES.length / SLOTS_PER_PAGE));
   const start = page * SLOTS_PER_PAGE;
   const slots = Array.from({ length: SLOTS_PER_PAGE }, (_, i) => GAMES[start + i] ?? null);
@@ -30,26 +30,41 @@ export default function Home({ page, setPage, onOpenGame, onOpenModal, inactive 
       <img src={CHERRY} alt="" className="bg-cherry bg-cherry--bl" />
 
       <div className="grid" key={page} onKeyDown={onGridKeyDown}>
-        {slots.map((game, i) =>
-          game ? (
+        {slots.map((game, i) => {
+          if (!game)
+            return (
+              <div key={`empty-${i}`} className="tile tile--empty" style={{ "--i": i }} aria-hidden="true">
+                <img src={CHERRY} alt="" />
+              </div>
+            );
+          const locked = game.locked && !unlocked;
+          return (
             <button
               key={game.slug}
               ref={(el) => (tileRefs.current[i] = el)}
-              className="tile tile--filled"
+              className={`tile tile--filled${locked ? " tile--locked" : ""}${game.locked && unlocked === "fresh" ? " tile--opened" : ""}`}
               style={{ "--i": i }}
-              aria-label={`Abrir ${game.title}`}
+              aria-label={locked ? "Jogo trancado" : `Abrir ${game.title}`}
               onMouseEnter={playHover}
               onFocus={playHover}
-              onClick={(e) => onOpenGame(game, e.currentTarget)}
+              onClick={(e) => {
+                if (!locked) return onOpenGame(game, e.currentTarget);
+                playLocked();
+                const el = e.currentTarget;
+                el.classList.remove("tile--shake");
+                void el.offsetWidth; // reinicia a animação a cada clique
+                el.classList.add("tile--shake");
+              }}
             >
-              <game.Tile />
+              {!locked && <game.Tile />}
+              {game.locked && unlocked !== true && (
+                <div className="tile__lock" aria-hidden="true">
+                  <Padlock />
+                </div>
+              )}
             </button>
-          ) : (
-            <div key={`empty-${i}`} className="tile tile--empty" style={{ "--i": i }} aria-hidden="true">
-              <img src={CHERRY} alt="" />
-            </div>
-          )
-        )}
+          );
+        })}
       </div>
 
       <button
@@ -90,5 +105,16 @@ export default function Home({ page, setPage, onOpenGame, onOpenModal, inactive 
         <span className="round__label">Ajustes</span>
       </button>
     </div>
+  );
+}
+
+function Padlock() {
+  return (
+    <svg viewBox="0 0 64 72" className="padlock">
+      <path className="padlock__shackle" d="M18 34V22a14 14 0 0 1 28 0v12" fill="none" strokeWidth="7" strokeLinecap="round" />
+      <rect className="padlock__body" x="8" y="32" width="48" height="36" rx="9" />
+      <circle cx="32" cy="47" r="5" className="padlock__hole" />
+      <rect x="29.5" y="49" width="5" height="10" rx="2.5" className="padlock__hole" />
+    </svg>
   );
 }
