@@ -8,7 +8,6 @@ export const GAMES = [
   {
     slug: "game-show",
     title: "Kalinka Game Show",
-    edition: "Edição Halloween · 7 categorias · 49 perguntas",
     url: "./games/game-show/index.html",
     Tile: GameShowTile,
     Banner: GameShowBanner,
@@ -17,7 +16,6 @@ export const GAMES = [
   {
     slug: "tribunal",
     title: "Court Kalinka",
-    edition: "Debate presencial · 2 bancadas · acusados sorteados",
     url: "./games/tribunal/index.html",
     Tile: TribunalTile,
     Banner: TribunalBanner,

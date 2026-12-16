@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { GAMES } from "../games.js";
 import { isSoundOn, setSoundOn } from "../sound.js";
 import { CHERRY } from "./icons.jsx";
 
@@ -42,14 +41,6 @@ export default function Modal({ kind, onClose, closing }) {
           <>
             <h2 id="modal-title">Kalinka Hub</h2>
             <p>Todos os jogos que fizemos para o grupo Kalinka, num lugar só.</p>
-            <ul className="modal__list">
-              {GAMES.map((g) => (
-                <li key={g.slug}>
-                  <b>{g.title}</b>
-                  <span>{g.edition}</span>
-                </li>
-              ))}
-            </ul>
           </>
         ) : (
           <>
