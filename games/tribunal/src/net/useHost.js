@@ -69,7 +69,8 @@ export function useHost(round) {
           }
           setPlayers((list) => {
             const found = list.find((p) => p.id === id);
-            if (found) return found.name === n ? list : list.map((p) => (p.id === id ? { ...p, name: n } : p));
+            // o nome fica fixo depois de entrar na sala
+            if (found) return list;
             if (list.length >= 40) return list;
             return [...list, { id, name: n, points: 0 }];
           });

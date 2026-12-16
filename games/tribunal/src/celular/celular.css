@@ -73,7 +73,6 @@ button { cursor: pointer; color: inherit; }
 .me__info { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
 .me__label { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #9fb4e6; }
 .me__name { max-width: 100%; font-size: 26px; font-weight: 700; line-height: 1.1; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.me__edit { margin-top: 4px; padding: 0; border: 0; background: none; font-size: 15px; color: #b8c8f0; text-decoration: underline; text-underline-offset: 3px; }
 
 /* votação */
 .ballot__title { margin: 4px 0 12px; text-align: center; font-family: "Archivo Black", sans-serif; font-size: 26px; letter-spacing: 1px; color: #fbe7a6; text-shadow: 0 3px 0 var(--ink); }

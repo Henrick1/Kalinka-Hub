@@ -204,7 +204,7 @@ export default function Phone() {
   // Entra (ou volta) no jogo: reenvia até a TV confirmar.
   useEffect(() => {
     if (!wantJoin || status !== "SUBSCRIBED" || !name) return;
-    if (me && me.name === name) {
+    if (me) {
       joinTry.current = { manual: false, tries: 0 };
       return;
     }
@@ -251,9 +251,6 @@ export default function Phone() {
           <div className="me__info">
             <span className="me__label">Jogador</span>
             <span className="me__name">{me.name}</span>
-            <button className="me__edit" onClick={() => setWantJoin(false)}>
-              Trocar nome
-            </button>
           </div>
         </div>
       )}

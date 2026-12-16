@@ -52,7 +52,7 @@ defender a sua foto.
 ### Celulares: jogadores, pontos e votação
 
 A TV mostra um QR code na tela inicial (e no painel J). Quem escanear abre
-`games/tribunal/celular.html?sala=XXXX`, digita o nome e entra no jogo. No celular:
+`games/tribunal/celular.html?sala=XXXX`, digita o nome e entra no jogo. Depois de entrar na sala, o nome não pode mais ser trocado. No celular:
 
 - aparece o nome e os pontos da própria pessoa (sem placar geral);
 - durante o debate, quem **não** está debatendo vota em quem é o culpado
