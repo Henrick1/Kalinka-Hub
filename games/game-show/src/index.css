@@ -22,6 +22,13 @@
   font-style: normal;
 }
 
+@font-face {
+  font-family: "oldNewspaper"; /* Nome da fonte que você vai usar no Tailwind */
+  src: url("./assets/OldNewspaperTypes.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
 a {
   font-weight: 500;
   color: #646cff;
@@ -74,4 +81,21 @@ button:focus-visible {
   button {
     background-color: #f9f9f9;
   }
+}
+
+@keyframes tilt {
+  0% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+  100% {
+    transform: rotate(-4deg);
+  }
+}
+
+.tilting-h1 {
+  display: inline-block;
+  animation: tilt 5s infinite ease-in-out;
 }

@@ -36,6 +36,16 @@ export default [
       ],
     },
   },
+  // Código do Kalinka Game Show trazido do projeto original: mantido como veio,
+  // sem cobrar variáveis não usadas nem blocos vazios.
+  {
+    files: ['games/game-show/**/*.{js,jsx}'],
+    rules: {
+      'no-unused-vars': 'off',
+      'no-empty': 'off',
+      'react-refresh/only-export-components': 'off',
+    },
+  },
   {
     files: ['vite.config.js'],
     languageOptions: { globals: globals.node },

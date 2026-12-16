@@ -8,7 +8,7 @@ export const GAMES = [
   {
     slug: "game-show",
     title: "Kalinka Game Show",
-    edition: "Edição Halloween · 6 categorias · 42 perguntas",
+    edition: "Edição Halloween · 7 categorias · 49 perguntas",
     tags: ["Quiz em grupo", "Apresentador + telão"],
     url: "./games/game-show/index.html",
     Tile: GameShowTile,
