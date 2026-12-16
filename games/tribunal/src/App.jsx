@@ -167,10 +167,16 @@ function TitleScreen({ leaving, onStart, host }) {
 }
 
 // fate: "condemned" (o lado executado), "spared" (o outro) ou null
-function Evidence({ side, photo, spinning, fate, onZoom, tally }) {
+function Evidence({ side, photo, spinning, fate, onZoom, tally, defender }) {
   return (
     <section className={`evidence ${side.className} ${fate ? `evidence--${fate}` : ""}`}>
       <div className="evidence__tab">{side.proof}</div>
+      {defender && (
+        <div className="evidence__defender" key={defender}>
+          Defesa: <b>{defender}</b>
+          {fate === "spared" && <span className="evidence__point">+1</span>}
+        </div>
+      )}
 
       <button
         className={`evidence__frame ${spinning ? "evidence__frame--spinning" : ""}`}
@@ -506,6 +512,7 @@ export default function App() {
             fate={fateOf(key)}
             onZoom={setZoom}
             tally={tallyOf(key)}
+            defender={phase === "debate" ? host.players.find((p) => p.id === host.defenders[key])?.name : null}
           />
         ))}
 

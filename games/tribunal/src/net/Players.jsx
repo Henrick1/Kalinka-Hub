@@ -61,7 +61,8 @@ export function PlayersPanel({ open, host, onClose }) {
       ) : (
         <ul className="panel__list">
           {sorted.map((p) => {
-            const debating = host.debaters.includes(p.id);
+            const side = host.defenders.left === p.id ? "1" : host.defenders.right === p.id ? "2" : null;
+            const debating = !!side;
             const voted = host.votes[p.id];
             return (
               <li key={p.id} className={`player ${debating ? "player--debating" : ""}`}>
@@ -72,13 +73,14 @@ export function PlayersPanel({ open, host, onClose }) {
                     ✓
                   </span>
                 )}
-                <button
-                  className={`player__mic ${debating ? "player__mic--on" : ""}`}
-                  onClick={() => host.toggleDebater(p.id)}
-                  title={debating ? "Está debatendo (não vota)" : "Marcar como debatedor"}
-                >
-                  Debate
-                </button>
+                {debating && (
+                  <span className="player__mic player__mic--on" title="Defende este acusado nesta rodada (não vota)">
+                    Defende {side}
+                  </span>
+                )}
+                <span className="player__times" title="Vezes que já defendeu">
+                  {host.defended[p.id] ?? 0}×
+                </span>
                 <button className="player__btn" onClick={() => host.addPoints(p.id, -1)} aria-label={`Tirar ponto de ${p.name}`}>
                   −
                 </button>
@@ -97,6 +99,11 @@ export function PlayersPanel({ open, host, onClose }) {
             );
           })}
         </ul>
+      )}
+      {host.debaters.length > 0 && (
+        <button className="panel__reset panel__redraw" onClick={host.redrawDefenders}>
+          Sortear outros defensores
+        </button>
       )}
       {sorted.length > 0 && (
         <button className="panel__reset" onClick={() => window.confirm("Zerar os pontos de todo mundo?") && host.resetPoints()}>

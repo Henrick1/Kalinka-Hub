@@ -26,6 +26,29 @@ const withoutKey = (obj, key) => {
   return copy;
 };
 
+const shuffle = (list) => {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+// Sorteio justo dos defensores: vai primeiro quem defendeu menos vezes e, no
+// empate, quem não defendeu na rodada anterior. Assim todo mundo passa pela
+// defesa antes de alguém repetir, e ninguém emenda rodadas seguidas se houver
+// gente suficiente. Prefere quem está com o celular conectado.
+function pickDefenders(players, online, counts, avoid) {
+  const here = players.filter((p) => online.includes(p.id));
+  const pool = here.length >= 2 ? here : players;
+  const ranked = shuffle(pool).sort(
+    (a, b) => (counts[a.id] ?? 0) - (counts[b.id] ?? 0) || avoid.includes(a.id) - avoid.includes(b.id)
+  );
+  const [a, b] = shuffle(ranked.slice(0, 2).map((p) => p.id));
+  return { left: a ?? null, right: b ?? null };
+}
+
 // round: { n, phase, left, right, verdict } vindos do jogo
 export function useHost(round) {
   const [code] = useState(() => {
@@ -36,7 +59,13 @@ export function useHost(round) {
     return fresh;
   });
   const [players, setPlayers] = useState(() => load("ck-players", []));
-  const [debaters, setDebaters] = useState([]);
+  // defensores da rodada: um jogador para cada acusado
+  const [defenders, setDefenders] = useState({ left: null, right: null });
+  const [defended, setDefended] = useState(() => load("ck-defended", {})); // quantas vezes cada um defendeu
+  const lastPair = useRef(load("ck-last-defenders", []));
+  const pickedFor = useRef(0);
+  const awardedFor = useRef(0);
+  const debaters = useMemo(() => [defenders.left, defenders.right].filter(Boolean), [defenders]);
   const [votes, setVotes] = useState({});
   const [online, setOnline] = useState([]);
   const [kicked, setKicked] = useState([]); // removidos: o celular deles não volta sozinho
@@ -46,15 +75,38 @@ export function useHost(round) {
   // a votação fica aberta durante o debate, até sair o veredito
   const open = round.phase === "debate" && !round.verdict && !round.closed;
   const live = useRef({});
-  live.current = { players, debaters, open, kicked };
+  live.current = { players, debaters, open, kicked, online, defended, defenders };
 
   useEffect(() => save("ck-players", players), [players]);
+  useEffect(() => save("ck-defended", defended), [defended]);
 
-  // nova rodada: zera votos e debatedores
+  const draw = (avoid) => {
+    const { players: ps, online: on, defended: counts } = live.current;
+    const pick = pickDefenders(ps, on, counts, avoid);
+    const next = { ...counts };
+    for (const id of [pick.left, pick.right]) if (id) next[id] = (next[id] ?? 0) + 1;
+    setDefended(next);
+    setDefenders(pick);
+    lastPair.current = [pick.left, pick.right].filter(Boolean);
+    save("ck-last-defenders", lastPair.current);
+    return pick;
+  };
+
+  // nova rodada: zera os votos e sorteia os defensores junto com os acusados
   useEffect(() => {
     setVotes({});
-    setDebaters([]);
+    if (!round.n || pickedFor.current === round.n) return;
+    pickedFor.current = round.n;
+    draw(lastPair.current);
   }, [round.n]);
+
+  // veredito: o defensor do acusado que sobreviveu ganha 1 ponto
+  useEffect(() => {
+    if (!round.verdict || awardedFor.current === round.n) return;
+    awardedFor.current = round.n;
+    const winner = live.current.defenders[round.verdict === "left" ? "right" : "left"];
+    if (winner) setPlayers((list) => list.map((p) => (p.id === winner ? { ...p, points: p.points + 1 } : p)));
+  }, [round.n, round.verdict]);
 
   useEffect(() => {
     const r = openRoom(code, {
@@ -72,6 +124,12 @@ export function useHost(round) {
             // o nome fica fixo depois de entrar na sala
             if (found) return list;
             if (list.length >= 40) return list;
+            // quem chega depois entra na fila da defesa junto com quem defendeu menos
+            setDefended((d) => {
+              if (id in d) return d;
+              const known = list.map((p) => d[p.id] ?? 0);
+              return { ...d, [id]: known.length ? Math.min(...known) : 0 };
+            });
             return [...list, { id, name: n, points: 0 }];
           });
         },
@@ -94,10 +152,11 @@ export function useHost(round) {
       players,
       round: { n: round.n, phase: round.phase, left: round.left, right: round.right, verdict: round.verdict, open, result: round.result },
       debaters,
+      defenders,
       votes,
       kicked,
     }),
-    [players, round.n, round.phase, round.left, round.right, round.verdict, round.result, open, debaters, votes, kicked]
+    [players, round.n, round.phase, round.left, round.right, round.verdict, round.result, open, debaters, defenders, votes, kicked]
   );
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -125,22 +184,35 @@ export function useHost(round) {
     players,
     online,
     debaters,
+    defenders,
+    defended,
     votes,
     tally,
     open,
     addPoints: (id, delta) =>
       setPlayers((list) => list.map((p) => (p.id === id ? { ...p, points: p.points + delta } : p))),
-    toggleDebater: (id) => {
-      if (debaters.includes(id)) return setDebaters(debaters.filter((x) => x !== id));
-      setDebaters([...debaters, id].slice(-2));
-      setVotes((v) => withoutKey(v, id));
+    // sorteia outros defensores para a rodada atual (desfaz a contagem dos anteriores)
+    redrawDefenders: () => {
+      const current = [defenders.left, defenders.right].filter(Boolean);
+      const counts = { ...defended };
+      for (const id of current) counts[id] = Math.max(0, (counts[id] ?? 1) - 1);
+      live.current.defended = counts;
+      const pick = draw(current);
+      // quem virou defensor não vota: tira o voto que já tinha dado
+      setVotes((v) => withoutKey(withoutKey(v, pick.left), pick.right));
     },
     removePlayer: (id) => {
       setPlayers((list) => list.filter((p) => p.id !== id));
       setKicked((k) => (k.includes(id) ? k : [...k, id]));
-      setDebaters((d) => d.filter((x) => x !== id));
+      setDefenders((d) => ({ left: d.left === id ? null : d.left, right: d.right === id ? null : d.right }));
       setVotes((v) => withoutKey(v, id));
     },
-    resetPoints: () => setPlayers((list) => list.map((p) => ({ ...p, points: 0 }))),
+    // novo jogo: zera os pontos e a fila da defesa
+    resetPoints: () => {
+      setPlayers((list) => list.map((p) => ({ ...p, points: 0 })));
+      setDefended({});
+      lastPair.current = [];
+      save("ck-last-defenders", []);
+    },
   };
 }

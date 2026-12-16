@@ -46,8 +46,9 @@ defender a sua foto.
   flash, linhas de velocidade, tela tremendo e som.
 - **Veredito (← / →):** condena o acusado da esquerda ou da direita, que cai para fora da tela.
 - **Comandos (↑):** abre e fecha a gaveta com a lista de comandos.
-- **Jogadores (J):** abre o painel de jogadores: pontos (+ / −), quem está debatendo,
-  quem já votou, remover jogador e zerar pontos.
+- **Jogadores (J):** abre o painel de jogadores: pontos (+ / −), quem defende cada acusado,
+  quantas vezes cada um já defendeu, quem já votou, sortear outros defensores, remover
+  jogador e zerar pontos.
 
 ### Celulares: jogadores, pontos e votação
 
@@ -55,7 +56,7 @@ A TV mostra um QR code na tela inicial (e no painel J). Quem escanear abre
 `games/tribunal/celular.html?sala=XXXX`, digita o nome e entra no jogo. Depois de entrar na sala, o nome não pode mais ser trocado. No celular:
 
 - aparece o nome e os pontos da própria pessoa (sem placar geral);
-- durante o debate, quem **não** está debatendo vota em quem é o culpado
+- durante o debate, quem **não** está defendendo vota em quem é o culpado
   (Acusado 1 ou 2); o voto pode mudar até sair o veredito;
 - na TV aparece só o total de votos (embaixo do martelo), para não estragar o suspense.
 
@@ -64,9 +65,15 @@ escurece, rufam os tambores e os dois contadores sobem juntos. No empate, o cora
 depois o lado mais acusado dispara e ganha o carimbo "MAIS ACUSADO". Os celulares mostram o
 resultado. O próximo Espaço começa a nova rodada (as setas ← / → ainda condenam alguém).
 
-Na TV, aperte **J**, marque **Debate** nos dois jogadores que estão debatendo
-(eles não votam naquela rodada) e use **+ / −** para dar ou tirar pontos.
-Debatedores e votos zeram a cada nova rodada; jogadores e pontos ficam salvos na TV.
+**Defensores:** a cada rodada, junto com os acusados, o jogo sorteia dois jogadores para
+defender, um para cada acusado (aparece "Defesa: Nome" em cima do card e o celular da pessoa
+mostra quem ela defende). O sorteio é justo: vai primeiro quem defendeu menos vezes e, no
+empate, quem não defendeu na rodada anterior; assim todo mundo defende antes de alguém
+repetir. Quem entra no meio do jogo entra na fila junto com quem defendeu menos. Os
+defensores não votam. No veredito, o defensor do acusado que **sobreviveu** ganha 1 ponto
+automaticamente. No painel J dá para sortear outros defensores ou ajustar pontos com + / −.
+"Zerar pontos" também recomeça a fila da defesa. Votos zeram a cada rodada; jogadores,
+pontos e a fila da defesa ficam salvos na TV.
 
 A conexão usa só o tempo real (Realtime) do Supabase, sem tabelas: a TV é quem
 guarda tudo e manda o estado para os celulares. O endereço e a chave pública do

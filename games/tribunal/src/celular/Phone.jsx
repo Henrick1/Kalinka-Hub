@@ -106,7 +106,8 @@ function VoteButton({ side, name, chosen, onVote }) {
 }
 
 function Round({ state, me }) {
-  const { round, debaters, votes } = state;
+  const { round, votes } = state;
+  const defending = state.defenders?.left === me.id ? "left" : state.defenders?.right === me.id ? "right" : null;
   const [pending, setPending] = useState(null);
   const confirmed = votes?.[me.id];
   const myVote = round.open ? pending || confirmed : confirmed;
@@ -122,6 +123,12 @@ function Round({ state, me }) {
       <div className="result">
         <div className="result__stamp">CULPADO</div>
         <div className="result__name">{condemned}</div>
+        {defending &&
+          (defending === round.verdict ? (
+            <p className="status">Seu acusado foi condenado. Sem ponto desta vez.</p>
+          ) : (
+            <p className="status status--win">{round[defending]} sobreviveu! +1 ponto pra você.</p>
+          ))}
         {myVote && <p className="status">Você votou em {round[myVote]}.</p>}
       </div>
     );
@@ -147,12 +154,15 @@ function Round({ state, me }) {
     );
   }
 
-  if (debaters?.includes(me.id)) {
+  if (defending) {
+    const photo = photoOf(round[defending]);
     return (
       <div className="debating">
-        <div className="debating__title">Você está debatendo!</div>
+        <div className="debating__title">Você é a defesa!</div>
+        {photo && <img className="debating__photo" src={photo.url} alt="" />}
+        <div className="result__name">{round[defending]}</div>
         <p className="status">
-          Defenda {round.left} ou {round.right} na frente de todo mundo. Quem está debatendo não vota.
+          Defenda {round[defending]} na frente de todo mundo. Se ele sobreviver ao veredito, você ganha 1 ponto. A defesa não vota.
         </p>
       </div>
     );
