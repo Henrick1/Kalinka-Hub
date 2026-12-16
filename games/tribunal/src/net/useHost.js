@@ -44,7 +44,7 @@ export function useHost(round) {
   const room = useRef(null);
 
   // a votação fica aberta durante o debate, até sair o veredito
-  const open = round.phase === "debate" && !round.verdict;
+  const open = round.phase === "debate" && !round.verdict && !round.closed;
   const live = useRef({});
   live.current = { players, debaters, open, kicked };
 
@@ -92,12 +92,12 @@ export function useHost(round) {
   const state = useMemo(
     () => ({
       players,
-      round: { n: round.n, phase: round.phase, left: round.left, right: round.right, verdict: round.verdict, open },
+      round: { n: round.n, phase: round.phase, left: round.left, right: round.right, verdict: round.verdict, open, result: round.result },
       debaters,
       votes,
       kicked,
     }),
-    [players, round.n, round.phase, round.left, round.right, round.verdict, open, debaters, votes, kicked]
+    [players, round.n, round.phase, round.left, round.right, round.verdict, round.result, open, debaters, votes, kicked]
   );
   const stateRef = useRef(state);
   stateRef.current = state;

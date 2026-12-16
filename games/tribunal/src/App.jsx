@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { PHOTOS, createBag, findPhoto, preparePhotos, randomPhoto } from "./photos.js";
 import * as sfx from "./sound.js";
 import Courtroom from "./Courtroom.jsx";
@@ -42,6 +42,18 @@ const LINES = {
     (a, b) => `Que caso! Esquerda defende ${a}, direita defende ${b}. Quem perder lava a louça do tribunal.`,
     (a, b) => `${a} e ${b} se apresentam ao tribunal. Esquerda com ${a}, direita com ${b}. Provas? Pra quê provas?`,
   ],
+  reveal: [
+    "Silêncio no tribunal! O júri já decidiu... vamos ver quem recebeu mais acusações.",
+    "Hora da verdade! Quem será que o povo mais acusou? Segurem as cadeiras.",
+    "Abram os envelopes! Vamos contar as acusações, e eu já tô suando.",
+  ],
+  winner: [
+    (n, a, b) => `${n} recebeu mais acusações! ${a} a ${b}. O povo falou, e o povo é cruel.`,
+    (n, a, b) => `O júri apontou o dedo para ${n}! ${a} a ${b}. Alguém chama um advogado melhor.`,
+    (n, a, b) => `${n} é o mais acusado da noite, ${a} a ${b}! Eu sempre desconfiei dessa cara.`,
+  ],
+  tie: [(a) => `Empate! ${a} a ${a}. Nem o júri consegue decidir quem é pior.`],
+  nobody: ["Ninguém votou?! Que júri preguiçoso. Vou ter que decidir sozinho."],
   empty: "Cadê os réus?! Coloque pelo menos 2 fotos em games/tribunal/fotos/ ou eu condeno o tribunal inteiro.",
 };
 
@@ -104,7 +116,7 @@ function GavelIcon({ size = 54 }) {
 
 // Comandos do jogo (aparecem só na gaveta aberta com a seta ↑).
 const COMMANDS = [
-  { keys: ["Espaço"], label: "Nova rodada" },
+  { keys: ["Espaço"], label: "Revelar acusações / nova rodada" },
   { keys: ["←"], label: "Condenar o acusado 1" },
   { keys: ["→"], label: "Condenar o acusado 2" },
   { keys: ["Q"], label: "Objection! do acusado 1" },
@@ -155,15 +167,11 @@ function TitleScreen({ leaving, onStart, host }) {
 }
 
 // fate: "condemned" (o lado executado), "spared" (o outro) ou null
-function Evidence({ side, photo, spinning, fate, onZoom, votes }) {
+function Evidence({ side, photo, spinning, fate, onZoom, tally }) {
   return (
     <section className={`evidence ${side.className} ${fate ? `evidence--${fate}` : ""}`}>
       <div className="evidence__tab">{side.proof}</div>
-      {votes != null && (
-        <div className="evidence__votes" key={votes}>
-          {votes} {votes === 1 ? "voto" : "votos"}
-        </div>
-      )}
+
       <button
         className={`evidence__frame ${spinning ? "evidence__frame--spinning" : ""}`}
         onClick={() => onZoom(photo)}
@@ -190,6 +198,15 @@ function Evidence({ side, photo, spinning, fate, onZoom, votes }) {
         ) : (
           <span className="evidence__empty">?</span>
         )}
+        {tally && (
+          <span className={`tally tally--${tally.state}`}>
+            <b className="tally__n" key={tally.count}>
+              {tally.count}
+            </b>
+            <span className="tally__label">{tally.count === 1 ? "acusação" : "acusações"}</span>
+          </span>
+        )}
+        {tally?.state === "win" && <span className="tally__crown">Mais acusado</span>}
         {fate === "condemned" && (
           <span className="evidence__stamp" aria-hidden="true">
             CULPADO
@@ -220,14 +237,23 @@ export default function App() {
   const [screen, setScreen] = useState("title"); // title | leaving | game
   const [panel, setPanel] = useState(false);
   const [accused, setAccused] = useState({ left: null, right: null });
+  // revelação das acusações: { shown: {left, right}, final: {left, right}, winner, done }
+  const [reveal, setReveal] = useState(null);
+  const result = useMemo(
+    () => (reveal?.done ? { left: reveal.final.left, right: reveal.final.right, winner: reveal.winner } : null),
+    [reveal]
+  );
   const host = useHost({
     n: round,
     phase,
     left: phase === "debate" ? accused.left : null,
     right: phase === "debate" ? accused.right : null,
     verdict,
+    closed: !!reveal,
+    result,
   });
-  const showVotes = phase === "debate" && host.players.length > 0;
+  const totalVotes = host.tally.left + host.tally.right;
+  const canReveal = phase === "debate" && !verdict && !reveal && host.players.length > 0;
 
   const [dialogue, dialogueDone] = useTypewriter(message);
   const canSpin = PHOTOS.length >= 2 && phase !== "spinning";
@@ -275,6 +301,7 @@ export default function App() {
     sfx.gavel();
     setShout(null);
     setVerdict(null);
+    setReveal(null);
     setZoom(null);
     setPhase("spinning");
     setRound((r) => r + 1);
@@ -313,6 +340,7 @@ export default function App() {
   const condemn = (key) => {
     if (phase !== "debate" || verdict) return;
     setVerdict(key);
+    setReveal(null);
     setShout(null);
     setZoom(null);
     setBoxVisible(false);
@@ -320,6 +348,87 @@ export default function App() {
     setShake(true);
     later(() => setShake(false), 500);
     later(() => sfx.trapdoor(), 1100);
+  };
+
+  // Revela com suspense quem recebeu mais acusações (votos dos celulares).
+  // Os dois contadores sobem juntos, param no empate, o coração bate e o maior dispara.
+  const revealVotes = () => {
+    if (!canReveal) return;
+    const final = { ...host.tally };
+    const low = Math.min(final.left, final.right);
+    const high = Math.max(final.left, final.right);
+    const winner = final.left === final.right ? (high === 0 ? null : "tie") : final.left > final.right ? "left" : "right";
+    setShout(null);
+    setZoom(null);
+    setReveal({ shown: { left: 0, right: 0 }, final, winner, done: false });
+    say("Juiz", pickLine("reveal"));
+
+    // rufar de tambor até o fim
+    let drumming = true;
+    const roll = () => {
+      if (!drumming) return;
+      sfx.drum();
+      later(roll, 75);
+    };
+    later(roll, 300);
+
+    const show = (left, right) => setReveal((r) => r && { ...r, shown: { left, right } });
+    let t = 2600;
+    const stepA = Math.max(1, Math.ceil(low / 8));
+    let n = 0;
+    let s = 0;
+    while (n < low) {
+      n = Math.min(low, n + stepA);
+      const v = n;
+      const i = s++;
+      later(() => {
+        show(v, v);
+        sfx.count(i);
+      }, t);
+      t += 520;
+    }
+    if (winner === "left" || winner === "right") {
+      // pausa dramática no empate antes do lado mais acusado disparar
+      t += 300;
+      later(() => sfx.heartbeat(), t);
+      later(() => sfx.heartbeat(), t + 800);
+      t += 1700;
+      const stepB = Math.max(1, Math.ceil((high - low) / 8));
+      let m = low;
+      while (m < high) {
+        m = Math.min(high, m + stepB);
+        const v = m;
+        const i = s++;
+        later(() => {
+          show(winner === "left" ? v : low, winner === "right" ? v : low);
+          sfx.count(i);
+        }, t);
+        t += 300;
+      }
+    }
+    t += 500;
+    later(() => {
+      drumming = false;
+      setReveal((r) => r && { ...r, shown: final, done: true });
+      if (winner === "left" || winner === "right") {
+        sfx.fanfare();
+        setShake(true);
+        later(() => setShake(false), 500);
+        say("Juiz", pickLine("winner")(accused[winner], high, low));
+      } else if (winner === "tie") {
+        sfx.verdict();
+        say("Juiz", pickLine("tie")(high));
+      } else {
+        say("Juiz", pickLine("nobody"));
+      }
+    }, t);
+  };
+
+  // Espaço e martelo: no debate, primeiro revelam as acusações; depois, nova rodada.
+  const gavelAction = () => {
+    if (reveal && !reveal.done) return;
+    if (canReveal) revealVotes();
+    else spin();
   };
 
   // Sai da tela inicial e já começa a primeira rodada.
@@ -346,7 +455,7 @@ export default function App() {
         e.preventDefault();
         // tira o foco de botões para o Espaço não "clicar" neles também
         if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-        spin();
+        gavelAction();
       } else if (e.key.toLowerCase() === "j") {
         setPanel((v) => !v);
       } else if (e.key === "ArrowUp") {
@@ -369,6 +478,13 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  const tallyOf = (key) => {
+    if (!reveal) return null;
+    const other = key === "left" ? "right" : "left";
+    let state = "count";
+    if (reveal.done) state = reveal.winner === key ? "win" : reveal.winner === other ? "lose" : "tie";
+    return { count: reveal.shown[key], state };
+  };
   const fateOf = (key) => (!verdict ? null : verdict === key ? "condemned" : "spared");
   const lines = phase === "spinning" ? "neutral" : shout ? shout.side : null;
 
@@ -379,14 +495,35 @@ export default function App() {
         {lines && <div className={`speedlines speedlines--${lines}`} />}
         {verdict && <div className="verdict-flash" key={verdict} />}
 
-        <Evidence side={SIDES.left} photo={photos.left} spinning={spinning.left} fate={fateOf("left")} onZoom={setZoom} votes={showVotes ? host.tally.left : null} />
-        <Evidence side={SIDES.right} photo={photos.right} spinning={spinning.right} fate={fateOf("right")} onZoom={setZoom} votes={showVotes ? host.tally.right : null} />
+        {reveal && <div className={`reveal-dim ${reveal.done ? "reveal-dim--done" : ""}`} />}
+
+        {["left", "right"].map((key) => (
+          <Evidence
+            key={key}
+            side={SIDES[key]}
+            photo={photos[key]}
+            spinning={spinning[key]}
+            fate={fateOf(key)}
+            onZoom={setZoom}
+            tally={tallyOf(key)}
+          />
+        ))}
 
         <div className="judge">
-          <button className="gavel" onClick={spin} disabled={!canSpin} aria-label={round === 0 ? "Sortear acusados" : "Nova rodada"}>
+          <button
+            className="gavel"
+            onClick={gavelAction}
+            disabled={!canSpin || (reveal && !reveal.done)}
+            aria-label={canReveal ? "Revelar acusações" : round === 0 ? "Sortear acusados" : "Nova rodada"}
+          >
             <GavelIcon />
           </button>
-          <div className="judge__label">{round === 0 ? "Sortear" : "Nova rodada"}</div>
+          <div className="judge__label">{canReveal ? "Revelar" : round === 0 ? "Sortear" : "Nova rodada"}</div>
+          {phase === "debate" && host.players.length > 0 && !verdict && (
+            <div className="judge__votes" key={totalVotes}>
+              {totalVotes} {totalVotes === 1 ? "voto" : "votos"}
+            </div>
+          )}
         </div>
 
         <div className={`textbox ${boxVisible ? "" : "textbox--hidden"}`} aria-live="polite">

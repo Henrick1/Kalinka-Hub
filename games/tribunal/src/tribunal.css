@@ -308,9 +308,7 @@ button:disabled { cursor: default; }
 .player__dot { width: 12px; height: 12px; border-radius: 50%; background: #56607a; flex: none; }
 .player__dot--on { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
 .player__name { flex: 1; min-width: 0; font-size: 21px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.player__voted { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; font-size: 15px; font-weight: 700; color: #fff; border: 2px solid var(--ink); }
-.player__voted--left { background: var(--cereja); }
-.player__voted--right { background: var(--folha); }
+.player__voted { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; font-size: 15px; font-weight: 700; color: #fff; border: 2px solid var(--ink); background: #2f8a3e; }
 .player__mic { padding: 4px 10px 2px; border-radius: 8px; border: 2px solid rgba(255, 255, 255, .35); background: transparent; font-size: 15px; color: #b8c8f0; }
 .player__mic--on { background: #ffd34d; border-color: var(--ink); color: var(--ink); }
 .player__btn {
@@ -322,3 +320,47 @@ button:disabled { cursor: default; }
 .player__remove { width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: #8fa3d6; font-size: 22px; }
 .player__remove:hover { color: #ff9aa8; }
 .panel__reset { align-self: flex-start; padding: 6px 14px; border-radius: 8px; border: 2px solid rgba(255, 255, 255, .3); background: transparent; color: #b8c8f0; font-size: 16px; }
+
+/* ---------- revelação das acusações (Espaço no debate) ---------- */
+.judge__votes {
+  padding: 4px 14px 2px; border-radius: 99px; background: rgba(5, 12, 44, .75); border: 2px solid var(--gold);
+  font-size: 17px; font-weight: 700; color: #fbe7a6; animation: vote-pop .3s ease-out;
+}
+.reveal-dim {
+  position: absolute; inset: 0; z-index: 2 !important; pointer-events: none;
+  background: radial-gradient(ellipse 70% 80% at 50% 40%, rgba(3, 8, 30, .45), rgba(3, 8, 30, .85));
+  animation: dim-in .6s ease-out both;
+}
+@keyframes dim-in { from { opacity: 0; } }
+.stage:has(.reveal-dim) .evidence { z-index: 3 !important; }
+.stage:has(.reveal-dim) .judge { opacity: .35; }
+.tally {
+  position: absolute; left: 50%; bottom: 178px; z-index: 3; translate: -50% 0;
+  width: 150px; height: 150px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 30%, #fff3c4, var(--gold) 60%, #b8862c);
+  border: 5px solid var(--ink); box-shadow: inset 0 0 0 6px rgba(255, 246, 214, .6), 0 8px 0 var(--ink), 0 0 40px rgba(0, 0, 0, .5);
+  color: var(--ink); animation: tally-in .45s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+@keyframes tally-in { from { transform: scale(0) rotate(-20deg); } }
+.tally__n { font-family: "Archivo Black", sans-serif; font-size: 68px; line-height: .95; animation: tally-tick .25s ease-out; }
+@keyframes tally-tick { 40% { transform: scale(1.35); } }
+.tally__label { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.tally--count { animation: tally-in .45s cubic-bezier(.3, 1.6, .5, 1) both, tally-shiver .12s 2.4s linear infinite; }
+@keyframes tally-shiver { 25% { translate: calc(-50% - 2px) 1px; } 75% { translate: calc(-50% + 2px) -1px; } }
+.tally--win {
+  background: radial-gradient(circle at 50% 30%, #ffb3bd, #e8344f 60%, #8e0f22); color: #fff;
+  transform: scale(1.18); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1);
+}
+.tally--lose { filter: grayscale(.7) brightness(.75); transform: scale(.85); transition: transform .4s ease, filter .4s ease; }
+.tally__crown {
+  position: absolute; left: 50%; bottom: 360px; z-index: 3; translate: -50% 0; white-space: nowrap;
+  padding: 10px 26px 6px; border-radius: 14px; border: 5px solid #d4122f; rotate: -6deg;
+  font-family: "Archivo Black", sans-serif; font-size: 40px; letter-spacing: 2px; text-transform: uppercase; color: #d4122f;
+  background: rgba(255, 245, 245, .95); box-shadow: 0 8px 20px rgba(0, 0, 0, .4);
+  animation: stamp .4s cubic-bezier(.3, 1.5, .5, 1) both;
+}
+.stage:has(.reveal-dim--done) .evidence:has(.tally--win) .evidence__frame {
+  box-shadow: inset 0 0 0 7px #fff3b0, inset 0 0 0 10px var(--ink), 0 0 60px 16px rgba(255, 80, 100, .7);
+}
+.stage:has(.reveal-dim--done) .evidence:has(.tally--lose) { filter: brightness(.55) saturate(.6); transition: filter .5s; }

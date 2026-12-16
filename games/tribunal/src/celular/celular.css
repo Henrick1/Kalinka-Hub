@@ -106,4 +106,5 @@ button { cursor: pointer; color: inherit; }
   padding: 8px 22px 4px; border: 6px solid #d4122f; border-radius: 12px; rotate: -8deg;
   font-family: "Archivo Black", sans-serif; font-size: 38px; letter-spacing: 2px; color: #ff4d64; background: rgba(255, 255, 255, .1);
 }
-.result__name { font-size: 28px; font-weight: 700; }
+.result__name { font-size: 30px; font-weight: 700; text-align: center; }
+.result__title { font-family: "Archivo Black", sans-serif; font-size: 26px; letter-spacing: 1px; color: #fbe7a6; text-shadow: 0 3px 0 var(--ink); text-align: center; }

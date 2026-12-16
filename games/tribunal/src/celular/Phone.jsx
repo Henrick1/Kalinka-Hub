@@ -127,6 +127,26 @@ function Round({ state, me }) {
     );
   }
 
+  if (round.result) {
+    const { winner, left, right } = round.result;
+    return (
+      <div className="result">
+        {winner === "left" || winner === "right" ? (
+          <>
+            <div className="result__title">Mais acusado</div>
+            <div className="result__name">{round[winner]}</div>
+            <p className="status">
+              {Math.max(left, right)} a {Math.min(left, right)}
+            </p>
+          </>
+        ) : (
+          <div className="result__title">{winner === "tie" ? `Empate! ${left} a ${right}` : "Ninguém votou"}</div>
+        )}
+        {myVote && <p className="status">Você acusou {round[myVote]}.</p>}
+      </div>
+    );
+  }
+
   if (debaters?.includes(me.id)) {
     return (
       <div className="debating">
@@ -134,6 +154,16 @@ function Round({ state, me }) {
         <p className="status">
           Defenda {round.left} ou {round.right} na frente de todo mundo. Quem está debatendo não vota.
         </p>
+      </div>
+    );
+  }
+
+  if (!round.open) {
+    return (
+      <div className="result">
+        <div className="result__title">Votação encerrada</div>
+        <p className="status">Contando as acusações na TV…</p>
+        {myVote && <p className="status">Você acusou {round[myVote]}.</p>}
       </div>
     );
   }

@@ -57,7 +57,12 @@ A TV mostra um QR code na tela inicial (e no painel J). Quem escanear abre
 - aparece o nome e os pontos da própria pessoa (sem placar geral);
 - durante o debate, quem **não** está debatendo vota em quem é o culpado
   (Acusado 1 ou 2); o voto pode mudar até sair o veredito;
-- os votos aparecem em tempo real na aba de cada acusado na TV.
+- na TV aparece só o total de votos (embaixo do martelo), para não estragar o suspense.
+
+**Revelar as acusações (Espaço ou martelo durante o debate):** a votação fecha, a sala
+escurece, rufam os tambores e os dois contadores sobem juntos. No empate, o coração bate;
+depois o lado mais acusado dispara e ganha o carimbo "MAIS ACUSADO". Os celulares mostram o
+resultado. O próximo Espaço começa a nova rodada (as setas ← / → ainda condenam alguém).
 
 Na TV, aperte **J**, marque **Debate** nos dois jogadores que estão debatendo
 (eles não votam naquela rodada) e use **+ / −** para dar ou tirar pontos.

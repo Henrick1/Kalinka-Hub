@@ -67,7 +67,11 @@ export function PlayersPanel({ open, host, onClose }) {
               <li key={p.id} className={`player ${debating ? "player--debating" : ""}`}>
                 <span className={`player__dot ${host.online.includes(p.id) ? "player__dot--on" : ""}`} />
                 <span className="player__name">{p.name}</span>
-                {voted && <span className={`player__voted player__voted--${voted}`}>{voted === "left" ? "1" : "2"}</span>}
+                {voted && (
+                  <span className="player__voted" title="Já votou">
+                    ✓
+                  </span>
+                )}
                 <button
                   className={`player__mic ${debating ? "player__mic--on" : ""}`}
                   onClick={() => host.toggleDebater(p.id)}
