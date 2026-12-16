@@ -98,13 +98,3 @@ button { cursor: pointer; color: inherit; }
   font-family: "Archivo Black", sans-serif; font-size: 38px; letter-spacing: 2px; color: #ff4d64; background: rgba(255, 255, 255, .1);
 }
 .result__name { font-size: 28px; font-weight: 700; }
-
-/* placar */
-.board { padding: 14px; border-radius: 18px; background: rgba(5, 12, 44, .6); border: 2px solid rgba(232, 196, 106, .4); }
-.board__title { margin: 0 0 10px; font-family: "Archivo Black", sans-serif; font-size: 20px; letter-spacing: 2px; color: #fbe7a6; }
-.board__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.board__row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, .06); }
-.board__row--me { background: rgba(232, 196, 106, .25); outline: 2px solid var(--gold); }
-.board__pos { width: 24px; text-align: center; font-weight: 700; color: #9fb4e6; }
-.board__name { flex: 1; min-width: 0; font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.board__pts { font-size: 20px; font-weight: 700; color: #fbe7a6; }

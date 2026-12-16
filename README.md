@@ -54,7 +54,7 @@ defender a sua foto.
 A TV mostra um QR code na tela inicial (e no painel J). Quem escanear abre
 `games/tribunal/celular.html?sala=XXXX`, digita o nome e entra no jogo. No celular:
 
-- aparece o placar com os pontos de todo mundo;
+- aparece o nome e os pontos da própria pessoa (sem placar geral);
 - durante o debate, quem **não** está debatendo vota em quem é o culpado
   (Acusado 1 ou 2); o voto pode mudar até sair o veredito;
 - os votos aparecem em tempo real na aba de cada acusado na TV.

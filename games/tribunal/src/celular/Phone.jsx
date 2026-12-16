@@ -1,5 +1,5 @@
 // Tela do celular: entrar no jogo com um nome, votar entre os dois acusados
-// (quem não está debatendo) e ver o placar. A TV é quem manda no estado.
+// (quem não está debatendo). Não mostra placar. A TV é quem manda no estado.
 import { useEffect, useRef, useState } from "react";
 import { cleanCode, cleanName, newId, openRoom } from "../net/room.js";
 import { PHOTOS } from "../photos.js";
@@ -160,24 +160,6 @@ function Round({ state, me }) {
   );
 }
 
-function Scoreboard({ players, meId }) {
-  const sorted = [...players].sort((a, b) => b.points - a.points);
-  return (
-    <section className="board">
-      <h2 className="board__title">Placar</h2>
-      <ol className="board__list">
-        {sorted.map((p, i) => (
-          <li key={p.id} className={`board__row ${p.id === meId ? "board__row--me" : ""}`}>
-            <span className="board__pos">{i + 1}</span>
-            <span className="board__name">{p.name}</span>
-            <span className="board__pts">{p.points}</span>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
 export default function Phone() {
   const [code, setCode] = useState(() => cleanCode(new URLSearchParams(location.search).get("sala")) || "");
   const [name, setName] = useState(() => store.get("ck-name") || "");
@@ -273,8 +255,6 @@ export default function Phone() {
       )}
 
       <section className="phone__body">{body}</section>
-
-      {me && state && state.players.length > 0 && <Scoreboard players={state.players} meId={myId} />}
 
       {validCode && <footer className="phone__foot">Sala {code}</footer>}
     </main>
