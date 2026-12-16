@@ -164,9 +164,14 @@ button:disabled { cursor: default; }
 .trapdoor {
   position: absolute; left: 30px; right: 30px; top: 560px; height: 150px; z-index: -1; border-radius: 50%;
   background: radial-gradient(closest-side, #000 60%, #1a0b03 85%, transparent);
-  transform: scaleY(0); animation: trapdoor .25s 1s ease-out forwards;
+  transform: scaleY(0); opacity: 0; animation: trapdoor 1.4s 1s ease-in-out forwards;
 }
-@keyframes trapdoor { to { transform: scaleY(1); } }
+/* abre antes da queda e fecha logo depois que o card some, sem deixar sombra */
+@keyframes trapdoor {
+  0% { transform: scaleY(0); opacity: 1; }
+  18%, 72% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(0); opacity: 0; }
+}
 .evidence--spared .evidence__frame { animation: spared 1.6s 1.6s ease-in-out infinite alternate; }
 @keyframes spared {
   to { box-shadow: inset 0 0 0 7px #fff3b0, inset 0 0 0 10px var(--ink), 0 8px 0 rgba(42, 19, 6, .5), 0 0 40px 10px rgba(255, 214, 102, .65); }
