@@ -152,6 +152,7 @@ function TitleScreen({ leaving, onStart }) {
 function Evidence({ side, photo, spinning, fate, onZoom }) {
   return (
     <section className={`evidence ${side.className} ${fate ? `evidence--${fate}` : ""}`}>
+      <div className="evidence__body">
       <div className="evidence__tab">{side.proof}</div>
       <button
         className={`evidence__frame ${spinning ? "evidence__frame--spinning" : ""}`}
@@ -185,7 +186,14 @@ function Evidence({ side, photo, spinning, fate, onZoom }) {
           </span>
         )}
       </button>
-      {fate === "condemned" && <div className="trapdoor" aria-hidden="true" />}
+      </div>
+      {fate === "condemned" && (
+        <div className="trapdoor" aria-hidden="true">
+          <span className="trapdoor__hole" />
+          <span className="trapdoor__flap trapdoor__flap--l" />
+          <span className="trapdoor__flap trapdoor__flap--r" />
+        </div>
+      )}
     </section>
   );
 }
