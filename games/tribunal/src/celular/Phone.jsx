@@ -244,13 +244,17 @@ export default function Phone() {
 
       {me && (
         <div className="me">
-          <span className="me__name">{me.name}</span>
-          <span className="me__pts">
-            {me.points} {Math.abs(me.points) === 1 ? "ponto" : "pontos"}
-          </span>
-          <button className="me__edit" onClick={() => setWantJoin(false)}>
-            Trocar nome
-          </button>
+          <div className="me__coin" aria-label={`${me.points} pontos`}>
+            <b className="me__pts">{me.points}</b>
+            <span className="me__unit">{Math.abs(me.points) === 1 ? "ponto" : "pontos"}</span>
+          </div>
+          <div className="me__info">
+            <span className="me__label">Jogador</span>
+            <span className="me__name">{me.name}</span>
+            <button className="me__edit" onClick={() => setWantJoin(false)}>
+              Trocar nome
+            </button>
+          </div>
         </div>
       )}
 
