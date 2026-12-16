@@ -16,19 +16,13 @@ export function TribunalTile() {
   );
 }
 
-export function TribunalBanner({ game }) {
+export function TribunalBanner() {
   return (
     <div className="tb-cover tb-banner">
       <div className="tb-cover__lines" />
       <div className="tb-cover__glow" />
       <div className="tb-cover__floor" />
       <Logo className="tb-banner__logo" />
-      <div className="tb-banner__edition">{game.edition}</div>
-      <div className="tb-banner__tags">
-        {game.tags.map((t) => (
-          <span key={t}>{t}</span>
-        ))}
-      </div>
     </div>
   );
 }
