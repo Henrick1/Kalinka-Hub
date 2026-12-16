@@ -44,8 +44,34 @@ defender a sua foto.
   juiz aparece por cima da tela e some sozinha depois.
 - **Objection! (Q / P):** atalho de teclado para o grande momento do jogo, com balão,
   flash, linhas de velocidade, tela tremendo e som.
-- **Veredito (← / →):** condena o acusado da esquerda ou da direita, que cai pelo alçapão.
+- **Veredito (← / →):** condena o acusado da esquerda ou da direita, que cai para fora da tela.
 - **Comandos (↑):** abre e fecha a gaveta com a lista de comandos.
+- **Jogadores (J):** abre o painel de jogadores: pontos (+ / −), quem está debatendo,
+  quem já votou, remover jogador e zerar pontos.
+
+### Celulares: jogadores, pontos e votação
+
+A TV mostra um QR code na tela inicial (e no painel J). Quem escanear abre
+`games/tribunal/celular.html?sala=XXXX`, digita o nome e entra no jogo. No celular:
+
+- aparece o placar com os pontos de todo mundo;
+- durante o debate, quem **não** está debatendo vota em quem é o culpado
+  (Acusado 1 ou 2); o voto pode mudar até sair o veredito;
+- os votos aparecem em tempo real na aba de cada acusado na TV.
+
+Na TV, aperte **J**, marque **Debate** nos dois jogadores que estão debatendo
+(eles não votam naquela rodada) e use **+ / −** para dar ou tirar pontos.
+Debatedores e votos zeram a cada nova rodada; jogadores e pontos ficam salvos na TV.
+
+A conexão usa só o tempo real (Realtime) do Supabase, sem tabelas: a TV é quem
+guarda tudo e manda o estado para os celulares. O endereço e a chave pública do
+projeto ficam em `games/tribunal/src/net/room.js`.
+
+### Publicar (GitHub Pages)
+
+Os celulares precisam de um link público. O workflow `.github/workflows/deploy.yml`
+publica o site no GitHub Pages a cada push na `main`. Com o repositório público,
+vá em **Settings > Pages** e escolha **Source: GitHub Actions** (uma vez só).
 - Clique na foto para ampliar.
 - **Logo:** `src/art/court-kalinka-logo.webp` (fundo transparente), usado no card e na capa.
 

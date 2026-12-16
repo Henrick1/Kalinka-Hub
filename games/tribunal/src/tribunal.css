@@ -201,7 +201,7 @@ button:disabled { cursor: default; }
 
 /* ---------- tela inicial ---------- */
 .title {
-  position: absolute; inset: 0; z-index: 9 !important; padding: 0; border: 0; overflow: hidden; cursor: pointer;
+  position: absolute; inset: 0; z-index: 9 !important; overflow: hidden;
   background: linear-gradient(160deg, #081443 0%, #17378f 52%, #081443 100%);
 }
 .title > span, .title > img { position: absolute; pointer-events: none; }
@@ -228,7 +228,7 @@ button:disabled { cursor: default; }
 }
 .title__floor { left: 0; right: 0; bottom: 0; height: 92px; background: linear-gradient(180deg, #6b3a18, #3c1e0b); border-top: 5px solid #e8c46a; }
 .title__logo {
-  left: 50%; top: 110px; width: 900px; margin-left: -450px;
+  left: 50%; top: 110px; width: 860px; margin-left: -460px;
   filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .4));
   animation: logo-in .9s cubic-bezier(.2, 1.4, .4, 1) both, logo-float 3.5s 1s ease-in-out infinite alternate;
 }
@@ -242,3 +242,83 @@ button:disabled { cursor: default; }
 @media (prefers-reduced-motion: reduce) {
   .title__rays, .title__lines, .title__logo { animation: none; }
 }
+
+/* botão invisível que cobre a tela inicial (clique para começar) */
+.title__start { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.title__start:focus-visible { outline: none; }
+
+/* ---------- QR code para entrar pelo celular ---------- */
+.qr {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 10px 8px; border-radius: 16px;
+  background: #fff; border: 4px solid var(--ink); box-shadow: 0 0 0 4px var(--gold), 0 10px 20px rgba(0, 0, 0, .35);
+}
+.qr__img { display: block; width: 150px; height: 150px; image-rendering: pixelated; }
+.qr__code { font-size: 20px; font-weight: 700; color: #081443; letter-spacing: 1px; line-height: 1; }
+.qr__code b { letter-spacing: 4px; }
+.title__qr { position: absolute; right: 22px; bottom: 112px; z-index: 2; animation: press-in .5s .9s ease-out both; }
+@keyframes press-in { from { opacity: 0; transform: translateY(20px); } }
+.title--leaving .title__qr, .title--leaving .lobby { animation: none; opacity: 0; transition: opacity .2s; }
+
+/* jogadores que já entraram, no chão da tela inicial */
+.lobby {
+  position: absolute; left: 24px; right: 230px; bottom: 0; height: 92px; z-index: 2; margin: 0; padding: 0; list-style: none;
+  display: flex; flex-wrap: wrap; align-content: center; gap: 8px; overflow: hidden;
+}
+.lobby__chip {
+  padding: 5px 14px 3px; border-radius: 99px; background: linear-gradient(180deg, #fbe7a6, var(--gold) 55%, #c99a3a);
+  border: 2px solid var(--ink); font-size: 18px; font-weight: 700; color: var(--ink);
+  animation: chip-in .35s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+.lobby__chip--away { filter: grayscale(.8) brightness(.8); }
+@keyframes chip-in { from { transform: scale(0); } }
+
+/* votos na aba de cada acusado */
+.evidence__votes {
+  position: absolute; top: 0; right: 16px; padding: 3px 16px 2px; border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, #fbe7a6, var(--gold)); border: 3px solid var(--ink); border-bottom: 0;
+  font-size: 20px; font-weight: 700; color: var(--ink); animation: vote-pop .3s ease-out;
+}
+@keyframes vote-pop { 40% { transform: scale(1.18); } }
+
+/* ---------- painel de jogadores e pontos (tecla J) ---------- */
+.panel {
+  position: absolute; top: 0; right: 0; bottom: 0; z-index: 8 !important; width: 560px; padding: 20px 22px;
+  display: flex; flex-direction: column; gap: 14px;
+  background: linear-gradient(180deg, #17378f, #081443); border-left: 4px solid var(--ink);
+  box-shadow: inset 4px 0 0 var(--gold), -12px 0 30px rgba(0, 0, 0, .45);
+  transform: translateX(105%); visibility: hidden;
+  transition: transform .35s cubic-bezier(.3, 1.2, .5, 1), visibility 0s .35s;
+}
+.panel--open { transform: translateX(0); visibility: visible; transition: transform .35s cubic-bezier(.3, 1.2, .5, 1), visibility 0s; }
+.panel__head { display: flex; align-items: center; justify-content: space-between; }
+.panel__title { margin: 0; font-family: "Archivo Black", sans-serif; font-size: 30px; letter-spacing: 2px; color: #fbe7a6; text-shadow: 0 3px 0 var(--ink); }
+.panel__close { width: 40px; height: 40px; border-radius: 10px; border: 2px solid var(--ink); background: var(--gold); font-size: 28px; line-height: 1; color: var(--ink); }
+.panel__join { display: flex; align-items: center; gap: 16px; }
+.qr--small .qr__img { width: 108px; height: 108px; }
+.qr--small .qr__code { font-size: 16px; }
+.panel__hint { margin: 0; font-size: 19px; line-height: 1.3; color: #dfe9ff; }
+.panel__offline { color: #ff9aa8; }
+.panel__empty { margin: 10px 0 0; font-size: 20px; color: #b8c8f0; }
+.panel__list { list-style: none; margin: 0; padding: 0 4px 0 0; display: grid; gap: 8px; overflow-y: auto; flex: 1; align-content: start; }
+.player {
+  display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 12px;
+  background: rgba(5, 12, 44, .5); border: 2px solid rgba(232, 196, 106, .35);
+}
+.player--debating { border-color: #ffd34d; background: rgba(255, 211, 77, .12); }
+.player__dot { width: 12px; height: 12px; border-radius: 50%; background: #56607a; flex: none; }
+.player__dot--on { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+.player__name { flex: 1; min-width: 0; font-size: 21px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player__voted { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; font-size: 15px; font-weight: 700; color: #fff; border: 2px solid var(--ink); }
+.player__voted--left { background: var(--cereja); }
+.player__voted--right { background: var(--folha); }
+.player__mic { padding: 4px 10px 2px; border-radius: 8px; border: 2px solid rgba(255, 255, 255, .35); background: transparent; font-size: 15px; color: #b8c8f0; }
+.player__mic--on { background: #ffd34d; border-color: var(--ink); color: var(--ink); }
+.player__btn {
+  width: 34px; height: 34px; border-radius: 8px; border: 2px solid var(--ink); font-size: 22px; line-height: 1; font-weight: 700; color: var(--ink);
+  background: linear-gradient(180deg, #fff6d6, var(--gold)); box-shadow: 0 3px 0 var(--ink);
+}
+.player__btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.player__points { min-width: 44px; text-align: center; font-size: 24px; font-weight: 700; color: #fbe7a6; }
+.player__remove { width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: #8fa3d6; font-size: 22px; }
+.player__remove:hover { color: #ff9aa8; }
+.panel__reset { align-self: flex-start; padding: 6px 14px; border-radius: 8px; border: 2px solid rgba(255, 255, 255, .3); background: transparent; color: #b8c8f0; font-size: 16px; }

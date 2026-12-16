@@ -4,6 +4,8 @@ import * as sfx from "./sound.js";
 import Courtroom from "./Courtroom.jsx";
 import ObjectionBurst from "../../../src/art/Objection.jsx";
 import LOGO from "../../../src/art/court-kalinka-logo.webp";
+import { useHost } from "./net/useHost.js";
+import { JoinQR, LobbyPlayers, PlayersPanel } from "./net/Players.jsx";
 
 const STAGE_W = 1280;
 const STAGE_H = 720;
@@ -108,6 +110,7 @@ const COMMANDS = [
   { keys: ["Q"], label: "Objection! do acusado 1" },
   { keys: ["P"], label: "Objection! do acusado 2" },
   { keys: ["Clique"], label: "Ampliar a foto" },
+  { keys: ["J"], label: "Jogadores, pontos e votação" },
   { keys: ["↑"], label: "Abrir / fechar os comandos" },
 ];
 
@@ -135,24 +138,32 @@ function CommandDrawer({ open }) {
 }
 
 // Tela inicial: fundo azul da capa com raios girando, linhas de ação e o logo do jogo.
-function TitleScreen({ leaving, onStart }) {
+function TitleScreen({ leaving, onStart, host }) {
   return (
-    <button className={`title ${leaving ? "title--leaving" : ""}`} onClick={onStart} aria-label="Começar">
+    <div className={`title ${leaving ? "title--leaving" : ""}`}>
+      <button className="title__start" onClick={onStart} aria-label="Começar" />
       <span className="title__rays" />
       <span className="title__lines" />
       <span className="title__glow" />
       <span className="title__drape" />
       <span className="title__floor" />
       <img className="title__logo" src={LOGO} alt="Court Kalinka" draggable="false" />
-    </button>
+      <JoinQR code={host.code} className="title__qr" />
+      <LobbyPlayers players={host.players} online={host.online} />
+    </div>
   );
 }
 
 // fate: "condemned" (o lado executado), "spared" (o outro) ou null
-function Evidence({ side, photo, spinning, fate, onZoom }) {
+function Evidence({ side, photo, spinning, fate, onZoom, votes }) {
   return (
     <section className={`evidence ${side.className} ${fate ? `evidence--${fate}` : ""}`}>
       <div className="evidence__tab">{side.proof}</div>
+      {votes != null && (
+        <div className="evidence__votes" key={votes}>
+          {votes} {votes === 1 ? "voto" : "votos"}
+        </div>
+      )}
       <button
         className={`evidence__frame ${spinning ? "evidence__frame--spinning" : ""}`}
         onClick={() => onZoom(photo)}
@@ -207,6 +218,16 @@ export default function App() {
   const [verdict, setVerdict] = useState(null); // "left" | "right"
   const [drawer, setDrawer] = useState(false);
   const [screen, setScreen] = useState("title"); // title | leaving | game
+  const [panel, setPanel] = useState(false);
+  const [accused, setAccused] = useState({ left: null, right: null });
+  const host = useHost({
+    n: round,
+    phase,
+    left: phase === "debate" ? accused.left : null,
+    right: phase === "debate" ? accused.right : null,
+    verdict,
+  });
+  const showVotes = phase === "debate" && host.players.length > 0;
 
   const [dialogue, dialogueDone] = useTypewriter(message);
   const canSpin = PHOTOS.length >= 2 && phase !== "spinning";
@@ -270,6 +291,7 @@ export default function App() {
       a = bag.current.draw();
       b = bag.current.draw(a);
     }
+    setAccused({ left: a.name, right: b.name });
     spinSide("left", a, 20);
     spinSide("right", b, 27, () => {
       setPhase("debate");
@@ -325,6 +347,8 @@ export default function App() {
         // tira o foco de botões para o Espaço não "clicar" neles também
         if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
         spin();
+      } else if (e.key.toLowerCase() === "j") {
+        setPanel((v) => !v);
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         setDrawer((d) => !d);
@@ -355,8 +379,8 @@ export default function App() {
         {lines && <div className={`speedlines speedlines--${lines}`} />}
         {verdict && <div className="verdict-flash" key={verdict} />}
 
-        <Evidence side={SIDES.left} photo={photos.left} spinning={spinning.left} fate={fateOf("left")} onZoom={setZoom} />
-        <Evidence side={SIDES.right} photo={photos.right} spinning={spinning.right} fate={fateOf("right")} onZoom={setZoom} />
+        <Evidence side={SIDES.left} photo={photos.left} spinning={spinning.left} fate={fateOf("left")} onZoom={setZoom} votes={showVotes ? host.tally.left : null} />
+        <Evidence side={SIDES.right} photo={photos.right} spinning={spinning.right} fate={fateOf("right")} onZoom={setZoom} votes={showVotes ? host.tally.right : null} />
 
         <div className="judge">
           <button className="gavel" onClick={spin} disabled={!canSpin} aria-label={round === 0 ? "Sortear acusados" : "Nova rodada"}>
@@ -380,7 +404,9 @@ export default function App() {
 
         <CommandDrawer open={drawer} />
 
-        {screen !== "game" && <TitleScreen leaving={screen === "leaving"} onStart={start} />}
+        <PlayersPanel open={panel} host={host} onClose={() => setPanel(false)} />
+
+        {screen !== "game" && <TitleScreen leaving={screen === "leaving"} onStart={start} host={host} />}
 
         {zoom && (
           <button className="lightbox" onClick={() => setZoom(null)} aria-label="Fechar foto ampliada">
