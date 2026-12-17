@@ -49,7 +49,11 @@ function pickDefenders(players, online, counts, avoid) {
 }
 
 // round: { n, phase, left, right, verdict } vindos do jogo
-export function useHost(round) {
+// onTomato({ side, name }): chamado quando alguém joga um tomate num acusado
+export function useHost(round, { onTomato } = {}) {
+  const tomatoCb = useRef(onTomato);
+  tomatoCb.current = onTomato;
+  const lastThrow = useRef({});
   const [code] = useState(() => {
     const saved = load("ck-room", null);
     if (saved) return saved;
@@ -74,7 +78,9 @@ export function useHost(round) {
   // a votação fica aberta durante o debate, até sair o veredito
   const open = round.phase === "debate" && !round.verdict && !round.closed;
   const live = useRef({});
-  live.current = { players, debaters, open, kicked, online, defended, defenders };
+  // tomates valem durante o debate, até sair o veredito (mesmo com a votação fechada)
+  const throwing = round.phase === "debate" && !round.verdict;
+  live.current = { players, debaters, open, kicked, online, defended, defenders, throwing };
 
   useEffect(() => save("ck-players", players), [players]);
   useEffect(() => save("ck-defended", defended), [defended]);
@@ -132,6 +138,17 @@ export function useHost(round) {
             return [...list, { id, name: n, points: 0 }];
           });
         },
+        tomato: ({ id, side }) => {
+          const { players: ps, debaters: ds, throwing: ok } = live.current;
+          if (!ok || (side !== "left" && side !== "right") || ds.includes(id)) return;
+          const player = ps.find((p) => p.id === id);
+          if (!player) return;
+          // no máximo um tomate a cada 0,7 s por celular
+          const now = Date.now();
+          if (now - (lastThrow.current[id] ?? 0) < 700) return;
+          lastThrow.current[id] = now;
+          tomatoCb.current?.({ side, name: player.name });
+        },
         vote: ({ id, side }) => {
           const { players: ps, debaters: ds, open: isOpen } = live.current;
           if (!isOpen || (side !== "left" && side !== "right")) return;
@@ -149,13 +166,13 @@ export function useHost(round) {
   const state = useMemo(
     () => ({
       players,
-      round: { n: round.n, phase: round.phase, left: round.left, right: round.right, verdict: round.verdict, open, result: round.result },
+      round: { n: round.n, phase: round.phase, left: round.left, right: round.right, verdict: round.verdict, open, result: round.result, throwing },
       debaters,
       defenders,
       votes,
       kicked,
     }),
-    [players, round.n, round.phase, round.left, round.right, round.verdict, round.result, open, debaters, defenders, votes, kicked]
+    [players, round.n, round.phase, round.left, round.right, round.verdict, round.result, open, throwing, debaters, defenders, votes, kicked]
   );
   const stateRef = useRef(state);
   stateRef.current = state;

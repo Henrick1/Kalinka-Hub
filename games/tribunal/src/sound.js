@@ -55,3 +55,35 @@ export const trapdoor = () => {
   tone(1400, 0.9, { volume: 0.05, type: "sine", slide: 180, delay: 0.1 });
   tone(70, 0.45, { volume: 0.3, type: "triangle", slide: 35, delay: 0.95 });
 };
+
+// Ruído filtrado: base do vento do tomate voando e do "splash" quando estoura.
+function noise(duration, { volume = 0.2, delay = 0, from = 800, to = 800, q = 1 } = {}) {
+  try {
+    const c = audio();
+    const t = c.currentTime + delay;
+    const buf = c.createBuffer(1, Math.ceil(c.sampleRate * duration), c.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    const filter = c.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.Q.value = q;
+    filter.frequency.setValueAtTime(from, t);
+    filter.frequency.exponentialRampToValueAtTime(to, t + duration);
+    const gain = c.createGain();
+    gain.gain.setValueAtTime(volume, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+    src.connect(filter).connect(gain).connect(c.destination);
+    src.start(t);
+    src.stop(t + duration);
+  } catch {
+    /* sem áudio */
+  }
+}
+// Tomate: vento passando e o estouro molhado.
+export const whoosh = () => noise(0.55, { volume: 0.12, from: 2400, to: 500, q: 0.8 });
+export const splat = () => {
+  noise(0.28, { volume: 0.5, from: 900, to: 160, q: 0.7 });
+  tone(110, 0.16, { volume: 0.22, type: "sine", slide: 45 });
+};

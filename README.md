@@ -58,6 +58,10 @@ A TV mostra um QR code na tela inicial (e no painel J). Quem escanear abre
 - aparece o nome e os pontos da própria pessoa (sem placar geral);
 - durante o debate, quem **não** está defendendo vota em quem é o culpado
   (Acusado 1 ou 2); o voto pode mudar até sair o veredito;
+- durante o debate, quem não está defendendo também pode **jogar tomates** em cada acusado:
+  na TV o tomate sai da tela em direção ao card, gira em arco, estoura e deixa uma mancha
+  com o nome de quem jogou, que escorre e some em alguns segundos (no máximo um tomate a
+  cada 0,7 s por celular; acaba no veredito);
 - na TV aparece só o total de votos (embaixo do martelo), para não estragar o suspense.
 
 **Revelar as acusações (Espaço ou martelo durante o debate):** a votação fecha, a sala

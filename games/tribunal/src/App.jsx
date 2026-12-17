@@ -5,6 +5,7 @@ import Courtroom from "./Courtroom.jsx";
 import ObjectionBurst from "../../../src/art/Objection.jsx";
 import LOGO from "../../../src/art/court-kalinka-logo.webp";
 import { useHost } from "./net/useHost.js";
+import { FlyingTomato, SPLAT_MS, Splat } from "./Tomatoes.jsx";
 import { JoinQR, LobbyPlayers, PlayersPanel } from "./net/Players.jsx";
 
 const STAGE_W = 1280;
@@ -167,9 +168,9 @@ function TitleScreen({ leaving, onStart, host }) {
 }
 
 // fate: "condemned" (o lado executado), "spared" (o outro) ou null
-function Evidence({ side, photo, spinning, fate, onZoom, tally, defender }) {
+function Evidence({ side, photo, spinning, fate, onZoom, tally, defender, splats, hit }) {
   return (
-    <section className={`evidence ${side.className} ${fate ? `evidence--${fate}` : ""}`}>
+    <section className={`evidence ${side.className} ${fate ? `evidence--${fate}` : ""} ${hit ? "evidence--hit" : ""}`}>
       <div className="evidence__tab">{side.proof}</div>
       {defender && (
         <div className="evidence__defender" key={defender}>
@@ -203,6 +204,13 @@ function Evidence({ side, photo, spinning, fate, onZoom, tally, defender }) {
           </>
         ) : (
           <span className="evidence__empty">?</span>
+        )}
+        {splats.length > 0 && (
+          <span className="splats">
+            {splats.map((s) => (
+              <Splat key={s.id} s={s} />
+            ))}
+          </span>
         )}
         {tally && (
           <span className={`tally tally--${tally.state}`}>
@@ -249,6 +257,45 @@ export default function App() {
     () => (reveal?.done ? { left: reveal.final.left, right: reveal.final.right, winner: reveal.winner } : null),
     [reveal]
   );
+  // Tomates: voando pelo palco e manchas grudadas em cada card
+  const [flying, setFlying] = useState([]);
+  const [splats, setSplats] = useState({ left: [], right: [] });
+  const [hit, setHit] = useState({ left: 0, right: 0 });
+  const tomatoId = useRef(1);
+  const throwTomato = ({ side, name }) => {
+    const frame = document.querySelector(`.${SIDES[side].className} .evidence__frame`);
+    const stage = frame?.closest(".stage");
+    if (!frame || !stage) return;
+    const f = frame.getBoundingClientRect();
+    const st = stage.getBoundingClientRect();
+    const k = st.width / STAGE_W;
+    const lx = 70 + Math.random() * (f.width / k - 140);
+    const ly = 90 + Math.random() * (f.height / k - 200);
+    const t = {
+      id: tomatoId.current++,
+      side,
+      name,
+      lx,
+      ly,
+      x: (f.left - st.left) / k + lx,
+      y: (f.top - st.top) / k + ly,
+      sx: STAGE_W / 2 + (Math.random() - 0.5) * 520,
+      sy: STAGE_H + 220,
+      spin: (Math.random() < 0.5 ? -1 : 1) * (360 + Math.random() * 360),
+    };
+    setFlying((list) => [...list.slice(-16), t]);
+    sfx.whoosh();
+  };
+  const landTomato = (t) => {
+    setFlying((list) => list.filter((x) => x.id !== t.id));
+    sfx.splat();
+    const s = { id: t.id, x: t.lx, y: t.ly, name: t.name, rot: Math.random() * 360, size: 180 + Math.random() * 70 };
+    setSplats((all) => ({ ...all, [t.side]: [...all[t.side].slice(-14), s] }));
+    setHit((h) => ({ ...h, [t.side]: t.id }));
+    later(() => setHit((h) => (h[t.side] === t.id ? { ...h, [t.side]: 0 } : h)), 300);
+    later(() => setSplats((all) => ({ ...all, [t.side]: all[t.side].filter((x) => x.id !== s.id) })), SPLAT_MS);
+  };
+
   const host = useHost({
     n: round,
     phase,
@@ -257,7 +304,7 @@ export default function App() {
     verdict,
     closed: !!reveal,
     result,
-  });
+  }, { onTomato: throwTomato });
   const totalVotes = host.tally.left + host.tally.right;
   const canReveal = phase === "debate" && !verdict && !reveal && host.players.length > 0;
 
@@ -309,6 +356,8 @@ export default function App() {
     setVerdict(null);
     setReveal(null);
     setZoom(null);
+    setFlying([]);
+    setSplats({ left: [], right: [] });
     setPhase("spinning");
     setRound((r) => r + 1);
     say("Juiz", MSG.spinning());
@@ -513,6 +562,8 @@ export default function App() {
             onZoom={setZoom}
             tally={tallyOf(key)}
             defender={phase === "debate" ? host.players.find((p) => p.id === host.defenders[key])?.name : null}
+            splats={splats[key]}
+            hit={hit[key]}
           />
         ))}
 
@@ -538,6 +589,10 @@ export default function App() {
           <p className="textbox__text">{dialogue}</p>
           {dialogueDone && <span className="textbox__next" aria-hidden="true" />}
         </div>
+
+        {flying.map((t) => (
+          <FlyingTomato key={t.id} t={t} onLand={landTomato} />
+        ))}
 
         {shout && (
           <div className={`shout shout--${shout.side}`} key={shout.id}>

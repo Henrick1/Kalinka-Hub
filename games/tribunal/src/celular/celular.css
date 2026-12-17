@@ -87,7 +87,7 @@ button { cursor: pointer; color: inherit; }
 .vote__tab { padding: 6px 4px 4px; font-size: 16px; font-weight: 700; color: #fff; background: var(--side); }
 .vote--left { --side: var(--cereja); }
 .vote--right { --side: var(--folha); }
-.vote__photo { display: block; aspect-ratio: 4 / 5; background: #0b1a52; margin: 0 4px; }
+.vote__photo { display: block; aspect-ratio: 1; background: #0b1a52; margin: 0 4px; }
 .vote__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .vote__q { display: grid; place-items: center; height: 100%; font-size: 60px; color: rgba(232, 196, 106, .4); }
 .vote__name { padding: 8px 6px 10px; font-size: 18px; font-weight: 700; line-height: 1.15; color: var(--ink); background: linear-gradient(180deg, #fbe7a6, var(--gold)); margin: 0 4px 4px; border-radius: 0 0 8px 8px; }
@@ -112,3 +112,19 @@ button { cursor: pointer; color: inherit; }
 .debating { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .debating__photo { width: 160px; height: 160px; object-fit: cover; border-radius: 14px; border: 3px solid #ffd34d; background: #081443; }
 .status--win { color: #8be08f; font-weight: 700; }
+
+/* tomates: dois botões, um para cada acusado */
+.tomatoes { margin-top: 18px; padding: 14px 12px 12px; border-radius: 18px; background: rgba(216, 30, 18, .14); border: 2px dashed rgba(255, 120, 100, .5); }
+.tomatoes__title { margin: 0 0 10px; text-align: center; font-family: "Archivo Black", sans-serif; font-size: 22px; letter-spacing: 1px; color: #ff8a73; text-shadow: 0 2px 0 var(--ink); }
+.tomatoes__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.toss {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 6px 10px;
+  border-radius: 14px; border: 3px solid var(--ink); background: linear-gradient(180deg, #ffe2d6, #ffb9a3); color: var(--ink);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .45); transition: transform .1s ease;
+}
+.toss:active { transform: translateY(3px) scale(.97); box-shadow: 0 2px 0 rgba(0, 0, 0, .45); }
+.toss:disabled { filter: saturate(.6); }
+.toss__tomato { scale: .8; }
+.toss__name { font-size: 16px; font-weight: 700; line-height: 1.1; }
+.toss__shot { position: absolute; left: 50%; top: 14px; margin-left: -36px; pointer-events: none; animation: toss-up .65s cubic-bezier(.3, .6, .6, 1) forwards; }
+@keyframes toss-up { to { transform: translateY(-260px) scale(.3) rotate(320deg); opacity: 0; } }

@@ -2,6 +2,7 @@
 // (quem não está debatendo). Não mostra placar. A TV é quem manda no estado.
 import { useEffect, useRef, useState } from "react";
 import { cleanCode, cleanName, newId, openRoom } from "../net/room.js";
+import { Tomato } from "../Tomatoes.jsx";
 import { PHOTOS } from "../photos.js";
 import EMBLEM from "../../../../src/art/cereja-tribunal.svg";
 
@@ -105,6 +106,40 @@ function VoteButton({ side, name, chosen, onVote }) {
   );
 }
 
+// Jogar tomate num acusado (quem não está defendendo, durante o debate).
+function TomatoBar({ round, onThrow }) {
+  const [cool, setCool] = useState(false);
+  const [shots, setShots] = useState([]);
+  const fire = (side) => {
+    if (cool) return;
+    onThrow(side);
+    navigator.vibrate?.(18);
+    const id = Date.now();
+    setShots((s) => [...s.slice(-4), { id, side }]);
+    setTimeout(() => setShots((s) => s.filter((x) => x.id !== id)), 700);
+    setCool(true);
+    setTimeout(() => setCool(false), 750);
+  };
+  return (
+    <div className="tomatoes">
+      <p className="tomatoes__title">Jogue tomates!</p>
+      <div className="tomatoes__row">
+        {["left", "right"].map((side) => (
+          <button key={side} className={`toss toss--${side}`} disabled={cool} onClick={() => fire(side)}>
+            <Tomato className="toss__tomato" />
+            <span className="toss__name">{round[side]}</span>
+            {shots
+              .filter((s) => s.side === side)
+              .map((s) => (
+                <Tomato key={s.id} className="toss__shot" />
+              ))}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Round({ state, me }) {
   const { round, votes } = state;
   const defending = state.defenders?.left === me.id ? "left" : state.defenders?.right === me.id ? "right" : null;
@@ -174,6 +209,7 @@ function Round({ state, me }) {
         <div className="result__title">Votação encerrada</div>
         <p className="status">Contando as acusações na TV…</p>
         {myVote && <p className="status">Você acusou {round[myVote]}.</p>}
+        {round.throwing && <TomatoBar round={round} onThrow={(side) => state.send("tomato", { id: me.id, side })} />}
       </div>
     );
   }
@@ -196,6 +232,7 @@ function Round({ state, me }) {
         ))}
       </div>
       {myVote && confirmed !== myVote && <p className="status">Enviando voto…</p>}
+      <TomatoBar round={round} onThrow={(side) => state.send("tomato", { id: me.id, side })} />
     </div>
   );
 }
