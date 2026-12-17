@@ -5,7 +5,8 @@ import Courtroom from "./Courtroom.jsx";
 import ObjectionBurst from "../../../src/art/Objection.jsx";
 import LOGO from "../../../src/art/court-kalinka-logo.webp";
 import { useHost } from "./net/useHost.js";
-import { FlyingTomato, SPLAT_MS, Splat } from "./Tomatoes.jsx";
+import { SPLAT_MS, Splat } from "./Tomatoes.jsx";
+import TomatoScene from "./TomatoScene.jsx";
 import { JoinQR, LobbyPlayers, PlayersPanel } from "./net/Players.jsx";
 
 const STAGE_W = 1280;
@@ -590,9 +591,7 @@ export default function App() {
           {dialogueDone && <span className="textbox__next" aria-hidden="true" />}
         </div>
 
-        {flying.map((t) => (
-          <FlyingTomato key={t.id} t={t} onLand={landTomato} />
-        ))}
+        <TomatoScene flying={flying} onLand={landTomato} />
 
         {shout && (
           <div className={`shout shout--${shout.side}`} key={shout.id}>

@@ -412,3 +412,5 @@ button:disabled { cursor: default; }
 @keyframes fade-out { to { opacity: 0; } }
 .evidence--hit .evidence__frame { animation: hit .28s ease; }
 @keyframes hit { 30% { transform: translate(5px, -3px) rotate(.6deg); } 65% { transform: translate(-3px, 2px) rotate(-.4deg); } }
+
+.tomato-scene { position: absolute; inset: 0; z-index: 30; width: 1280px; height: 720px; pointer-events: none; }
