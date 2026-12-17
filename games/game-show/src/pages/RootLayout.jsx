@@ -1,37 +1,19 @@
-import React, { useEffect } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import PlayerDrawer from "../components/PlayerDrawer";
+import Stage from "../game/Stage";
 import bg from "../assets/bg.png";
 
+// Moldura de todas as telas: o palco, o fundo de cemitério (a abertura revela o
+// fundo sozinha) e a gaveta de jogadores.
 export default function RootLayout() {
-  useEffect(() => {
-    try {
-      const started = localStorage.getItem("kg_started");
-      if (started) {
-        document.body.style.backgroundImage = `url(${bg})`;
-        document.body.style.backgroundSize = "cover";
-        document.body.style.backgroundRepeat = "no-repeat";
-        document.body.style.backgroundPosition = "center top";
-        document.body.style.backgroundAttachment = "fixed";
-      } else {
-        // ensure default grey when not started
-        document.body.style.backgroundImage = "";
-      }
-    } catch (e) {
-      // ignore
-    }
-
-    return () => {
-      try {
-        // no cleanup here so background persists across routes once started
-      } catch (e) {}
-    };
-  }, []);
-
+  const { pathname } = useLocation();
+  const onTitle = pathname === "/";
   return (
-    <>
+    <Stage>
+      {!onTitle && <div className="scene-bg" style={{ backgroundImage: `url(${bg})` }} />}
+      {!onTitle && <div className="scene-shade" />}
       <Outlet />
       <PlayerDrawer />
-    </>
+    </Stage>
   );
 }

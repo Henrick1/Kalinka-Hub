@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createHashRouter, RouterProvider } from "react-router-dom";
-import "./index.css";
+import "./game/styles.css";
 import App from "./pages/App.jsx";
 import Categories from "./pages/Categories.jsx";
 import Question from "./pages/Question.jsx";

@@ -1,98 +1,101 @@
-import React, { useContext, useState } from "react";
+// Gaveta de jogadores (canto inferior esquerdo): adicionar, pontuar e, na tela de
+// pergunta, dar os pontos da pergunta para quem acertou.
+import { useContext, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { PlayersContext } from "../PlayersContext";
-import { useParams } from "react-router-dom";
-import "../App.css";
+import { findQuestion } from "../game/data";
+import { clearVisited } from "../game/visited";
 
 export default function PlayerDrawer() {
-  const { players, addPlayer, removePlayer, updateScore, setPlayerName, setPlayerColor, setPlayerScore } = useContext(PlayersContext);
+  const { players, addPlayer, removePlayer, updateScore, setPlayerName, setPlayerColor, setPlayerScore, clearPlayers } =
+    useContext(PlayersContext);
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
-  const [color, setColor] = useState("#2b8aee");
+  const [color, setColor] = useState("#e23b3b");
+  const { pathname } = useLocation();
+  const bonus = findQuestion(pathname.split("/").pop())?.points ?? null;
+  const ranked = [...players].sort((a, b) => b.score - a.score);
 
-  function handleAdd(e) {
+  const add = (e) => {
     e.preventDefault();
-    const n = name.trim() || "Jogador";
-    addPlayer({ name: n, color, score: 0 });
+    addPlayer({ name: name.trim() || "Jogador", color, score: 0 });
     setName("");
-  }
+  };
 
-  // derive bonus from route param if available (e.g. 'A3' -> 3 * 100)
-  const { questionId } = useParams();
-  let bonusValue = null;
-  if (questionId) {
-    const m = String(questionId).match(/(\d+)/);
-    if (m) {
-      const n = parseInt(m[1], 10);
-      if (!Number.isNaN(n)) bonusValue = n * 100;
-    }
-  }
+  const newGame = () => {
+    if (!window.confirm("Começar um jogo novo? O tabuleiro volta inteiro e os jogadores são apagados.")) return;
+    clearVisited();
+    clearPlayers();
+    window.location.hash = "#/categories";
+    window.location.reload();
+  };
 
   return (
-    <div className={`player-drawer ${open ? "open" : ""}`} aria-hidden={!open}>
-      {/* Small arrow toggle pinned to the left edge */}
-      <button
-        className="drawer-toggle"
-        onClick={() => setOpen((v) => !v)}
-        aria-label={open ? "Fechar gaveta de jogadores" : "Abrir gaveta de jogadores"}
-        title={open ? "Fechar" : "Abrir jogadores"}
-      >
-        {open ? "◀" : "▶"}
+    <div className={`drawer ${open ? "drawer--open" : ""}`}>
+      <button className="drawer__toggle" onClick={() => setOpen(!open)} aria-expanded={open}>
+        <span className="drawer__icon">{open ? "×" : "☰"}</span>
+        {!open && ranked.length > 0 && (
+          <span className="drawer__mini">
+            {ranked.slice(0, 3).map((p) => (
+              <span key={p.id} className="drawer__mini-item">
+                <i style={{ background: p.color }} />
+                {p.name} <b>{p.score}</b>
+              </span>
+            ))}
+          </span>
+        )}
+        {!open && ranked.length === 0 && <span className="drawer__mini">Jogadores</span>}
       </button>
 
-      <div className="drawer-panel" role="dialog" aria-hidden={!open}>
-        <h4>Jogadores</h4>
-        <form onSubmit={handleAdd} className="drawer-form">
+      <aside className="drawer__panel" inert={open ? undefined : ""}>
+        <h3 className="drawer__title">Jogadores</h3>
+        <form className="drawer__form" onSubmit={add}>
           <input
+            className="drawer__input"
             placeholder="Nome do jogador"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="drawer-input"
+            maxLength={20}
           />
-          <input type="color" value={color} onChange={(e) => setColor(e.target.value)} className="drawer-color" />
-          <button className="drawer-add" type="submit">Adicionar</button>
+          <input className="drawer__color" type="color" value={color} onChange={(e) => setColor(e.target.value)} />
+          <button className="drawer__add">Adicionar</button>
         </form>
 
-        <div className="players-list">
-          {players.length === 0 && <div className="empty">Nenhum jogador. Adicione um!</div>}
-          {players.map((p) => (
-            <div key={p.id} className="player-row">
-              <div className="player-meta">
-                <input
-                  className="player-name"
-                  value={p.name}
-                  onChange={(e) => setPlayerName(p.id, e.target.value)}
-                />
-                <input
-                  type="color"
-                  className="player-dot"
-                  value={p.color}
-                  onChange={(e) => setPlayerColor(p.id, e.target.value)}
-                />
-              </div>
-              <div className="player-score">
-                <button onClick={() => updateScore(p.id, -1)} className="score-btn">-</button>
-                <input
-                  className="score-input"
-                  type="number"
-                  value={p.score}
-                  onChange={(e) => setPlayerScore(p.id, e.target.value)}
-                />
-                <button onClick={() => updateScore(p.id, +1)} className="score-btn">+</button>
-              </div>
-              {bonusValue && open && (
-                <button
-                  className="player-bonus"
-                  onClick={() => updateScore(p.id, bonusValue)}
-                  title={`Adicionar ${bonusValue} pontos`}
-                >
-                  +{bonusValue}
+        <ul className="drawer__list">
+          {ranked.length === 0 && <li className="drawer__empty">Nenhum jogador ainda.</li>}
+          {ranked.map((p) => (
+            <li key={p.id} className="prow">
+              <input className="prow__color" type="color" value={p.color} onChange={(e) => setPlayerColor(p.id, e.target.value)} />
+              <input className="prow__name" value={p.name} onChange={(e) => setPlayerName(p.id, e.target.value)} />
+              <button className="prow__btn" onClick={() => updateScore(p.id, -100)} aria-label="Tirar 100 pontos">
+                −
+              </button>
+              <input
+                className="prow__score"
+                type="number"
+                step="100"
+                value={p.score}
+                onChange={(e) => setPlayerScore(p.id, e.target.value)}
+              />
+              <button className="prow__btn" onClick={() => updateScore(p.id, 100)} aria-label="Dar 100 pontos">
+                +
+              </button>
+              {bonus && (
+                <button className="prow__bonus" onClick={() => updateScore(p.id, bonus)}>
+                  +{bonus}
                 </button>
               )}
-              <button className="player-remove" onClick={() => removePlayer(p.id)} aria-label="Remover jogador">Remover</button>
-            </div>
+              <button className="prow__remove" onClick={() => removePlayer(p.id)} aria-label={`Remover ${p.name}`}>
+                ×
+              </button>
+            </li>
           ))}
-        </div>
-      </div>
+        </ul>
+
+        <button className="drawer__reset" onClick={newGame}>
+          Novo jogo
+        </button>
+      </aside>
     </div>
   );
 }
