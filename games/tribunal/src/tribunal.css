@@ -385,3 +385,8 @@ button:disabled { cursor: default; }
 .panel__redraw { margin-bottom: 0; }
 /* a aba da defesa cai junto com o card do condenado */
 .evidence--condemned > .evidence__defender { animation: wobble .3s .8s linear, fall .75s 1.15s cubic-bezier(.55, 0, .9, .45) forwards; }
+
+/* jogadores que saíram: escondidos numa seção recolhida do painel */
+.panel__away { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.panel__away-toggle { padding: 4px 0; border: 0; background: none; color: #b8c8f0; font-size: 17px; }
+.panel__list--away { flex: 0 1 auto; max-height: 170px; opacity: .6; }

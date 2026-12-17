@@ -38,10 +38,9 @@ const shuffle = (list) => {
 // Sorteio justo dos defensores: vai primeiro quem defendeu menos vezes e, no
 // empate, quem não defendeu na rodada anterior. Assim todo mundo passa pela
 // defesa antes de alguém repetir, e ninguém emenda rodadas seguidas se houver
-// gente suficiente. Prefere quem está com o celular conectado.
+// gente suficiente. Só entra no sorteio quem está com o celular conectado.
 function pickDefenders(players, online, counts, avoid) {
-  const here = players.filter((p) => online.includes(p.id));
-  const pool = here.length >= 2 ? here : players;
+  const pool = players.filter((p) => online.includes(p.id));
   const ranked = shuffle(pool).sort(
     (a, b) => (counts[a.id] ?? 0) - (counts[b.id] ?? 0) || avoid.includes(a.id) - avoid.includes(b.id)
   );
@@ -208,6 +207,12 @@ export function useHost(round) {
       setVotes((v) => withoutKey(v, id));
     },
     // novo jogo: zera os pontos e a fila da defesa
+    // tira da lista quem não está mais conectado (sem bloquear: se voltar, entra de novo)
+    removeAway: () => {
+      const gone = players.filter((p) => !online.includes(p.id)).map((p) => p.id);
+      setPlayers((list) => list.filter((p) => !gone.includes(p.id)));
+      setDefended((d) => Object.fromEntries(Object.entries(d).filter(([id]) => !gone.includes(id))));
+    },
     resetPoints: () => {
       setPlayers((list) => list.map((p) => ({ ...p, points: 0 })));
       setDefended({});
