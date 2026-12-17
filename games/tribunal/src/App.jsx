@@ -241,6 +241,7 @@ export default function App() {
   const [spinning, setSpinning] = useState({ left: false, right: false });
   const [phase, setPhase] = useState("idle"); // idle | spinning | debate
   const [round, setRound] = useState(0);
+  const [practice, setPractice] = useState(false); // rodada de teste (Exemplo 1 x Exemplo 2): sem defensores
   const [speaker, setSpeaker] = useState("Juiz");
   const [message, setMessage] = useState(PHOTOS.length < 2 ? MSG.empty : "");
   const [boxVisible, setBoxVisible] = useState(PHOTOS.length < 2);
@@ -299,6 +300,7 @@ export default function App() {
 
   const host = useHost({
     n: round,
+    practice,
     phase,
     left: phase === "debate" ? accused.left : null,
     right: phase === "debate" ? accused.right : null,
@@ -374,6 +376,7 @@ export default function App() {
       a = bag.current.draw();
       b = bag.current.draw(a);
     }
+    setPractice(round === 0 && !!ex1 && !!ex2);
     setAccused({ left: a.name, right: b.name });
     spinSide("left", a, 20);
     spinSide("right", b, 27, () => {

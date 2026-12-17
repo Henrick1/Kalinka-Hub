@@ -102,6 +102,8 @@ export function useHost(round, { onTomato } = {}) {
     setVotes({});
     if (!round.n || pickedFor.current === round.n) return;
     pickedFor.current = round.n;
+    // rodada de teste: ninguém defende (e ninguém entra na conta da fila)
+    if (round.practice) return setDefenders({ left: null, right: null });
     draw(lastPair.current);
   }, [round.n]);
 
@@ -209,6 +211,7 @@ export function useHost(round, { onTomato } = {}) {
       setPlayers((list) => list.map((p) => (p.id === id ? { ...p, points: p.points + delta } : p))),
     // sorteia outros defensores para a rodada atual (desfaz a contagem dos anteriores)
     redrawDefenders: () => {
+      if (round.practice) return;
       const current = [defenders.left, defenders.right].filter(Boolean);
       const counts = { ...defended };
       for (const id of current) counts[id] = Math.max(0, (counts[id] ?? 1) - 1);

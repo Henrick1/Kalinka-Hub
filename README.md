@@ -69,7 +69,7 @@ escurece, rufam os tambores e os dois contadores sobem juntos. No empate, o cora
 depois o lado mais acusado dispara e ganha o carimbo "MAIS ACUSADO". Os celulares mostram o
 resultado. O próximo Espaço começa a nova rodada (as setas ← / → ainda condenam alguém).
 
-**Defensores:** a cada rodada, junto com os acusados, o jogo sorteia dois jogadores para
+**Defensores:** a cada rodada (menos a de teste, Exemplo 1 x Exemplo 2, em que ninguém defende), junto com os acusados, o jogo sorteia dois jogadores para
 defender, um para cada acusado (aparece "Defesa: Nome" em cima do card e o celular da pessoa
 mostra quem ela defende). O sorteio é justo: vai primeiro quem defendeu menos vezes e, no
 empate, quem não defendeu na rodada anterior; assim todo mundo defende antes de alguém
