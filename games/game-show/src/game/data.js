@@ -91,15 +91,15 @@ export const CATEGORIES = [
     questions: [
       {
         clue: "Um senhor de 58 anos descobre que morrerá de câncer, até que um meteoro o transforma num robô e ele se torna um herói.",
-        answer: "Existe: Inuyashiki",
+        answer: "Inuyashiki",
       },
       {
         clue: "Três irmãos da Yakuza são obrigados a virar uma banda de idols para pagar uma dívida, e acabam conquistando milhares de fãs.",
-        answer: "Existe: Back Street Girls",
+        answer: "Back Street Girls",
       },
       {
         clue: "Um garoto pobre descobre um bentô pela metade do preço no supermercado, mas, para conseguir comida com desconto, ele teria que lutar.",
-        answer: "Existe: Ben-to",
+        answer: "Ben-to",
       },
       {
         clue: "Uma garota é amaldiçoada e vira um porco que iria para o abate. Com seu olhar humanizado, tenta conquistar um amor verdadeiro para quebrar a maldição e voltar a ser humana.",
@@ -107,7 +107,7 @@ export const CATEGORIES = [
       },
       {
         clue: "Um garoto feio é teletransportado para outro mundo, encontra uma fruta que o deixa bonito e começa um romance com uma gorila que se transforma em humana.",
-        answer: "Existe: Shinka no Mi",
+        answer: "Shinka no Mi",
       },
       {
         clue: "Um jovem hacker ganha superpoderes toda vez que se conecta a uma rede Wi-Fi pública. Seu poder é proporcional à qualidade da conexão, e ele luta contra Wi-Fi instável, senhas perdidas e provedores em queda.",
