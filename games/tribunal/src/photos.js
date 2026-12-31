@@ -19,11 +19,6 @@ export const PHOTOS = Object.entries(files)
   .map(([path, url]) => ({ url, name: nameFromPath(path) }))
   .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
 
-// "Exemplo 1" e "Exemplo 2" são só da rodada de teste: ficam fora do sorteio normal.
-export const EXAMPLES = ["Exemplo 1", "Exemplo 2"];
-const isExample = (p) => EXAMPLES.some((n) => n.toLowerCase() === p.name.toLowerCase());
-export const SUSPECTS = PHOTOS.filter((p) => !isExample(p));
-
 // "Saco" embaralhado: nenhuma foto se repete até todas terem saído.
 export function createBag(list) {
   let bag = [];
@@ -55,7 +50,7 @@ export function createBag(list) {
 // Foto pelo nome da pessoa (sem diferenciar maiúsculas), ou undefined se não existir.
 export const findPhoto = (name) => PHOTOS.find((p) => p.name.toLowerCase() === name.toLowerCase());
 
-export const randomPhoto = () => SUSPECTS[Math.floor(Math.random() * SUSPECTS.length)];
+export const randomPhoto = () => PHOTOS[Math.floor(Math.random() * PHOTOS.length)];
 
 // Prepara versões leves de cada foto para o sorteio não travar:
 // - show: a foto reduzida ao tamanho do quadro (fotos grandes demoram para decodificar)

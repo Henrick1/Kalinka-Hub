@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { EXAMPLES, SUSPECTS, createBag, findPhoto, preparePhotos, randomPhoto } from "./photos.js";
+import { PHOTOS, createBag, findPhoto, preparePhotos, randomPhoto } from "./photos.js";
 import * as sfx from "./sound.js";
 import Courtroom from "./Courtroom.jsx";
 import ObjectionBurst from "../../../src/art/Objection.jsx";
@@ -14,8 +14,8 @@ const STAGE_H = 720;
 const DIALOGUE_HOLD_MS = 3500; // quanto tempo a fala fica na tela depois de terminar
 
 
-// A primeira rodada é sempre o exemplo: cai "Exemplo 1" na esquerda e "Exemplo 2" na direita.
-const FIRST_ROUND = EXAMPLES;
+// A primeira rodada é sempre a de teste: cai "Jeffrey Epstein" na esquerda e "P Diddy" na direita.
+const FIRST_ROUND = ["Jeffrey Epstein", "P Diddy"];
 
 const SIDES = {
   left: { key: "left", proof: "Acusado 1", className: "side--left" },
@@ -234,17 +234,17 @@ function Evidence({ side, photo, spinning, fate, onZoom, tally, defender, splats
 
 export default function App() {
   const scale = useStageScale();
-  const bag = useRef(createBag(SUSPECTS));
+  const bag = useRef(createBag(PHOTOS));
   const timers = useRef([]);
 
   const [photos, setPhotos] = useState({ left: null, right: null });
   const [spinning, setSpinning] = useState({ left: false, right: false });
   const [phase, setPhase] = useState("idle"); // idle | spinning | debate
   const [round, setRound] = useState(0);
-  const [practice, setPractice] = useState(false); // rodada de teste (Exemplo 1 x Exemplo 2): sem defensores
+  const [practice, setPractice] = useState(false); // rodada de teste (Jeffrey Epstein x P Diddy): sem defensores
   const [speaker, setSpeaker] = useState("Juiz");
-  const [message, setMessage] = useState(SUSPECTS.length < 2 ? MSG.empty : "");
-  const [boxVisible, setBoxVisible] = useState(SUSPECTS.length < 2);
+  const [message, setMessage] = useState(PHOTOS.length < 2 ? MSG.empty : "");
+  const [boxVisible, setBoxVisible] = useState(PHOTOS.length < 2);
   const [shout, setShout] = useState(null); // { side, id }
   const [shake, setShake] = useState(false);
   const [zoom, setZoom] = useState(null);
@@ -312,7 +312,7 @@ export default function App() {
   const canReveal = phase === "debate" && !verdict && !reveal && host.players.length > 0;
 
   const [dialogue, dialogueDone] = useTypewriter(message);
-  const canSpin = SUSPECTS.length >= 2 && phase !== "spinning";
+  const canSpin = PHOTOS.length >= 2 && phase !== "spinning";
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   useEffect(() => {
@@ -328,7 +328,7 @@ export default function App() {
 
   // A caixa de diálogo some sozinha depois que a fala do resultado termina.
   useEffect(() => {
-    if (!dialogueDone || phase !== "debate" || SUSPECTS.length < 2) return;
+    if (!dialogueDone || phase !== "debate" || PHOTOS.length < 2) return;
     const id = setTimeout(() => setBoxVisible(false), DIALOGUE_HOLD_MS);
     return () => clearTimeout(id);
   }, [dialogueDone, phase, message]);
@@ -497,7 +497,7 @@ export default function App() {
     setScreen("leaving");
     later(() => {
       setScreen("game");
-      if (SUSPECTS.length >= 2) spin();
+      if (PHOTOS.length >= 2) spin();
     }, 650);
   };
 
