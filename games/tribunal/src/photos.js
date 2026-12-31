@@ -20,16 +20,27 @@ export const PHOTOS = Object.entries(files)
   .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
 
 // "Saco" embaralhado: nenhuma foto se repete até todas terem saído.
+// remove() tira uma foto do jogo de vez (quem é condenado não volta a ser sorteado).
 export function createBag(list) {
+  let pool = [...list];
   let bag = [];
   const refill = () => {
-    bag = [...list];
+    bag = [...pool];
     for (let i = bag.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [bag[i], bag[j]] = [bag[j], bag[i]];
     }
   };
   return {
+    // quantas fotos ainda estão no jogo
+    size: () => pool.length,
+    // as fotos que ainda estão no jogo
+    alive: () => pool,
+    // tira a foto do jogo para sempre
+    remove(photo) {
+      pool = pool.filter((p) => p !== photo);
+      bag = bag.filter((p) => p !== photo);
+    },
     // tira estas fotos do saco atual (para não repetirem logo em seguida)
     skip(...photos) {
       if (bag.length === 0) refill();
@@ -50,7 +61,7 @@ export function createBag(list) {
 // Foto pelo nome da pessoa (sem diferenciar maiúsculas), ou undefined se não existir.
 export const findPhoto = (name) => PHOTOS.find((p) => p.name.toLowerCase() === name.toLowerCase());
 
-export const randomPhoto = () => PHOTOS[Math.floor(Math.random() * PHOTOS.length)];
+export const randomPhoto = (list = PHOTOS) => list[Math.floor(Math.random() * list.length)];
 
 // Prepara versões leves de cada foto para o sorteio não travar:
 // - show: a foto reduzida ao tamanho do quadro (fotos grandes demoram para decodificar)

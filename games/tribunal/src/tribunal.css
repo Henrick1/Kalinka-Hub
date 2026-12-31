@@ -416,3 +416,23 @@ button:disabled { cursor: default; }
 @keyframes hit { 30% { transform: translate(5px, -3px) rotate(.6deg); } 65% { transform: translate(-3px, 2px) rotate(-.4deg); } }
 
 .tomato-scene { position: absolute; inset: 0; z-index: 30; width: 1280px; height: 720px; pointer-events: none; }
+
+/* ---------- último julgamento (só restam 2 réus) ---------- */
+.final { position: absolute; inset: 0; z-index: 3 !important; pointer-events: none; transition: background .6s ease; }
+.final--intro { background: rgba(5, 8, 30, .62); }
+.final__text {
+  position: absolute; left: 50%; top: 150px; translate: -50% 0; width: 176px;
+  padding: 10px 8px 8px; border: 3px solid var(--ink); border-radius: 12px;
+  background: linear-gradient(180deg, #ff4d5e, #c3102b 60%, #8e0a1f);
+  box-shadow: 0 6px 0 rgba(42, 19, 6, .55), inset 0 2px 0 rgba(255, 255, 255, .35), 0 0 30px rgba(255, 60, 80, .55);
+  font-size: 24px; font-weight: 700; line-height: 1.05; letter-spacing: 1px; text-transform: uppercase; text-align: center;
+  color: #fff3c4; text-shadow: 0 3px 0 var(--ink);
+  transition: top .6s cubic-bezier(.5, 0, .2, 1), width .6s cubic-bezier(.5, 0, .2, 1), font-size .6s cubic-bezier(.5, 0, .2, 1), padding .6s;
+  animation: final-pulse 1.4s ease-in-out infinite alternate;
+}
+.final--intro .final__text {
+  top: 250px; width: 900px; padding: 24px 20px 18px; font-size: 92px;
+  animation: final-slam .55s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+@keyframes final-slam { from { scale: 2.4; opacity: 0; rotate: -4deg; } to { scale: 1; opacity: 1; rotate: 0deg; } }
+@keyframes final-pulse { to { box-shadow: 0 6px 0 rgba(42, 19, 6, .55), inset 0 2px 0 rgba(255, 255, 255, .35), 0 0 48px 8px rgba(255, 60, 80, .8); } }

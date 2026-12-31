@@ -40,6 +40,10 @@ defender a sua foto.
   Nenhuma foto se repete até todas terem saído.
 - **Primeira rodada:** depois da tela inicial, a primeira rodada é a de teste e sempre traz `Nicolas Alves`
   (esquerda) e `Patrick Fornazza` (direita), se essas fotos existirem. Da segunda em diante o sorteio é normal.
+- **Eliminação:** quem é condenado sai do jogo e não volta a ser sorteado; quem foi poupado pode
+  cair de novo. A rodada de teste não elimina ninguém. Quando só restam 2 réus, a rodada vira o
+  **Último julgamento** (com aviso na tela) e, depois do veredito, o juiz anuncia quem sobrou e o
+  martelo mostra "Fim". Para começar de novo, é só recarregar a página.
 - **Martelo (Espaço):** sorteia os dois acusados (fotos) com animação de roleta. A fala do
   juiz aparece por cima da tela e some sozinha depois.
 - **Objection! (Q / P):** atalho de teclado para o grande momento do jogo, com balão,

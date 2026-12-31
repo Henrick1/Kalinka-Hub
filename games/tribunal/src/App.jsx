@@ -54,6 +54,14 @@ const LINES = {
     (n, a, b) => `O júri apontou o dedo para ${n}! ${a} a ${b}. Alguém chama um advogado melhor.`,
     (n, a, b) => `${n} é o mais acusado da noite, ${a} a ${b}! Eu sempre desconfiei dessa cara.`,
   ],
+  final: [
+    (a, b) => `Último julgamento! Só sobraram ${a} e ${b}. Quem escapar hoje é o último inocente do tribunal.`,
+    (a, b) => `Chegamos ao fim! ${a} contra ${b}, o último julgamento. Esquerda defende ${a}, direita defende ${b}.`,
+  ],
+  champion: [
+    (n) => `Acabou! ${n} é o único que sobrou. Não é inocente, só teve sorte.`,
+    (n) => `Fim do tribunal! ${n} escapou de todos os julgamentos. Eu continuo desconfiado.`,
+  ],
   tie: [(a) => `Empate! ${a} a ${a}. Nem o júri consegue decidir quem é pior.`],
   nobody: ["Ninguém votou?! Que júri preguiçoso. Vou ter que decidir sozinho."],
   empty: "Cadê os réus?! Coloque pelo menos 2 fotos em games/tribunal/fotos/ ou eu condeno o tribunal inteiro.",
@@ -254,6 +262,8 @@ export default function App() {
   const [screen, setScreen] = useState("title"); // title | leaving | game
   const [panel, setPanel] = useState(false);
   const [accused, setAccused] = useState({ left: null, right: null });
+  const [alive, setAlive] = useState(PHOTOS.length); // quantos réus ainda podem ser sorteados
+  const [final, setFinal] = useState(false); // último julgamento (só restam 2)
   // revelação das acusações: { shown: {left, right}, final: {left, right}, winner, done }
   const [reveal, setReveal] = useState(null);
   const result = useMemo(
@@ -313,7 +323,8 @@ export default function App() {
   const canReveal = phase === "debate" && !verdict && !reveal && host.players.length > 0;
 
   const [dialogue, dialogueDone] = useTypewriter(message);
-  const canSpin = PHOTOS.length >= 2 && phase !== "spinning";
+  const canSpin = alive >= 2 && phase !== "spinning";
+  const over = alive < 2 && PHOTOS.length >= 2; // só sobrou um: fim do tribunal
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   useEffect(() => {
@@ -329,10 +340,10 @@ export default function App() {
 
   // A caixa de diálogo some sozinha depois que a fala do resultado termina.
   useEffect(() => {
-    if (!dialogueDone || phase !== "debate" || PHOTOS.length < 2) return;
+    if (!dialogueDone || phase !== "debate" || PHOTOS.length < 2 || over) return;
     const id = setTimeout(() => setBoxVisible(false), DIALOGUE_HOLD_MS);
     return () => clearTimeout(id);
-  }, [dialogueDone, phase, message]);
+  }, [dialogueDone, phase, message, over]);
 
   const spinSide = (key, final, steps, onDone) => {
     let i = 0;
@@ -344,7 +355,7 @@ export default function App() {
         onDone?.();
         return;
       }
-      setPhotos((p) => ({ ...p, [key]: randomPhoto() }));
+      setPhotos((p) => ({ ...p, [key]: randomPhoto(bag.current.alive()) }));
       sfx.tick();
       const delay = 55 + Math.pow(i / steps, 3) * 280;
       i++;
@@ -377,12 +388,19 @@ export default function App() {
       a = bag.current.draw();
       b = bag.current.draw(a);
     }
-    setPractice(round === 0 && !!ex1 && !!ex2);
+    const isPractice = round === 0 && !!ex1 && !!ex2;
+    const isFinal = !isPractice && bag.current.size() === 2;
+    setPractice(isPractice);
+    setFinal(isFinal);
     setAccused({ left: a.name, right: b.name });
+    if (isFinal) {
+      sfx.fanfare();
+      say("Juiz", "Atenção, tribunal! Só restam dois réus...");
+    }
     spinSide("left", a, 20);
     spinSide("right", b, 27, () => {
       setPhase("debate");
-      say("Juiz", MSG.debate(a.name, b.name));
+      say("Juiz", isFinal ? pickLine("final")(a.name, b.name) : MSG.debate(a.name, b.name));
     });
   };
 
@@ -397,9 +415,19 @@ export default function App() {
   };
 
   // Veredito: o lado escolhido é condenado e executado (cai pelo alçapão).
+  // O condenado sai do jogo de vez; quem foi poupado pode voltar a ser sorteado.
+  // Na rodada de teste ninguém sai do jogo.
   const condemn = (key) => {
     if (phase !== "debate" || verdict) return;
     setVerdict(key);
+    if (!practice) {
+      bag.current.remove(photos[key]);
+      setAlive(bag.current.size());
+      if (bag.current.size() === 1) {
+        const survivor = photos[key === "left" ? "right" : "left"];
+        later(() => say("Juiz", pickLine("champion")(survivor.name)), 2600);
+      }
+    }
     setReveal(null);
     setShout(null);
     setZoom(null);
@@ -555,6 +583,12 @@ export default function App() {
         {lines && <div className={`speedlines speedlines--${lines}`} />}
         {verdict && <div className="verdict-flash" key={verdict} />}
 
+        {final && (
+          <div className={`final ${phase === "spinning" ? "final--intro" : ""}`} key={round}>
+            <div className="final__text">Último julgamento</div>
+          </div>
+        )}
+
         {reveal && <div className={`reveal-dim ${reveal.done ? "reveal-dim--done" : ""}`} />}
 
         {["left", "right"].map((key) => (
@@ -577,11 +611,11 @@ export default function App() {
             className="gavel"
             onClick={gavelAction}
             disabled={!canSpin || (reveal && !reveal.done)}
-            aria-label={canReveal ? "Revelar acusações" : round === 0 ? "Sortear acusados" : "Nova rodada"}
+            aria-label={over ? "Fim do tribunal" : canReveal ? "Revelar acusações" : round === 0 ? "Sortear acusados" : "Nova rodada"}
           >
             <GavelIcon />
           </button>
-          <div className="judge__label">{canReveal ? "Revelar" : round === 0 ? "Sortear" : "Nova rodada"}</div>
+          <div className="judge__label">{over ? "Fim" : canReveal ? "Revelar" : round === 0 ? "Sortear" : "Nova rodada"}</div>
           {phase === "debate" && host.players.length > 0 && !verdict && (
             <div className="judge__votes" key={totalVotes}>
               {totalVotes} {totalVotes === 1 ? "voto" : "votos"}
