@@ -184,7 +184,7 @@ function Evidence({ side, photo, spinning, fate, onZoom, tally, defender, splats
         className={`evidence__frame ${spinning ? "evidence__frame--spinning" : ""}`}
         onClick={() => onZoom(photo)}
         disabled={!photo || spinning || fate === "condemned"}
-        aria-label={photo ? `Ampliar foto de ${photo.name}` : side.proof}
+        aria-label={photo && !spinning ? `Ampliar foto de ${photo.name}` : side.proof}
       >
         {photo ? (
           <>
@@ -196,12 +196,13 @@ function Evidence({ side, photo, spinning, fate, onZoom, tally, defender, splats
             <img
               className="evidence__photo"
               src={photo.show || photo.url}
-              alt={photo.name}
+              alt={spinning ? "" : photo.name}
               onError={(e) => {
                 if (e.currentTarget.src !== photo.url) e.currentTarget.src = photo.url;
               }}
             />
-            {photo.name && <span className="evidence__name">{photo.name}</span>}
+            {/* durante a roleta o nome fica escondido (a foto fica borrada pelo CSS) para não dar spoiler */}
+            {photo.name && <span className="evidence__name">{spinning ? "???" : photo.name}</span>}
           </>
         ) : (
           <span className="evidence__empty">?</span>
