@@ -39,7 +39,8 @@ defender a sua foto.
   aparece como "Josef Stalin" (hífens e sublinhados viram espaços).
   Nenhuma foto se repete até todas terem saído.
 - **Primeira rodada:** depois da tela inicial, a primeira rodada sempre traz `Exemplo 1` (esquerda)
-  e `Exemplo 2` (direita), se esses arquivos existirem. Da segunda em diante o sorteio é normal.
+  e `Exemplo 2` (direita), se esses arquivos existirem. Da segunda em diante o sorteio é normal, e os
+  dois exemplos não voltam a ser sorteados.
 - **Martelo (Espaço):** sorteia os dois acusados (fotos) com animação de roleta. A fala do
   juiz aparece por cima da tela e some sozinha depois.
 - **Objection! (Q / P):** atalho de teclado para o grande momento do jogo, com balão,

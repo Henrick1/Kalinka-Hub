@@ -20,7 +20,6 @@ export const GAMES = [
     Tile: TribunalTile,
     Banner: TribunalBanner,
     cart: "#8e4f24",
-    locked: true, // cadeado no menu até apertar 9 seis vezes (ver src/lock.js)
   },
 ];
 
