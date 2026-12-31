@@ -38,8 +38,8 @@ defender a sua foto.
   O nome do arquivo é o nome que aparece na plaquinha da foto: `Josef Stalin.png`
   aparece como "Josef Stalin" (hífens e sublinhados viram espaços).
   Nenhuma foto se repete até todas terem saído.
-- **Primeira rodada:** depois da tela inicial, a primeira rodada é a de teste e sempre traz `Jeffrey Epstein`
-  (esquerda) e `P Diddy` (direita), se essas fotos existirem. Da segunda em diante o sorteio é normal.
+- **Primeira rodada:** depois da tela inicial, a primeira rodada é a de teste e sempre traz `Nicolas Alves`
+  (esquerda) e `Patrick Fornazza` (direita), se essas fotos existirem. Da segunda em diante o sorteio é normal.
 - **Martelo (Espaço):** sorteia os dois acusados (fotos) com animação de roleta. A fala do
   juiz aparece por cima da tela e some sozinha depois.
 - **Objection! (Q / P):** atalho de teclado para o grande momento do jogo, com balão,
@@ -69,7 +69,7 @@ escurece, rufam os tambores e os dois contadores sobem juntos. No empate, o cora
 depois o lado mais acusado dispara e ganha o carimbo "MAIS ACUSADO". Os celulares mostram o
 resultado. O próximo Espaço começa a nova rodada (as setas ← / → ainda condenam alguém).
 
-**Defensores:** a cada rodada (menos a de teste, Jeffrey Epstein x P Diddy, em que ninguém defende), junto com os acusados, o jogo sorteia dois jogadores para
+**Defensores:** a cada rodada (menos a de teste, Nicolas Alves x Patrick Fornazza, em que ninguém defende), junto com os acusados, o jogo sorteia dois jogadores para
 defender, um para cada acusado (aparece "Defesa: Nome" em cima do card e o celular da pessoa
 mostra quem ela defende). O sorteio é justo: vai primeiro quem defendeu menos vezes e, no
 empate, quem não defendeu na rodada anterior; assim todo mundo defende antes de alguém

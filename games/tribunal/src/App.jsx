@@ -14,8 +14,8 @@ const STAGE_H = 720;
 const DIALOGUE_HOLD_MS = 3500; // quanto tempo a fala fica na tela depois de terminar
 
 
-// A primeira rodada é sempre a de teste: cai "Jeffrey Epstein" na esquerda e "P Diddy" na direita.
-const FIRST_ROUND = ["Jeffrey Epstein", "P Diddy"];
+// A primeira rodada é sempre a de teste: cai "Nicolas Alves" na esquerda e "Patrick Fornazza" na direita.
+const FIRST_ROUND = ["Nicolas Alves", "Patrick Fornazza"];
 
 const SIDES = {
   left: { key: "left", proof: "Acusado 1", className: "side--left" },
@@ -242,7 +242,7 @@ export default function App() {
   const [spinning, setSpinning] = useState({ left: false, right: false });
   const [phase, setPhase] = useState("idle"); // idle | spinning | debate
   const [round, setRound] = useState(0);
-  const [practice, setPractice] = useState(false); // rodada de teste (Jeffrey Epstein x P Diddy): sem defensores
+  const [practice, setPractice] = useState(false); // rodada de teste (Nicolas Alves x Patrick Fornazza): sem defensores
   const [speaker, setSpeaker] = useState("Juiz");
   const [message, setMessage] = useState(PHOTOS.length < 2 ? MSG.empty : "");
   const [boxVisible, setBoxVisible] = useState(PHOTOS.length < 2);
